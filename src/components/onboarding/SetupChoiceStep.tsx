@@ -19,6 +19,7 @@ import {
   getTranscriptionProviders,
   modelRegistry,
 } from "../../models/ModelRegistry";
+import { CLOUD_UNAVAILABLE } from "../../config/constants";
 import { normalizeLanguageTags } from "../../config/localSetup";
 import type { OnboardingSetupMode } from "./flow";
 import { localSetupLanguageLabel } from "./localSetupLabels";
@@ -227,7 +228,7 @@ export default function SetupChoiceStep({
           ? t("onboarding.rehaul.setupChoice.local.tradeoffs.accuracyEnglish")
           : t("onboarding.rehaul.setupChoice.local.tradeoffs.accuracyUnset");
 
-  const availability = getOnboardingSetupAvailability({
+  const policyAvailability = getOnboardingSetupAvailability({
     policy,
     agentAllowed,
     transcriptionProviders: getTranscriptionProviders(),
@@ -237,6 +238,10 @@ export default function SetupChoiceStep({
       ...(parakeetUnsupported ? [] : Object.keys(getParakeetModels())),
     ].map((id) => ({ id })),
   });
+  const availability = {
+    ...policyAvailability,
+    cloud: policyAvailability.cloud && !CLOUD_UNAVAILABLE,
+  };
   const {
     cloud: cloudAllowed,
     local: localAllowed,

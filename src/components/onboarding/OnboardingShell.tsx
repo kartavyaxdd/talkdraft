@@ -410,15 +410,15 @@ export function BrandMark({ className = "" }: { className?: string }) {
   return (
     <svg
       className={className}
-      viewBox="0 0 1024 1024"
+      viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      <circle cx="512" cy="512" r="314" stroke="currentColor" strokeWidth="74" />
-      <path d="M512 383V641" stroke="currentColor" strokeWidth="74" strokeLinecap="round" />
-      <path d="M627 457V568" stroke="currentColor" strokeWidth="74" strokeLinecap="round" />
-      <path d="M397 457V568" stroke="currentColor" strokeWidth="74" strokeLinecap="round" />
+      <path
+        fill="currentColor"
+        d="M2 12C4 12 4 4 8 4C12.8 4 10.2 16 14 16H18L21 13L23 15L19 19H14C7.2 19 9.2 7 8 7C6.8 7 7 15 2 15Z"
+      />
     </svg>
   );
 }

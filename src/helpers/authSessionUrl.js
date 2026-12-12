@@ -93,8 +93,15 @@ function getRendererAuthUrl({ appRoot }) {
   });
 }
 
+// True only when the packaged renderer was built without a Cloud URL (CLOUD_UNAVAILABLE).
+function isCloudUnavailable({ appRoot, env = process.env }) {
+  if (env.OPENWHISPR_API_URL || env.VITE_OPENWHISPR_API_URL) return false;
+  return rendererEnvFiles(appRoot, false).runtimeEnv.VITE_OPENWHISPR_API_URL === "";
+}
+
 module.exports = {
   DEFAULT_AUTH_URL,
+  isCloudUnavailable,
   captureShellEnv,
   forgetRendererEnvFiles,
   getAuthBasePath,

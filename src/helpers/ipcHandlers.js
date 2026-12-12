@@ -4022,6 +4022,17 @@ class IPCHandlers {
         return { success: false, error: "Account changed" };
       const result = this.databaseManager.updateNote(id, updates, options);
       if (result?.success && result?.note) {
+        if (updates.enhanced_content && result.note.note_type === "meeting") {
+          try {
+            this.googleCalendarManager?.enqueueActions(result.note);
+          } catch (error) {
+            debugLogger.error(
+              "Cannot queue meeting calendar actions",
+              { error: error.message },
+              "gcal"
+            );
+          }
+        }
         setImmediate(() => broadcastToWindows("note-updated", result.note));
         this.notifyVectorChanges();
         this._asyncMirrorWrite(result.note);
@@ -7111,7 +7122,14 @@ class IPCHandlers {
       // "connectors" holds encrypted connector logins (Slack, Gmail), all
       // revoked above. "skills" holds the user's assistant skills, and
       // "skill-versions" the copies Undo restores.
-      for (const directoryName of ["bin", "llama-cpp", "connectors", "skills", "skill-versions"]) {
+      for (const directoryName of [
+        "bin",
+        "llama-cpp",
+        "connectors",
+        "calendar-actions",
+        "skills",
+        "skill-versions",
+      ]) {
         try {
           fs.rmSync(path.join(app.getPath("userData"), directoryName), {
             recursive: true,
@@ -19914,6 +19932,20 @@ class IPCHandlers {
     );
 
     // Google Calendar
+    ipcMain.handle("gcal-actions-get", () => this.googleCalendarManager.getActionQueue().state);
+    ipcMain.handle("gcal-actions-settings", (_event, settings) => {
+      const queue = this.googleCalendarManager.getActionQueue();
+      queue.settings(settings);
+      return queue.state;
+    });
+    handleRemoteProduct("gcal-actions-review", (_event, key, approve) => {
+      if (typeof key !== "string" || typeof approve !== "boolean")
+        throw new Error("Invalid calendar action review");
+      const queue = this.googleCalendarManager.getActionQueue();
+      queue.review(key, approve);
+      this.googleCalendarManager.retryActions();
+      return queue.state;
+    });
     handleRemoteProduct("gcal-start-oauth", (event, requestId) =>
       authorizeCalendar(event, requestId, (signal) =>
         this.googleCalendarManager.startOAuth({ signal })

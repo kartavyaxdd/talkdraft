@@ -4211,6 +4211,15 @@ declare global {
         requestId?: string
       ) => Promise<{ success: boolean; email?: string; error?: string }>;
       calendarCancelConnect?: (requestId: string) => Promise<boolean>;
+      gcalActionsGet: () => Promise<import("./calendar").CalendarActionState>;
+      gcalActionsSettings: (settings: {
+        userName: string;
+        calendarSync: { mode: "review" | "auto" };
+      }) => Promise<import("./calendar").CalendarActionState>;
+      gcalActionsReview: (
+        key: string,
+        approve: boolean
+      ) => Promise<import("./calendar").CalendarActionState>;
       gcalDisconnect?: (email?: string) => Promise<{ success: boolean; error?: string }>;
       gcalGetConnectionStatus?: () => Promise<{
         connected: boolean;

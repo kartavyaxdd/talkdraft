@@ -1,3 +1,5 @@
+# Tests read source files and match LF text, so a CRLF checkout on Windows fails them.
+* text=auto eol=lf
 openwhispr-mobile/patches/*.patch -whitespace
 patches/*.patch text eol=lf
 # The model catalog and its reader are compared and hashed byte for byte, so a CRLF

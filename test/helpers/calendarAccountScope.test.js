@@ -13,6 +13,11 @@ let userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), "openwhispr-calendar-sco
 const originalLoad = Module._load;
 
 Module._load = function patchedLoad(request, parent, isMain) {
+  if (request === "./secretCrypto")
+    return {
+      encrypt: (value) => Buffer.from(`encrypted:${value}`),
+      decrypt: (blob) => ({ value: blob.toString().slice(10) }),
+    };
   if (request === "electron") {
     return {
       app: {
@@ -381,7 +386,10 @@ for (const [provider, OAuth] of [
       fresh.then((accessToken) => assert.equal(accessToken, "fresh-b")),
     ]);
     assert.equal(read().access_token, "fresh-b");
-    assert.equal(read().refresh_token, "account-b");
+    assert.equal(
+      provider === "Google" ? oauth.decodeRefreshToken(read().refresh_token) : read().refresh_token,
+      "account-b"
+    );
   });
 }
 

@@ -24,6 +24,11 @@ test("a calendar connect that finishes under another OpenWhispr account saves no
     let flow;
     Module._load = function (request, parent, isMain) {
       if (request === "electron") return { net: {} };
+      if (request === "./secretCrypto")
+        return {
+          encrypt: (value) => Buffer.from(`encrypted:${value}`),
+          decrypt: (blob) => ({ value: blob.toString().slice(10) }),
+        };
       if (parent?.filename === file && request === "./oauthLoopbackFlow")
         return {
           runOAuthLoopbackFlow: (options) => {
@@ -49,12 +54,19 @@ test("a calendar connect that finishes under another OpenWhispr account saves no
     };
     const oauth = new OAuth(database);
     oauth.getClientId = () => "fixture";
+    oauth.getClientSecret = () => "fixture";
     oauth.exchangeCodeForTokens = async () => ({
       access_token: "access",
       refresh_token: "refresh",
       expires_in: 3600,
       id_token: idToken("calendar@test"),
     });
+
+    // Without credentials the browser must not open on client_id=undefined.
+    oauth.getClientId = () => undefined;
+    assert.throws(() => oauth.startOAuthFlow(), /CLIENT_ID/, provider);
+    assert.equal(flow, undefined, provider);
+    oauth.getClientId = () => "fixture";
 
     oauth.startOAuthFlow();
     database.activeAccountId = "account-b";
@@ -121,6 +133,7 @@ test("calendar OAuth cancellation fences token writes after a callback has start
       saveMicrosoftTokens: (value) => saved.push(value),
     });
     oauth.getClientId = () => "fixture";
+    oauth.getClientSecret = () => "fixture";
     const gate = deferred(),
       controller = new AbortController();
     oauth.exchangeCodeForTokens = () => gate.promise;

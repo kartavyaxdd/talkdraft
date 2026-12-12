@@ -176,6 +176,9 @@ export const CACHE_CONFIG = {
 
 // OpenWhispr Cloud API
 export const OPENWHISPR_API_URL = (env.VITE_OPENWHISPR_API_URL as string) || "";
+// A production build with no Cloud URL has no accounts and no Cloud transcription:
+// onboarding goes straight to the local and own-key setups.
+export const CLOUD_UNAVAILABLE = env.PROD === true && !OPENWHISPR_API_URL;
 
 // Retry Configuration
 export const RETRY_CONFIG = {

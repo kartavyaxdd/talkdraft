@@ -3,6 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const debugLogger = require("./debugLogger");
 const secretCrypto = require("./secretCrypto");
+const { isCloudUnavailable } = require("./authSessionUrl");
 
 const tokenFile = () => path.join(app.getPath("userData"), "auth-token.bin");
 
@@ -35,7 +36,13 @@ function persist(token) {
   fs.writeFileSync(file, data, { mode: 0o600 });
 }
 
+// With no Cloud URL nothing can answer a login's policy lookup, and a signed-in
+// user is then refused even local models. The saved login stays on disk, unused.
+const ignoresLogins = () =>
+  app.isPackaged === true && isCloudUnavailable({ appRoot: path.join(__dirname, "..", "..") });
+
 function get() {
+  if (ignoresLogins()) return null;
   if (cached !== null) return cached || null;
   try {
     const file = tokenFile();

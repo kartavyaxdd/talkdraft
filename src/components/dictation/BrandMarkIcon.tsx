@@ -6,7 +6,7 @@ interface BrandMarkIconProps {
 }
 
 /**
- * Circled sound-bars brand mark. Draws in `currentColor` so it follows the
+ * Voice wave that settles into a pen stroke. Draws in `currentColor` so it follows the
  * neutral foreground treatment of the surface that contains it.
  */
 export function BrandMarkIcon({ size = 24, className }: BrandMarkIconProps) {
@@ -19,10 +19,10 @@ export function BrandMarkIcon({ size = 24, className }: BrandMarkIconProps) {
       className={className}
       aria-hidden="true"
     >
-      <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" />
-      <rect x="7.75" y="9.5" width="2" height="5" rx="1" fill="currentColor" />
-      <rect x="11" y="7" width="2" height="10" rx="1" fill="currentColor" />
-      <rect x="14.25" y="9.5" width="2" height="5" rx="1" fill="currentColor" />
+      <path
+        fill="currentColor"
+        d="M2 12C4 12 4 4 8 4C12.8 4 10.2 16 14 16H18L21 13L23 15L19 19H14C7.2 19 9.2 7 8 7C6.8 7 7 15 2 15Z"
+      />
     </svg>
   );
 }

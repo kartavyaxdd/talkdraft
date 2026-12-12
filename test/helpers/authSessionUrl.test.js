@@ -207,3 +207,17 @@ test("no main-process code reads AUTH_URL", () => {
     assert.doesNotMatch(source, /process\.env\.AUTH_URL\b/, path.relative(repoRoot, file));
   }
 });
+
+test("only a renderer built with an empty Cloud URL counts as having no Cloud", (t) => {
+  const { isCloudUnavailable } = require("../../src/helpers/authSessionUrl");
+  const built = (runtimeEnv) => {
+    forgetRendererEnvFiles();
+    const files = runtimeEnv ? { "src/dist/runtime-env.json": JSON.stringify(runtimeEnv) } : {};
+    return isCloudUnavailable({ appRoot: appRootWith(t, files), env: {} });
+  };
+  t.after(forgetRendererEnvFiles);
+  assert.equal(built({ VITE_OPENWHISPR_API_URL: "" }), true);
+  assert.equal(built({ VITE_OPENWHISPR_API_URL: "https://api.example" }), false);
+  assert.equal(built(null), false, "a build that can't be read keeps its logins");
+  assert.equal(isCloudUnavailable({ appRoot: ".", env: { OPENWHISPR_API_URL: "x" } }), false);
+});

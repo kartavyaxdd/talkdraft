@@ -61,6 +61,7 @@ import {
 import { cloudPost } from "../services/cloudApi";
 import { signOut } from "../lib/auth";
 import logger from "../utils/logger";
+import { CLOUD_UNAVAILABLE } from "../config/constants";
 import {
   COMPACT_STEPS,
   getAssistantHotkeyFooterAction,
@@ -170,10 +171,13 @@ export default function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
   } = useOnboardingSession();
 
   useEffect(() => {
-    if (!localOnly || session.currentStepId !== "auth") return;
+    // A session saved on the account route would resume at demos that need Cloud.
+    const staleAccountRoute = CLOUD_UNAVAILABLE && session.authPath !== "guest";
+    const skipsAuth = (localOnly || CLOUD_UNAVAILABLE) && session.currentStepId === "auth";
+    if (!staleAccountRoute && !skipsAuth) return;
     setAuthPath("guest");
     goTo("permissions");
-  }, [localOnly, session.currentStepId, setAuthPath, goTo]);
+  }, [localOnly, session.authPath, session.currentStepId, setAuthPath, goTo]);
 
   const handleLogout = useCallback(async () => {
     await signOut();

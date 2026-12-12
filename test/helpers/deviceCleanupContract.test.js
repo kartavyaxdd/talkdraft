@@ -53,10 +53,11 @@ test("Reset app removes the skills folder and its versions folder", () => {
   assert.ok(cleanupHandler, "cleanup-app handler is present");
   const list = cleanupHandler[1].match(/for \(const directoryName of (\[[^\]]*\])\)/);
   assert.ok(list, "device cleanup still removes its userData folders in one list");
-  assert.deepEqual(JSON.parse(list[1]), [
+  assert.deepEqual(JSON.parse(list[1].replace(/,\s*\]/, "]")), [
     "bin",
     "llama-cpp",
     "connectors",
+    "calendar-actions",
     "skills",
     "skill-versions",
   ]);
@@ -81,10 +82,7 @@ test("device cleanup revokes every stored connector login before the files and r
     "device cleanup doesn't use disconnectAll, which needs a signed-in account"
   );
 
-  for (const later of [
-    "this.databaseManager?.db?.close()",
-    'for (const directoryName of ["bin", "llama-cpp", "connectors", "skills", "skill-versions"])',
-  ]) {
+  for (const later of ["this.databaseManager?.db?.close()", "for (const directoryName of ["]) {
     const at = source.indexOf(later);
     assert.ok(at >= 0, `device cleanup still contains ${later}`);
     assert.ok(revoke < at, `connector logins are revoked before ${later}`);

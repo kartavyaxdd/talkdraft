@@ -136,3 +136,20 @@ test("self-hosted header JSON round-trips through the existing plaintext fallbac
     else process.env.SELF_HOSTED_STT_HEADERS = previous;
   }
 });
+
+test("Google Calendar credentials added to userData/.env survive a rewrite", async (t) => {
+  const names = ["GOOGLE_CALENDAR_CLIENT_ID", "GOOGLE_CALENDAR_CLIENT_SECRET"];
+  const previous = names.map((name) => process.env[name]);
+  t.after(() =>
+    names.forEach((name, i) => {
+      if (previous[i] === undefined) delete process.env[name];
+      else process.env[name] = previous[i];
+    })
+  );
+  for (const name of names) process.env[name] = `fixture-${name}`;
+  const env = new EnvironmentManager();
+  env._writeEnvFileAtomic = writeEnvFileAtomic;
+  await env.saveAllKeysToEnvFile();
+  const saved = require("dotenv").parse(fs.readFileSync(path.join(tmpUserData, ".env")));
+  for (const name of names) assert.equal(saved[name], `fixture-${name}`);
+});

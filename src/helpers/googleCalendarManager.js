@@ -1,4 +1,8 @@
 const { net } = require("electron");
+const { app } = require("electron");
+const path = require("path");
+const crypto = require("crypto");
+const CalendarActionQueue = require("./calendarActionQueue");
 const debugLogger = require("./debugLogger");
 const GoogleCalendarOAuth = require("./googleCalendarOAuth");
 const CalendarSyncScope = require("./calendarSyncScope");
@@ -68,6 +72,7 @@ class GoogleCalendarManager {
 
   start() {
     this._started = true;
+    this._startActionQueue();
     const signal = this._syncAbort.signal;
     this._loadAccounts();
     if (this.accounts.size === 0) return;
@@ -88,6 +93,7 @@ class GoogleCalendarManager {
   }
 
   _haltSync() {
+    clearInterval(this._actionTimer);
     this._syncAbort.abort();
     this._syncAbort = new CalendarSyncScope();
     this.syncRunner.stop();
@@ -99,6 +105,7 @@ class GoogleCalendarManager {
   // any, take over; nothing syncs again unless the manager was started.
   accountChanged() {
     this._haltSync();
+    this._actionQueue = null;
     this.accounts.clear();
     try {
       if (this._started) this.start();
@@ -178,7 +185,11 @@ class GoogleCalendarManager {
       // The refresh token: the access token has usually expired by now, and
       // Google refuses to revoke an expired one. Revoking either ends the grant.
       await Promise.allSettled(
-        tokens.map((login) => this.oauth.revokeToken(login.refresh_token || login.access_token))
+        tokens.map((login) =>
+          this.oauth.revokeToken(
+            this.oauth.decodeRefreshToken(login.refresh_token) || login.access_token
+          )
+        )
       );
     } catch (err) {
       debugLogger.error("Error revoking Google tokens", { error: err.message }, "gcal");
@@ -524,6 +535,97 @@ class GoogleCalendarManager {
 
   _broadcastAccountsChanged(accounts = this.getAccounts()) {
     broadcastToWindows("gcal-connection-changed", { accounts });
+  }
+
+  getActionQueue() {
+    if (!this._actionQueue) {
+      const account = this.databaseManager.activeAccountId ?? null;
+      const scope = crypto.createHash("sha256").update(JSON.stringify(account)).digest("hex");
+      this._actionQueue = new CalendarActionQueue(
+        path.join(app.getPath("userData"), "calendar-actions", `${scope}.json`),
+        (job, signal) => this._sendActionEvent(job, signal),
+        { log: (message, data) => debugLogger.error(message, data, "gcal") }
+      );
+    }
+    return this._actionQueue;
+  }
+
+  _startActionQueue() {
+    clearInterval(this._actionTimer);
+    this.retryActions();
+    this._actionTimer = setInterval(() => this.retryActions(), 60000);
+    this._actionTimer.unref?.();
+  }
+
+  retryActions() {
+    // The same policy/lifecycle which stops calendar reads also stops writes.
+    if (!this._started) return;
+    try {
+      void this.getActionQueue()
+        .retry(this._syncAbort.signal)
+        .catch((error) => {
+          debugLogger.error("Calendar action queue failed", { error: error.message }, "gcal");
+        });
+    } catch (error) {
+      debugLogger.error("Cannot read calendar action queue", { error: error.message }, "gcal");
+    }
+  }
+
+  enqueueActions(note) {
+    const email = this.databaseManager.getGoogleTokens()?.google_email || null;
+    this.getActionQueue().enqueue(note, email);
+    this.retryActions();
+  }
+
+  async _sendActionEvent(job, signal) {
+    // Pin the Google login when the job is created; reconnecting a different
+    // address must never move pending work to that address's calendar.
+    signal.throwIfAborted();
+    if (!job.email) {
+      const firstLogin = this.databaseManager.getGoogleTokens();
+      if (!firstLogin) throw new Error("Connect Google Calendar to sync meeting actions");
+      job.email = firstLogin.google_email;
+      this.getActionQueue().save();
+    }
+    const tokens = this.databaseManager.getGoogleTokensByEmail(job.email);
+    if (!tokens) throw new Error("Reconnect the original Google Calendar account");
+    if (!tokens.scope?.split(" ").includes("https://www.googleapis.com/auth/calendar.events")) {
+      throw new Error("Reconnect Google Calendar to allow event creation");
+    }
+    const loginSignal = this._syncAbort.forLogin(job.email, signal);
+    const accessToken = await this.oauth.getValidAccessToken(job.email);
+    loginSignal.throwIfAborted();
+    const request = async (suffix, options = {}) => {
+      loginSignal.throwIfAborted();
+      const response = await net.fetch(`${CALENDAR_API_BASE}/calendars/primary/events${suffix}`, {
+        ...options,
+        headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
+        signal: AbortSignal.any([loginSignal, AbortSignal.timeout(10000)]),
+        useSessionCookies: false,
+      });
+      loginSignal.throwIfAborted();
+      if (!response.ok) {
+        const error = new Error(`Google Calendar action request failed (${response.status})`);
+        error.statusCode = response.status;
+        throw error;
+      }
+      return response.json();
+    };
+    const params = new URLSearchParams({
+      privateExtendedProperty: `owInstanceKey=${job.key}`,
+      maxResults: "1",
+    });
+    const existing = await request(`?${params}`);
+    if (existing.items?.length) return;
+    try {
+      await request("", { method: "POST", body: JSON.stringify(job.event) });
+    } catch (error) {
+      // A lost POST response is safe to retry: the deterministic event ID
+      // collides. Verify its private key rather than trusting any conflict.
+      if (error.statusCode !== 409) throw error;
+      const event = await request(`/${job.event.id}`);
+      if (event.extendedProperties?.private?.owInstanceKey !== job.key) throw error;
+    }
   }
 
   async _apiGet(path, accountEmail = null, signal = this._syncAbort.signal) {

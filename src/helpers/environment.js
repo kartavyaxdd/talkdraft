@@ -49,6 +49,10 @@ const PERSISTED_KEYS = [
   "AZURE_OPENAI_API_VERSION",
   "VERTEX_PROJECT",
   "VERTEX_LOCATION",
+  // Added to userData/.env by hand; rewriting the file must keep them. Google
+  // doesn't treat a desktop app's client secret as confidential.
+  "GOOGLE_CALENDAR_CLIENT_ID",
+  "GOOGLE_CALENDAR_CLIENT_SECRET",
   // Written by the Settings debug toggle (set-debug-logging)
   "OPENWHISPR_LOG_LEVEL",
   // "bundled" turns off model catalog updates (Settings privacy toggle, or managed installs)

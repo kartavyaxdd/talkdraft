@@ -1,3 +1,15 @@
+export interface CalendarActionState {
+  userName: string;
+  calendarSync: { mode: "review" | "auto" };
+  jobs: {
+    key: string;
+    email: string | null;
+    status: "pending" | "approved";
+    event: { summary: string; description: string; start: { date?: string; dateTime?: string } };
+    error?: string;
+  }[];
+}
+
 export interface GoogleCalendar {
   id: string;
   summary: string;

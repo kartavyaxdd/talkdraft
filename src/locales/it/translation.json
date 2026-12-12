@@ -1,10 +1,26 @@
 {
+  "calendarActions": {
+    "title": "Attività delle riunioni",
+    "help": "Inserisci il tuo nome e collega Google Calendar. Le attività vanno nel calendario principale del primo account collegato. Ricollega gli account esistenti per creare eventi. La revisione è predefinita; la modalità automatica aggiunge subito le nuove attività.",
+    "userName": "Il tuo nome",
+    "mode": "Modalità di sincronizzazione",
+    "review": "Rivedi prima di aggiungere",
+    "auto": "Aggiungi automaticamente",
+    "save": "Salva impostazioni",
+    "saved": "Salvato",
+    "failed": "Impossibile aggiornare le attività. Riprova.",
+    "empty": "Nessuna attività in attesa.",
+    "approve": "Approva",
+    "dismiss": "Ignora",
+    "queued": "Approvata; in attesa di sincronizzazione.",
+    "retry": "Sincronizzazione non riuscita. Nuovo tentativo automatico; controlla la connessione o ricollega Google Calendar."
+  },
   "settings": {
     "language": {
       "sectionTitle": "Lingua",
       "sectionDescription": "Imposta separatamente la lingua dell'interfaccia e quella di trascrizione",
       "uiLabel": "Lingua dell'interfaccia",
-      "uiDescription": "Scegli la lingua usata nell'interfaccia di OpenWhispr",
+      "uiDescription": "Scegli la lingua usata nell'interfaccia di TalkDraft",
       "transcriptionLabel": "Lingua di trascrizione",
       "transcriptionDescription": "Scegli la lingua che parli per una trascrizione più accurata",
       "chineseScriptLabel": "Scrittura cinese (dettatura)",
@@ -70,12 +86,12 @@
     },
     "openControlPanel": "Apri pannello di controllo",
     "hideControlPanel": "Nascondi pannello di controllo",
-    "quit": "Esci da OpenWhispr",
-    "tooltip": "OpenWhispr - Dettatura vocale"
+    "quit": "Esci da TalkDraft",
+    "tooltip": "TalkDraft - Dettatura vocale"
   },
   "menu": {
-    "appLabel": "OpenWhispr",
-    "quit": "Esci da OpenWhispr",
+    "appLabel": "TalkDraft",
+    "quit": "Esci da TalkDraft",
     "speech": "Voce",
     "settings": "Impostazioni...",
     "help": "Aiuto",
@@ -94,8 +110,8 @@
       "message": "Impossibile aprire il link nel browser:\n{{url}}\n\nErrore: {{error}}"
     },
     "loadFailure": {
-      "title": "Caricamento di OpenWhispr non riuscito",
-      "message": "OpenWhispr non ha potuto caricare la sua interfaccia.",
+      "title": "Caricamento di TalkDraft non riuscito",
+      "message": "TalkDraft non ha potuto caricare la sua interfaccia.",
       "detail": {
         "window": "Finestra: {{windowName}}",
         "error": "Errore {{errorCode}}: {{errorDescription}}",
@@ -106,17 +122,17 @@
   },
   "startup": {
     "error": {
-      "title": "Errore di avvio di OpenWhispr",
+      "title": "Errore di avvio di TalkDraft",
       "message": "Impossibile avviare l'applicazione:\n\n{{error}}\n\nSegnala questo problema."
     },
     "globeHotkey": {
       "title": "Tasto Globe non disponibile",
-      "message": "OpenWhispr non è riuscito ad attivare il tasto Globe.",
+      "message": "TalkDraft non è riuscito ad attivare il tasto Globe.",
       "details": {
         "unknown": "Errore sconosciuto durante l'avvio del listener Globe.",
         "fallback": "La scorciatoia Globe resterà disabilitata; le scorciatoie esistenti continueranno a funzionare.",
         "devHint": "Esegui `npm run compile:globe` e ricompila l'app per rigenerare il binario.",
-        "reinstallHint": "Reinstalla OpenWhispr o contatta il supporto se il problema persiste."
+        "reinstallHint": "Reinstalla TalkDraft o contatta il supporto se il problema persiste."
       }
     }
   },
@@ -134,13 +150,13 @@
       "holdNeedsReleaseKey": "Tieni premuto per parlare richiede un tasto di cui macOS rilevi il rilascio: Globo, un tasto destro come Opzione destra o una scorciatoia con modificatore. Tocca funziona con qualsiasi tasto.",
       "holdNeedsRegularKey": "Per usare Tieni premuto, aggiungi un tasto normale alla scorciatoia, ad esempio Control+Alt+Space. Il desktop non può rilevare la pressione prolungata dei soli tasti modificatori.",
       "holdNeedsGnomePortal": "Per usare Tieni premuto, GNOME ha bisogno del portale delle scorciatoie globali, incluso da GNOME 48 in poi. Tocca funziona anche senza.",
-      "holdKeyNotRecognized": "Per usare Tieni premuto, scegli un'altra scorciatoia: il listener di tasti di OpenWhispr non riconosce un tasto di \"{{hotkey}}\". Tocca funziona con questa.",
+      "holdKeyNotRecognized": "Per usare Tieni premuto, scegli un'altra scorciatoia: il listener di tasti di TalkDraft non riconosce un tasto di \"{{hotkey}}\". Tocca funziona con questa.",
       "registrationFailed": "Impossibile registrare \"{{hotkey}}\". Potrebbe essere in uso da un'altra applicazione.",
       "windowsKeyListenerMissing": "\"{{hotkey}}\" richiede il listener di tasti di Windows, che manca in questa installazione. Scegli una scorciatoia con un tasto normale.",
       "updateFailedCheckFormat": "Impossibile aggiornare la scorciatoia a \"{{hotkey}}\". Verifica che il formato sia valido.",
       "trySuggestions": "Prova: {{suggestions}}",
       "slotConflict": "Questa scorciatoia è già utilizzata per {{slot}}.",
-      "cosmicConfigReadOnly": "OpenWhispr non ha potuto salvare la scorciatoia nella configurazione di COSMIC. Verifica che ~/.config/cosmic sia scrivibile."
+      "cosmicConfigReadOnly": "TalkDraft non ha potuto salvare la scorciatoia nella configurazione di COSMIC. Verifica che ~/.config/cosmic sia scrivibile."
     }
   },
   "systemSettings": {
@@ -188,8 +204,8 @@
     "close": "Chiudi"
   },
   "windows": {
-    "pttUnavailable": "Il listener di tasti di OpenWhispr non è disponibile.",
-    "listenerBlocked": "Windows ha bloccato il listener di tasti di OpenWhispr, cosa che può fare un antivirus. Finché non riavvii OpenWhispr, la dettatura usa \"{{hotkey}}\" in modalità Tocca, e Tieni premuto e le scorciatoie di soli tasti modificatori sono disattivati."
+    "pttUnavailable": "Il listener di tasti di TalkDraft non è disponibile.",
+    "listenerBlocked": "Windows ha bloccato il listener di tasti di TalkDraft, cosa che può fare un antivirus. Finché non riavvii TalkDraft, la dettatura usa \"{{hotkey}}\" in modalità Tocca, e Tieni premuto e le scorciatoie di soli tasti modificatori sono disattivati."
   },
   "common": {
     "continue": "Continua",
@@ -247,13 +263,13 @@
     "managedDeviceAndWorkspace": "Dispositivo e spazio di lavoro gestiti",
     "deviceLocalOnly": "Questo dispositivo usa solo elaborazione locale. Le funzioni cloud non sono disponibili, anche per gli account già connessi.",
     "deviceSignInRequired": "La tua organizzazione richiede l’accesso su questo dispositivo.",
-    "devicePolicyInvalid": "La policy del dispositivo non è leggibile o non è valida. Contatta l’amministratore. OpenWhispr non può essere usato finché la policy non viene corretta.",
+    "devicePolicyInvalid": "La policy del dispositivo non è leggibile o non è valida. Contatta l’amministratore. TalkDraft non può essere usato finché la policy non viene corretta.",
     "deviceWorkspaceUnavailable": "Questo dispositivo richiede elaborazione locale, ma la policy dello spazio di lavoro dell’account salvato non è disponibile. Esci per continuare senza quell’account o contatta l’amministratore."
   },
   "onboarding": {
     "rehaul": {
       "permissions": {
-        "title": "Configura OpenWhispr in 3 minuti",
+        "title": "Configura TalkDraft in 3 minuti",
         "microphoneDescription": "Ascolta solo mentre registri.",
         "accessibilityDescription": "Incolla il testo in qualsiasi app.",
         "systemAudioTitle": "Audio di Sistema",
@@ -266,7 +282,7 @@
         "title": "Quali lingue parli?",
         "titleLineOne": "Quali lingue",
         "titleLineTwo": "parli?",
-        "description": "Seleziona tutte le opzioni pertinenti. Questo aiuta OpenWhispr a riconoscere i cambi di lingua con maggiore precisione."
+        "description": "Seleziona tutte le opzioni pertinenti. Questo aiuta TalkDraft a riconoscere i cambi di lingua con maggiore precisione."
       },
       "dictationHotkey": {
         "title": "Scegli la tua scorciatoia per dettare",
@@ -276,9 +292,9 @@
         "activation": "Toccare o tenere premuto?"
       },
       "assistantHotkey": {
-        "title": "Configura OpenWhispr Assistant",
+        "title": "Configura TalkDraft Assistant",
         "titleLineOne": "Configura",
-        "titleLineTwo": "OpenWhispr Assistant",
+        "titleLineTwo": "TalkDraft Assistant",
         "description": "La tua scorciatoia per un’IA che legge lo schermo, ragiona a fondo, modifica testo e agisce.",
         "highlights": {
           "models": {
@@ -310,15 +326,15 @@
         "title": "Prova la tua prima dettatura",
         "titleLineOne": "Prova la tua",
         "titleLineTwo": "prima dettatura",
-        "description": "Premi {{hotkey}} e inizia a parlare. OpenWhispr trasformerà la tua voce in testo.",
+        "description": "Premi {{hotkey}} e inizia a parlare. TalkDraft trasformerà la tua voce in testo.",
         "founder": "Ciao, sono Gabe, il fondatore. Grazie per provare OpenWhispr!",
-        "prompt": "Clicca nel riquadro qui sotto, premi la tua scorciatoia e dimmi: cosa vorresti che OpenWhispr facesse per te?",
-        "placeholder": "Clicca qui, poi premi la tua scorciatoia. OpenWhispr scrive in qualsiasi campo di testo."
+        "prompt": "Clicca nel riquadro qui sotto, premi la tua scorciatoia e dimmi: cosa vorresti che TalkDraft facesse per te?",
+        "placeholder": "Clicca qui, poi premi la tua scorciatoia. TalkDraft scrive in qualsiasi campo di testo."
       },
       "assistantDemo": {
-        "title": "Scopri OpenWhispr Assistant",
+        "title": "Scopri TalkDraft Assistant",
         "titleLineOne": "Ecco",
-        "titleLineTwo": "OpenWhispr Assistant",
+        "titleLineTwo": "TalkDraft Assistant",
         "email": {
           "subject": "Un caffè la prossima settimana?",
           "senderName": "Maria Alvarez",
@@ -339,19 +355,19 @@
         },
         "scenarios": {
           "calendarScreen": {
-            "description": "Premi {{hotkey}} e di’ cosa vuoi rispondere. OpenWhispr legge lo schermo, controlla il tuo calendario e trasforma un pensiero veloce in una risposta con i tuoi orari liberi.",
+            "description": "Premi {{hotkey}} e di’ cosa vuoi rispondere. TalkDraft legge lo schermo, controlla il tuo calendario e trasforma un pensiero veloce in una risposta con i tuoi orari liberi.",
             "prompt": "Prova a dire: «Rispondi che mi farebbe piacere e indica alcuni orari in cui sono libero la prossima settimana»."
           },
           "screen": {
-            "description": "Premi {{hotkey}} e di’ cosa vuoi rispondere, anche se non sai bene come formularlo. OpenWhispr legge l’e-mail sullo schermo e la scrive per te.",
+            "description": "Premi {{hotkey}} e di’ cosa vuoi rispondere, anche se non sai bene come formularlo. TalkDraft legge l’e-mail sullo schermo e la scrive per te.",
             "prompt": "Prova a dire: «Rispondi di condividere solo i punti principali per ora, e sì, aggiungi pure Sarah»."
           },
           "calendar": {
-            "description": "Premi {{hotkey}} e di’ cosa vuoi rispondere. OpenWhispr controlla gli orari liberi nel calendario e trasforma un pensiero veloce in un’e-mail pronta da inviare.",
+            "description": "Premi {{hotkey}} e di’ cosa vuoi rispondere. TalkDraft controlla gli orari liberi nel calendario e trasforma un pensiero veloce in un’e-mail pronta da inviare.",
             "prompt": "Prova a dire: «Rispondi a Maria che parlerei volentieri del lancio e indica alcuni orari liberi la prossima settimana»."
           },
           "general": {
-            "description": "Premi {{hotkey}} e di’ cosa vuoi rispondere, anche se non sai bene come formularlo. OpenWhispr trasforma un pensiero veloce in un’e-mail pronta da inviare.",
+            "description": "Premi {{hotkey}} e di’ cosa vuoi rispondere, anche se non sai bene come formularlo. TalkDraft trasforma un pensiero veloce in un’e-mail pronta da inviare.",
             "prompt": "Prova a dire: «Rispondi ad Alex di condividere solo i punti principali per ora, e sì, aggiungi pure Sarah»."
           }
         }
@@ -363,13 +379,13 @@
         "typing": "Sta scrivendo…"
       },
       "notes": {
-        "title": "Registra le riunioni senza bot con OpenWhispr Notes",
+        "title": "Registra le riunioni senza bot con TalkDraft Notes",
         "titleLineOne": "Registra le riunioni senza bot",
-        "titleLineTwoPrefix": "con OpenWhispr",
+        "titleLineTwoPrefix": "con TalkDraft",
         "titleLineTwoBrand": "Notes",
-        "description": "OpenWhispr trasforma la tua conversazione in note chiare. Nessun bot per riunioni entra nella tua chiamata.",
+        "description": "TalkDraft trasforma la tua conversazione in note chiare. Nessun bot per riunioni entra nella tua chiamata.",
         "hero": {
-          "description": "Registra la riunione e lascia che OpenWhispr trasformi la conversazione in note chiare e organizzate.",
+          "description": "Registra la riunione e lascia che TalkDraft trasformi la conversazione in note chiare e organizzate.",
           "chat": "Chatta con le note della riunione",
           "transcript": "Rivedi la trascrizione completa",
           "speakers": "Scopri chi ha detto cosa"
@@ -385,9 +401,9 @@
         }
       },
       "setupChoice": {
-        "title": "Scegli la tua configurazione di OpenWhispr",
+        "title": "Scegli la tua configurazione di TalkDraft",
         "titleLineOne": "Scegli la tua configurazione",
-        "titleLineTwo": "di OpenWhispr",
+        "titleLineTwo": "di TalkDraft",
         "description": "Scegli l’opzione più adatta al tuo modo di lavorare.",
         "unavailable": {
           "title": "Nessuna opzione di configurazione disponibile",
@@ -607,14 +623,14 @@
       "accessibilityTitle": "Accessibilità",
       "accessibilityDescription": "Digita il testo finale direttamente nell'app in cui ti trovi — documenti, email, chat.",
       "testAndGrant": "Testa e concedi",
-      "requiredForApp": "Necessario per usare OpenWhispr",
+      "requiredForApp": "Necessario per usare TalkDraft",
       "microphoneRequired": "Accesso al microfono richiesto",
       "openSystemSettings": "Apri Impostazioni di Sistema",
       "systemAudioTitle": "Audio di Sistema",
       "systemAudioDescription": "Permette al registratore delle riunioni di sentire l'altro lato delle tue chiamate — riunioni, lezioni, podcast. Puoi attivarlo più tardi nelle Impostazioni.",
       "optional": "Facoltativo",
       "recommended": "Consigliato",
-      "accessibilityTroubleshooting": "In Impostazioni di Sistema → Accessibilità, disattiva l'interruttore di OpenWhispr e riattivalo. Se OpenWhispr non compare nell'elenco, fai clic su + e aggiungilo dalla cartella Applicazioni. Ancora problemi? Scrivi a support@openwhispr.com."
+      "accessibilityTroubleshooting": "In Impostazioni di Sistema → Accessibilità, disattiva l'interruttore di TalkDraft e riattivalo. Se TalkDraft non compare nell'elenco, fai clic su + e aggiungilo dalla cartella Applicazioni. Ancora problemi? Scrivi a support@openwhispr.com."
     },
     "transcription": {
       "title": "Configurazione trascrizione",
@@ -640,12 +656,12 @@
       "continue": "Continua comunque"
     },
     "useCase": {
-      "title": "Come userai OpenWhispr?",
+      "title": "Come userai TalkDraft?",
       "titleLineOne": "Come userai",
-      "titleLineTwo": "OpenWhispr?",
+      "titleLineTwo": "TalkDraft?",
       "description": "Scegli tutte le opzioni pertinenti. Adatteremo la configurazione.",
       "noteLabel": "C'è altro che vorresti farci sapere?",
-      "notePlaceholder": "Raccontaci come pensi di usare OpenWhispr (facoltativo)",
+      "notePlaceholder": "Raccontaci come pensi di usare TalkDraft (facoltativo)",
       "proceedToSetup": "Continua la configurazione",
       "options": {
         "dictation": {
@@ -678,7 +694,7 @@
     "meeting": {
       "title": "Note delle riunioni",
       "description": "Cattura e riassumi le tue riunioni",
-      "autoDetect": "OpenWhispr rileva automaticamente quando sei in riunione e ti propone di avviare le note — nulla viene registrato senza di te.",
+      "autoDetect": "TalkDraft rileva automaticamente quando sei in riunione e ti propone di avviare le note — nulla viene registrato senza di te.",
       "hotkeyLabel": "Scorciatoia riunione",
       "hotkeyHint": "Facoltativa — premila in qualsiasi riunione per avviare subito una nota."
     },
@@ -720,15 +736,15 @@
       "return": "Torna alla configurazione",
       "missingApp": "Oppure seleziona l’app con +",
       "failed": "Impossibile verificare l’accesso.",
-      "microphone": "Attiva OpenWhispr in Microfono.",
-      "accessibility": "Trascina OpenWhispr in Accessibilità e attivalo.",
-      "selectApp": "In Privacy e sicurezza, apri System & App Protection Override e seleziona OpenWhispr.",
-      "systemAudio": "Attiva OpenWhispr in Solo registrazione audio di sistema.",
-      "screenContext": "Trascina OpenWhispr in Registrazione schermo e audio di sistema e attivalo.",
+      "microphone": "Attiva TalkDraft in Microfono.",
+      "accessibility": "Trascina TalkDraft in Accessibilità e attivalo.",
+      "selectApp": "In Privacy e sicurezza, apri System & App Protection Override e seleziona TalkDraft.",
+      "systemAudio": "Attiva TalkDraft in Solo registrazione audio di sistema.",
+      "screenContext": "Trascina TalkDraft in Registrazione schermo e audio di sistema e attivalo.",
       "settings": "Impostazioni",
       "check": "Ricontrolla",
       "restart": "Riavvia l’app",
-      "restartRequired": "Riavvia OpenWhispr per applicare l’accesso allo schermo."
+      "restartRequired": "Riavvia TalkDraft per applicare l’accesso allo schermo."
     }
   },
   "streaming": {
@@ -747,14 +763,14 @@
   "controlPanel": {
     "updateRequiredByOrg": {
       "title": "Aggiornamento richiesto",
-      "description": "La tua organizzazione richiede OpenWhispr {{version}} o versioni successive. Aggiorna l'app.",
-      "contactIT": "La tua organizzazione richiede OpenWhispr {{version}} o successivo. Contatta il reparto IT per installare una versione approvata."
+      "description": "La tua organizzazione richiede TalkDraft {{version}} o versioni successive. Aggiorna l'app.",
+      "contactIT": "La tua organizzazione richiede TalkDraft {{version}} o successivo. Contatta il reparto IT per installare una versione approvata."
     },
     "update": {
       "readyTitle": "Aggiornamento pronto da installare",
       "readyDescription": "Fai clic su 'Installa aggiornamento' per riavviare con l'ultima versione.",
       "installTitle": "Installa aggiornamento",
-      "installDescription": "OpenWhispr verrà riavviato per applicare l'aggiornamento. Il lavoro in corso verrà salvato.",
+      "installDescription": "TalkDraft verrà riavviato per applicare l'aggiornamento. Il lavoro in corso verrà salvato.",
       "couldNotInstallTitle": "Impossibile installare l'aggiornamento",
       "couldNotInstallDescription": "Qualcosa è andato storto. Riprova.",
       "couldNotDownloadTitle": "Impossibile scaricare l'aggiornamento",
@@ -769,7 +785,7 @@
     },
     "accessibilityMissing": {
       "title": "Autorizzazioni di accessibilità necessarie",
-      "description": "Abbiamo rilevato che OpenWhispr ha bisogno delle autorizzazioni di accessibilità per funzionare correttamente. Abilitale qui sotto."
+      "description": "Abbiamo rilevato che TalkDraft ha bisogno delle autorizzazioni di accessibilità per funzionare correttamente. Abilitale qui sotto."
     },
     "billing": {
       "pastDueTitle": "Non siamo riusciti a elaborare il pagamento",
@@ -977,7 +993,7 @@
           "modelNotFound": "AWS Bedrock non ha trovato il modello selezionato nella regione {{region}}. Controlla l’ID del modello e la sua disponibilità in quella regione.",
           "configurationRejected": "AWS Bedrock ha rifiutato la configurazione del modello per la regione {{region}}. Controlla l’ID del modello, il profilo di inferenza e la regione.",
           "notConfigured": "AWS Bedrock non è configurato correttamente. Controlla la regione e le credenziali AWS.",
-          "serviceUnavailable": "AWS Bedrock è temporaneamente non disponibile a causa dell’elevata richiesta. È un problema del servizio AWS, non un’interruzione di OpenWhispr. Riprova tra qualche minuto.",
+          "serviceUnavailable": "AWS Bedrock è temporaneamente non disponibile a causa dell’elevata richiesta. È un problema del servizio AWS, non un’interruzione di TalkDraft. Riprova tra qualche minuto.",
           "throttled": "AWS Bedrock sta limitando temporaneamente le richieste perché ne riceve troppe. Attendi un momento e riprova. Se il problema continua, chiedi all’amministratore AWS di controllare l’utilizzo e le quote di Bedrock.",
           "timeout": "AWS Bedrock non ha risposto in tempo. Riprova. Se il problema continua, controlla la connessione Internet e lo stato del servizio AWS Bedrock.",
           "network": "Impossibile raggiungere AWS Bedrock. Controlla la connessione Internet e riprova.",
@@ -1078,7 +1094,7 @@
       "translit": "Traslittera in caratteri latini"
     },
     "elevenlabs": {
-      "keytermsNote": "OpenWhispr invia a ElevenLabs i termini compatibili del tuo dizionario. ElevenLabs applica un sovrapprezzo del 20% quando vengono inclusi."
+      "keytermsNote": "TalkDraft invia a ElevenLabs i termini compatibili del tuo dizionario. ElevenLabs applica un sovrapprezzo del 20% quando vengono inclusi."
     },
     "zoom": {
       "premiumNote": "English Pro richiede l’accesso ai modelli premium di Zoom Scribe."
@@ -1157,7 +1173,7 @@
         "managedRouteInvalid": "La trascrizione gestita non è potuta partire per un'incoerenza di configurazione. Riprova o contatta l'amministratore.",
         "managedAuthRejected": "Le credenziali di trascrizione gestita della tua organizzazione sono state rifiutate. Contatta l'amministratore.",
         "managedRequestRejected": "Il servizio di trascrizione della tua organizzazione ha rifiutato questo audio (HTTP {{status}}). Riprova o contatta l'amministratore.",
-        "managedResponseMalformed": "Il servizio di trascrizione della tua organizzazione ha inviato una risposta che OpenWhispr non è riuscito a leggere. Riprova o contatta l'amministratore.",
+        "managedResponseMalformed": "Il servizio di trascrizione della tua organizzazione ha inviato una risposta che TalkDraft non è riuscito a leggere. Riprova o contatta l'amministratore.",
         "managedChunkTooLarge": "Non è stato possibile dividere questo audio in parti abbastanza piccole per il servizio di trascrizione della tua organizzazione. Contatta l'amministratore.",
         "streamingOnlyProvider": "Questo provider supporta solo la trascrizione dal vivo. Scegli un altro provider per i caricamenti di file e i nuovi tentativi.",
         "providerKeyMissing": "Nessuna chiave API impostata per il tuo provider di trascrizione. Aggiungila in Impostazioni → Riconoscimento vocale.",
@@ -1190,22 +1206,22 @@
         "notAppliedTitle": "Modifica della selezione non applicata",
         "changed": "Il testo selezionato o l’app di destinazione è cambiato durante l’elaborazione. Non è stato sostituito nulla.",
         "expired": "La modifica è scaduta. Seleziona di nuovo il testo e riprova.",
-        "pasteFailed": "OpenWhispr ha generato la modifica, ma non ha potuto sostituire il testo selezionato.",
-        "modifiersHeld": "OpenWhispr ha generato la modifica, ma un tasto modificatore (come Ctrl o Maiusc) era ancora premuto, quindi non è stata applicata. La modifica è negli appunti.",
-        "modifiersHeldClipboardFailed": "OpenWhispr ha generato la modifica, ma un tasto modificatore (come Ctrl o Maiusc) era ancora premuto, quindi non è stata applicata e non è stato possibile copiarla negli appunti.",
-        "unavailable": "OpenWhispr non ha potuto leggere in sicurezza il testo selezionato. Controlla i permessi di accessibilità o automazione.",
+        "pasteFailed": "TalkDraft ha generato la modifica, ma non ha potuto sostituire il testo selezionato.",
+        "modifiersHeld": "TalkDraft ha generato la modifica, ma un tasto modificatore (come Ctrl o Maiusc) era ancora premuto, quindi non è stata applicata. La modifica è negli appunti.",
+        "modifiersHeldClipboardFailed": "TalkDraft ha generato la modifica, ma un tasto modificatore (come Ctrl o Maiusc) era ancora premuto, quindi non è stata applicata e non è stato possibile copiarla negli appunti.",
+        "unavailable": "TalkDraft non ha potuto leggere in sicurezza il testo selezionato. Controlla i permessi di accessibilità o automazione.",
         "tooLarge": "La selezione è troppo grande. Seleziona al massimo 6.000 caratteri.",
         "reasoningFailed": "L’IA non ha potuto completare la modifica. Il testo originale non è stato cambiato.",
         "invalidResponse": "L’IA ha restituito una risposta di modifica non valida. Non è stato sostituito nulla. Seleziona il testo e riprova.",
         "emptyResponse": "L’IA ha restituito una modifica vuota. Non è stato sostituito nulla. Prova con un’istruzione più specifica.",
         "truncatedResponse": "L’IA si è fermata prima di completare la modifica. Non è stato sostituito nulla. Prova a selezionare meno testo.",
-        "wlCopyMissing": "OpenWhispr ha generato la modifica, ma su questo desktop le app Wayland possono leggere il testo incollato solo tramite wl-copy. Installa wl-clipboard per applicare le modifiche.",
-        "wlCopyFailed": "OpenWhispr ha generato la modifica, ma wl-copy non è riuscito a copiarla per le app Wayland, quindi non è stata applicata."
+        "wlCopyMissing": "TalkDraft ha generato la modifica, ma su questo desktop le app Wayland possono leggere il testo incollato solo tramite wl-copy. Installa wl-clipboard per applicare le modifiche.",
+        "wlCopyFailed": "TalkDraft ha generato la modifica, ma wl-copy non è riuscito a copiarla per le app Wayland, quindi non è stata applicata."
       },
       "pastePermission": {
         "title": "Consenti di incollare automaticamente",
-        "description": "Abilita OpenWhispr in Impostazioni di Sistema → Privacy e sicurezza → Accessibilità.",
-        "settingsFailed": "Impossibile aprire le impostazioni. Apri Impostazioni di Sistema → Privacy e sicurezza → Accessibilità e abilita OpenWhispr.",
+        "description": "Abilita TalkDraft in Impostazioni di Sistema → Privacy e sicurezza → Accessibilità.",
+        "settingsFailed": "Impossibile aprire le impostazioni. Apri Impostazioni di Sistema → Privacy e sicurezza → Accessibilità e abilita TalkDraft.",
         "manualPaste": "Copia il testo qui sotto, poi premi {{shortcut}} per incollarlo.",
         "openSettings": "Apri impostazioni",
         "copyToClipboard": "Copia negli appunti",
@@ -1217,7 +1233,7 @@
       "pasteFailed": {
         "title": "Impossibile incollare automaticamente"
       },
-      "interruptedRecordingRecovered": "Recuperata dopo la chiusura di OpenWhispr prima della fine di questa dettatura.",
+      "interruptedRecordingRecovered": "Recuperata dopo la chiusura di TalkDraft prima della fine di questa dettatura.",
       "waylandClipboard": {
         "title": "Trascrizione non incollata",
         "wlCopyMissing": "Su questo desktop, le app Wayland possono leggere il testo incollato solo tramite wl-copy. Installa wl-clipboard per incollare le tue dettature.",
@@ -1295,7 +1311,7 @@
       "micErrors": {
         "accessFailed": "Accesso al microfono non riuscito. Riprova.",
         "noMicrophones": "Nessun microfono rilevato. Collega o seleziona un microfono in {{settingsPath}}.",
-        "permissionDenied": "Permesso negato. Apri {{privacyPath}} e consenti OpenWhispr.",
+        "permissionDenied": "Permesso negato. Apri {{privacyPath}} e consenti TalkDraft.",
         "couldNotStart": "Impossibile avviare il microfono selezionato. Scegli un dispositivo in {{settingsPath}} e ripeti il test.",
         "noActiveInput": "Nessun ingresso audio attivo trovato. Scegli un microfono in {{settingsPath}}.",
         "unknown": "Accesso al microfono non riuscito: {{error}}. Seleziona un altro dispositivo e riprova.",
@@ -1324,8 +1340,8 @@
         "accessibilityNeeded": "Concedi i permessi di accessibilità nelle impostazioni di sistema per abilitare l'incollaggio automatico.",
         "windowsReady": "Windows non richiede permessi speciali per l'incollaggio automatico. È tutto pronto!",
         "linuxReadyWithMethod": "L'incollaggio automatico è disponibile tramite {{method}}. È tutto pronto!",
-        "waylandClipboardMode": "L'incollaggio automatico non è disponibile in questa sessione Wayland. OpenWhispr copierà il testo negli appunti e potrai incollare con Ctrl+V.",
-        "optionalPasteTool": "Per l'incollaggio automatico, installa {{tool}}:\n\n{{installCmd}}{{waylandNote}}\n\nAnche senza questo puoi usare OpenWhispr: il testo verrà copiato negli appunti e potrai incollare con Ctrl+V."
+        "waylandClipboardMode": "L'incollaggio automatico non è disponibile in questa sessione Wayland. TalkDraft copierà il testo negli appunti e potrai incollare con Ctrl+V.",
+        "optionalPasteTool": "Per l'incollaggio automatico, installa {{tool}}:\n\n{{installCmd}}{{waylandNote}}\n\nAnche senza questo puoi usare TalkDraft: il testo verrà copiato negli appunti e potrai incollare con Ctrl+V."
       },
       "alerts": {
         "accessibilityNeeded": "Permessi di accessibilità necessari! Concedili nelle impostazioni di sistema."
@@ -1338,7 +1354,7 @@
         "defaultPasteTool": "xdotool",
         "xdotoolXwayland": "xdotool (app XWayland)"
       },
-      "accessibilityTestText": "Test accessibilità OpenWhispr",
+      "accessibilityTestText": "Test accessibilità TalkDraft",
       "warning": {
         "messages": {
           "macos": "Controlla le impostazioni Audio per selezionare il dispositivo di ingresso",
@@ -1352,7 +1368,7 @@
   },
   "auth": {
     "sessionExpired": "Sessione scaduta",
-    "unconfirmedSession": "Non è stato possibile confermare il tuo accesso, quindi non è stato modificato nulla. Riprova quando OpenWhispr potrà raggiungere i suoi server.",
+    "unconfirmedSession": "Non è stato possibile confermare il tuo accesso, quindi non è stato modificato nulla. Riprova quando TalkDraft potrà raggiungere i suoi server.",
     "cloudNotConfigured": "Cloud non configurato",
     "common": {
       "back": "Indietro",
@@ -1418,7 +1434,7 @@
       "emailRequired": "Inserisci la tua email di lavoro per usare l’SSO.",
       "failed": "Accesso SSO non riuscito. Riprova.",
       "companySignInTitle": "Usa l'accesso aziendale",
-      "requiredDescription": "{{domain}} richiede l'SSO per OpenWhispr.",
+      "requiredDescription": "{{domain}} richiede l'SSO per TalkDraft.",
       "availableDescription": "Il tuo account {{domain}} è pronto per l'SSO aziendale.",
       "useEmailInstead": "Usa invece e-mail e password"
     },
@@ -1430,7 +1446,7 @@
       "protocolUnavailable": "Accesso dal browser non disponibile — registra di nuovo il protocollo openwhispr:// nelle impostazioni Applicazioni predefinite del sistema."
     },
     "welcomeSubtitle": "Il potere della tua voce. Alle tue condizioni.",
-    "welcomeTitle": "Benvenuto in OpenWhispr"
+    "welcomeTitle": "Benvenuto in TalkDraft"
   },
   "cleanupPrompt": "Correzione",
   "developerSection": {
@@ -1652,14 +1668,14 @@
     "recheckChecking": "Verifica...",
     "title": "Incollaggio automatico",
     "usingMethodPrefix": "In uso",
-    "waylandClipboardDescription": "L'incollaggio automatico non è disponibile in questa sessione Wayland. OpenWhispr copierà il testo negli appunti, così potrai incollare manualmente con Ctrl+V.",
+    "waylandClipboardDescription": "L'incollaggio automatico non è disponibile in questa sessione Wayland. TalkDraft copierà il testo negli appunti, così potrai incollare manualmente con Ctrl+V.",
     "waylandClipboardTitle": "Modalità appunti su Wayland",
     "windowsReady": "Windows supporta l'incollaggio automatico senza configurazione aggiuntiva!",
-    "withoutToolPrefix": "Senza questo strumento, OpenWhispr copierà il testo negli appunti. Potrai poi incollare manualmente con Ctrl+V.",
+    "withoutToolPrefix": "Senza questo strumento, TalkDraft copierà il testo negli appunti. Potrai poi incollare manualmente con Ctrl+V.",
     "wtypeFallbackDescription": "wtype è il metodo di incollaggio automatico preferito per questo compositor wlroots. È disponibile un'alternativa, ma potrebbe essere meno affidabile.",
     "xwaylandAppsOnly": "l'incollaggio automatico funziona solo per le app XWayland",
     "wlClipboardTitle": "Installa wl-clipboard per incollare nelle app Wayland",
-    "wlClipboardDescription": "Su questo desktop, le app Wayland possono leggere il testo copiato da OpenWhispr solo tramite wl-copy. Per incollarvi la dettatura, installa wl-clipboard:"
+    "wlClipboardDescription": "Su questo desktop, le app Wayland possono leggere il testo copiato da TalkDraft solo tramite wl-copy. Per incollarvi la dettatura, installa wl-clipboard:"
   },
   "promptStudio": {
     "common": {
@@ -1820,7 +1836,7 @@
       "offline": "Offline",
       "offlineAccount": {
         "title": "Dati dell'ultimo accesso",
-        "description": "La sincronizzazione e le modifiche all'account sono in pausa finché OpenWhispr non potrà raggiungere i suoi server."
+        "description": "La sincronizzazione e le modifiche all'account sono in pausa finché TalkDraft non potrà raggiungere i suoi server."
       },
       "planLabels": {
         "free": "Gratuito",
@@ -1903,7 +1919,7 @@
         "button": "Elimina il mio account",
         "deleting": "Eliminazione...",
         "title": "Eliminare il tuo account?",
-        "description": "Questo elimina permanentemente il tuo account OpenWhispr e i dati personali. I contenuti degli spazi di lavoro e i dati degli altri utenti locali restano su questo dispositivo.",
+        "description": "Questo elimina permanentemente il tuo account TalkDraft e i dati personali. I contenuti degli spazi di lavoro e i dati degli altri utenti locali restano su questo dispositivo.",
         "confirmText": "Elimina account",
         "eraseDeviceLabel": "Elimina anche tutti i dati da questo dispositivo",
         "eraseDeviceDescription": "Elimina note e cache degli spazi di tutti gli utenti locali, modelli scaricati, impostazioni, calendari, credenziali e registrazioni.",
@@ -1955,13 +1971,13 @@
       "description": "Correggi le trascrizioni, gestisci i comandi e risolvi gli errori preservando il tuo tono.",
       "assemblyAiCleanup": {
         "pickerOn": "La pulizia standard è inclusa con AssemblyAI Dictation.",
-        "pickerOff": "La pulizia è disattivata. OpenWhispr incollerà le parole originali.",
+        "pickerOff": "La pulizia è disattivata. TalkDraft incollerà le parole originali.",
         "description": "AssemblyAI restituisce sia il testo rifinito sia le parole originali. Attiva la pulizia per incollare il testo rifinito o disattivala per incollare le parole originali.",
         "standard": "Pulizia standard della dettatura",
         "included": "Inclusa nel modello di dettatura. Non serve un modello di pulizia separato.",
         "advanced": "Pulizia avanzata",
         "summary": "Fornitore salvato per istruzioni personalizzate e tono e stile",
-        "advancedHelp": "AssemblyAI gestisce la pulizia standard. Scegli il fornitore che OpenWhispr usa quando le istruzioni personalizzate o il tono e lo stile richiedono un passaggio aggiuntivo.",
+        "advancedHelp": "AssemblyAI gestisce la pulizia standard. Scegli il fornitore che TalkDraft usa quando le istruzioni personalizzate o il tono e lo stile richiedono un passaggio aggiuntivo.",
         "saved": "Salvato",
         "modelNeeded": "Serve un modello di pulizia locale",
         "modelHelp": "Scegli e scarica un modello locale per applicare il tono o le istruzioni personalizzate. AssemblyAI gestisce la pulizia standard."
@@ -2081,7 +2097,7 @@
       "appearance": {
         "auto": "Automatico",
         "dark": "Scuro",
-        "description": "Personalizza l'aspetto di OpenWhispr",
+        "description": "Personalizza l'aspetto di TalkDraft",
         "light": "Chiaro",
         "theme": "Tema",
         "themeDescription": "Scegli chiaro, scuro o in base al sistema",
@@ -2112,11 +2128,11 @@
         "linuxPttSetupDescription": "Il tuo utente ha bisogno di accesso ai dispositivi di input della tastiera.",
         "linuxPttSetupNote": "Dopo aver eseguito il comando, esci dal tuo account utente Linux, poi accedi di nuovo.",
         "hyprlandConfigWriteWarningTitle": "Le scorciatoie di Hyprland non verranno mantenute",
-        "hyprlandConfigWriteWarningDescription": "OpenWhispr non può scrivere in {{path}}, quindi le scorciatoie non sopravvivranno a un ricaricamento della configurazione di Hyprland. Assicurati che il file esista e sia scrivibile.",
-        "hyprlandUnbindDescription": "Su Hyprland, OpenWhispr riserva la scorciatoia selezionata. Qualsiasi associazione Hyprland esistente che usa la stessa combinazione di tasti verrà rimossa quando OpenWhispr registra la sua scorciatoia.",
+        "hyprlandConfigWriteWarningDescription": "TalkDraft non può scrivere in {{path}}, quindi le scorciatoie non sopravvivranno a un ricaricamento della configurazione di Hyprland. Assicurati che il file esista e sia scrivibile.",
+        "hyprlandUnbindDescription": "Su Hyprland, TalkDraft riserva la scorciatoia selezionata. Qualsiasi associazione Hyprland esistente che usa la stessa combinazione di tasti verrà rimossa quando TalkDraft registra la sua scorciatoia.",
         "waylandXWaylandOnlyTitle": "Le app Wayland richiedono una scorciatoia del compositor o l'accesso all'input",
-        "waylandXWaylandOnlyDescription": "Su questo desktop Wayland, OpenWhispr rileva le scorciatoie solo quando una finestra XWayland è attiva. Associa questo comando nella configurazione del tuo compositor per dettare ovunque:",
-        "waylandInputGroupOption": "Oppure concedi l'accesso ai dispositivi di input della tastiera affinché le scorciatoie Tocca e Tieni premuto di OpenWhispr funzionino direttamente (esci e rientra nella sessione dopo):"
+        "waylandXWaylandOnlyDescription": "Su questo desktop Wayland, TalkDraft rileva le scorciatoie solo quando una finestra XWayland è attiva. Associa questo comando nella configurazione del tuo compositor per dettare ovunque:",
+        "waylandInputGroupOption": "Oppure concedi l'accesso ai dispositivi di input della tastiera affinché le scorciatoie Tocca e Tieni premuto di TalkDraft funzionino direttamente (esci e rientra nella sessione dopo):"
       },
       "meetingHotkey": {
         "title": "Scorciatoia modalità meeting",
@@ -2142,7 +2158,7 @@
       },
       "notifications": {
         "title": "Notifiche",
-        "description": "Scegli quali notifiche OpenWhispr può mostrare",
+        "description": "Scegli quali notifiche TalkDraft può mostrare",
         "disableAll": "Disattiva tutte le notifiche",
         "disableAllDescription": "Silenzia tutto tranne i messaggi di errore",
         "meetingDetection": "Rilevamento riunioni",
@@ -2162,14 +2178,14 @@
       },
       "startup": {
         "launchAtLogin": "Avvia all'accesso",
-        "launchAtLoginDescription": "Avvia OpenWhispr in background all'accesso",
+        "launchAtLoginDescription": "Avvia TalkDraft in background all'accesso",
         "title": "Avvio",
-        "description": "Controlla il comportamento di OpenWhispr all'avvio",
+        "description": "Controlla il comportamento di TalkDraft all'avvio",
         "startMinimized": "Avvia ridotto a icona",
         "startMinimizedDescription": "Avvia senza mostrare la finestra del pannello di controllo",
         "needsApproval": {
           "title": "Approvazione necessaria in Impostazioni di Sistema",
-          "description": "macOS ha registrato OpenWhispr come elemento di login, ma attende che tu lo consenta in Elementi login.",
+          "description": "macOS ha registrato TalkDraft come elemento di login, ma attende che tu lo consenta in Elementi login.",
           "action": "Apri Elementi login"
         }
       },
@@ -2221,7 +2237,7 @@
           "group": {
             "step1Title": "Aggiungi il tuo utente al gruppo input",
             "step2Title": "Esci e rientra",
-            "step2Desc": "Le modifiche ai gruppi hanno effetto solo dopo un nuovo accesso. Esci dal desktop, accedi di nuovo e riapri OpenWhispr."
+            "step2Desc": "Le modifiche ai gruppi hanno effetto solo dopo un nuovo accesso. Esci dal desktop, accedi di nuovo e riapri TalkDraft."
           },
           "service": {
             "step1Title": "Crea la cartella del servizio",
@@ -2245,7 +2261,7 @@
           "manualTitle": "Aggiungi questo alla tua configurazione",
           "manualDesc": "Configuralo tu stesso, poi ricostruisci.",
           "flakeTitle": "Stai installando tramite il nostro flake?",
-          "flakeDesc": "Se installi OpenWhispr dal flake, programs.openwhispr.enable attiva ydotool, il modulo uinput e le appartenenze ai gruppi per te.",
+          "flakeDesc": "Se installi TalkDraft dal flake, programs.openwhispr.enable attiva ydotool, il modulo uinput e le appartenenze ai gruppi per te.",
           "rebuildNote": "Esegui sudo nixos-rebuild switch, poi disconnettiti e riconnettiti affinché la modifica al gruppo e la regola /dev/uinput abbiano effetto. Sostituisci <you> con il tuo nome utente."
         },
         "wlCopyDesc": "Strumento degli appunti da cui le app Wayland leggono il testo incollato su questo desktop"
@@ -2281,7 +2297,7 @@
           },
           "installUpdate": {
             "confirmText": "Installa e riavvia",
-            "description": "OpenWhispr verrà riavviato per applicare l'aggiornamento.",
+            "description": "TalkDraft verrà riavviato per applicare l'aggiornamento.",
             "title": "Installa aggiornamento"
           },
           "noUpdates": {
@@ -2320,13 +2336,13 @@
     "permissions": {
       "accessibilityDescription": "Necessario per l'incollaggio automatico dopo la trascrizione",
       "accessibilityTitle": "Accessibilità",
-      "description": "Testa e gestisci i permessi di sistema necessari per il corretto funzionamento di OpenWhispr",
+      "description": "Testa e gestisci i permessi di sistema necessari per il corretto funzionamento di TalkDraft",
       "microphoneDescription": "Cattura la tua voce per la dettatura e la trascrizione",
       "microphoneTitle": "Microfono",
       "resetAccessibility": {
-        "description": "Questa operazione rimuoverà OpenWhispr dai permessi di accessibilità. Dovrai concedere nuovamente l'accesso in Impostazioni di sistema > Privacy e sicurezza > Accessibilità.",
+        "description": "Questa operazione rimuoverà TalkDraft dai permessi di accessibilità. Dovrai concedere nuovamente l'accesso in Impostazioni di sistema > Privacy e sicurezza > Accessibilità.",
         "label": "Reimposta permessi di accessibilità",
-        "rowDescription": "Risolvi i problemi dopo la reinstallazione o ricompilazione dell'app rimuovendo e riaggiungendo OpenWhispr nelle Impostazioni di sistema",
+        "rowDescription": "Risolvi i problemi dopo la reinstallazione o ricompilazione dell'app rimuovendo e riaggiungendo TalkDraft nelle Impostazioni di sistema",
         "title": "Reimposta permessi di accessibilità"
       },
       "optional": "Facoltativo",
@@ -2354,7 +2370,7 @@
       "leaderboardRequiresAccount": "Accedi per gestire la partecipazione alle classifiche.",
       "leaderboardRequiresHistory": "Attiva la conservazione dei dati prima di partecipare alle classifiche.",
       "usageAnalytics": "Analisi dell'utilizzo",
-      "usageAnalyticsDescription": "Aiutaci a migliorare OpenWhispr condividendo metriche di prestazione anonime. Non inviamo mai il contenuto delle trascrizioni, solo dati su tempi ed errori.",
+      "usageAnalyticsDescription": "Aiutaci a migliorare TalkDraft condividendo metriche di prestazione anonime. Non inviamo mai il contenuto delle trascrizioni, solo dati su tempi ed errori.",
       "modelListUpdates": "Aggiornamenti dell'elenco modelli",
       "modelListUpdatesDescription": "Controlla ogni 15 minuti l'elenco pubblico dei modelli di OpenWhispr su GitHub per trovare modelli nuovi e ritirati. Le modifiche hanno pieno effetto dopo il riavvio.",
       "dataRetention": "Conservazione dei dati",
@@ -2412,7 +2428,7 @@
     "transcription": {
       "customSetup": "Configurazione personalizzata",
       "customSetupDescription": "Usa il tuo provider e la tua chiave API.",
-      "description": "Scegli come OpenWhispr trascrive la tua voce",
+      "description": "Scegli come TalkDraft trascrive la tua voce",
       "modes": {
         "openwhispr": "OpenWhispr Cloud",
         "providers": "Provider cloud",
@@ -2540,7 +2556,7 @@
       "headerErrors": {
         "missingName": "Inserisci un nome di intestazione.",
         "invalidName": "I nomi delle intestazioni non possono contenere spazi, due punti o altri separatori.",
-        "reserved": "OpenWhispr imposta già questa intestazione.",
+        "reserved": "TalkDraft imposta già questa intestazione.",
         "invalidValue": "Questo valore contiene un carattere che un'intestazione non può trasportare, come una virgoletta curva."
       }
     },
@@ -2555,7 +2571,7 @@
         "description": "Controlla la connessione e riprova.",
         "retry": "Riprova"
       },
-      "staleList": "Impossibile raggiungere OpenWhispr. Le aree di lavoro mostrate sono quelle dell'ultima connessione.",
+      "staleList": "Impossibile raggiungere TalkDraft. Le aree di lavoro mostrate sono quelle dell'ultima connessione.",
       "tab": {
         "general": "Generale",
         "members": "Membri",
@@ -3641,7 +3657,7 @@
         },
         "ask": {
           "subject": "Upgrade di {{workspace}}?",
-          "body": "Ciao {{owner}},\n\npotresti fare l'upgrade di {{workspace}} in OpenWhispr? Tutti avremmo la dettatura cloud illimitata. Si fa in Impostazioni, sotto Piano e fatturazione.",
+          "body": "Ciao {{owner}},\n\npotresti fare l'upgrade di {{workspace}} in TalkDraft? Tutti avremmo la dettatura cloud illimitata. Si fa in Impostazioni, sotto Piano e fatturazione.",
           "failed": "Impossibile aprire l'app di posta. Scrivi a {{email}} per chiederlo."
         },
         "errors": {
@@ -3891,12 +3907,12 @@
     "policy": {
       "guidance": "La tua organizzazione ha approvato questi modelli. Scegli quello più adatto al tuo computer.",
       "notApproved": "Non approvato dalla tua organizzazione",
-      "noneSupported": "La tua organizzazione non ha approvato alcun modello locale supportato da questa versione dell’app. Aggiorna OpenWhispr o contatta l’amministratore.",
+      "noneSupported": "La tua organizzazione non ha approvato alcun modello locale supportato da questa versione dell’app. Aggiorna TalkDraft o contatta l’amministratore.",
       "emptyIntersection": "I tuoi spazi di lavoro non hanno alcun modello locale approvato in comune. Contatta l’amministratore.",
       "modelBlocked": "Scegli un modello locale approvato dalla tua organizzazione.",
       "modeBlocked": "La tua organizzazione ha disattivato l’elaborazione locale.",
       "unresolved": "Impossibile determinare i criteri dello spazio di lavoro. Connettiti e riprova.",
-      "versionBlocked": "Aggiorna OpenWhispr per usare i modelli approvati dalla tua organizzazione.",
+      "versionBlocked": "Aggiorna TalkDraft per usare i modelli approvati dalla tua organizzazione.",
       "updateRequired": "Aggiornamento richiesto",
       "unavailable": "Non disponibile al momento",
       "installedTitle": "Modelli locali installati",
@@ -3964,7 +3980,7 @@
     },
     "tryAgain": "Riprova",
     "card": {
-      "brand": "OpenWhispr",
+      "brand": "TalkDraft",
       "signalId": "Signal ID",
       "audioSignature": "La tua firma audio",
       "stop": "Ferma",
@@ -4101,7 +4117,7 @@
     },
     "structureIntro": {
       "title": "Dove si trovano le tue note",
-      "description": "OpenWhispr separa i pensieri privati dal lavoro condiviso, così le note sono visibili alle persone giuste.",
+      "description": "TalkDraft separa i pensieri privati dal lavoro condiviso, così le note sono visibili alle persone giuste.",
       "personal": {
         "title": "Privato",
         "description": "Solo tu puoi vedere le cartelle e le note in questo spazio."
@@ -4489,18 +4505,18 @@
       },
       "systemAudioStopped": {
         "title": "Audio della riunione fermo",
-        "description": "OpenWhispr non sta più captando gli altri partecipanti. Interrompi la registrazione e riavviala, oppure controlla il dispositivo di uscita audio."
+        "description": "TalkDraft non sta più captando gli altri partecipanti. Interrompi la registrazione e riavviala, oppure controlla il dispositivo di uscita audio."
       },
       "systemAudioQuiet": {
         "title": "L'audio della riunione è diventato silenzioso",
         "description": "Non si sente nessuno da qualche minuto. Se la chiamata è ancora in corso, controlla il dispositivo di uscita audio."
       },
       "externalAttendeesBlocked": "A questa riunione partecipano persone esterne alla tua organizzazione. La tua organizzazione non ne consente la trascrizione.",
-      "externalAttendeesUnverifiable": "OpenWhispr non ha potuto verificare tutte le persone invitate. La tua organizzazione consente la trascrizione solo delle riunioni interne.",
+      "externalAttendeesUnverifiable": "TalkDraft non ha potuto verificare tutte le persone invitate. La tua organizzazione consente la trascrizione solo delle riunioni interne.",
       "externalAttendeesStopped": "La registrazione è stata interrotta perché tra gli invitati c’è una persona esterna alla tua organizzazione. Puoi continuare a prendere appunti.",
       "participantNoticeRequired": "Avvisa tutti prima di registrare",
       "participantNoticeRefused": "La tua organizzazione richiede di avvisare tutti prima di registrare. Avvia di nuovo la registrazione per confermare.",
-      "participantNotice": "Sto usando OpenWhispr per trascrivere questa riunione.",
+      "participantNotice": "Sto usando TalkDraft per trascrivere questa riunione.",
       "participantNoticeInstructions": "Leggi l’avviso ad alta voce o invialo nella chat della riunione. La registrazione inizia quando hai avvisato tutti.",
       "copyParticipantNotice": "Copia avviso",
       "confirmParticipantNotice": "Ho avvisato tutti",
@@ -4512,17 +4528,17 @@
       "participantNoticePosted": "Avviso ai partecipanti inviato nella chat della riunione",
       "participantNoticePostedInClient": "Avviso ai partecipanti inviato nella chat di {{client}}",
       "participantNoticeReasons": {
-        "permissionDenied": "OpenWhispr non ha potuto inviare automaticamente perché l’accesso Accessibilità non è concesso. Concedi l’accesso nelle Impostazioni di Sistema o avvisa tutti personalmente.",
+        "permissionDenied": "TalkDraft non ha potuto inviare automaticamente perché l’accesso Accessibilità non è concesso. Concedi l’accesso nelle Impostazioni di Sistema o avvisa tutti personalmente.",
         "unsupportedPlatform": "Gli avvisi automatici in chat non sono ancora disponibili su questo dispositivo. Avvisa tutti prima di registrare.",
         "unsupportedClient": "Gli avvisi automatici in chat non sono ancora disponibili per questa app di riunione. Avvisa tutti prima di registrare.",
         "noActiveMeeting": "Nessuna riunione Zoom o Microsoft Teams attiva trovata. Se sei di persona o in un’altra app, avvisa tutti prima di registrare.",
         "lobbyWaiting": "Sembri ancora nella sala d’attesa. Partecipa prima alla riunione o avvisa tutti una volta entrato.",
-        "ambiguousMeeting": "Sono aperte più finestre di riunione attive, quindi OpenWhispr non ha inviato automaticamente.",
-        "chatDisabled": "La chat della riunione sembra disabilitata, quindi OpenWhispr non ha potuto inviare l’avviso.",
-        "privateChatOnly": "La chat della riunione non è impostata su Tutti, quindi OpenWhispr non ha inviato l’avviso.",
-        "draftPresent": "Hai un messaggio non inviato nella chat della riunione, quindi OpenWhispr non l’ha sovrascritto.",
-        "deliveryUncertain": "OpenWhispr non ha potuto confermare se l’avviso è stato inviato in chat. Controlla la chat prima di inviarlo di nuovo.",
-        "chatUnavailable": "OpenWhispr non ha potuto inviare automaticamente l’avviso nella chat della riunione."
+        "ambiguousMeeting": "Sono aperte più finestre di riunione attive, quindi TalkDraft non ha inviato automaticamente.",
+        "chatDisabled": "La chat della riunione sembra disabilitata, quindi TalkDraft non ha potuto inviare l’avviso.",
+        "privateChatOnly": "La chat della riunione non è impostata su Tutti, quindi TalkDraft non ha inviato l’avviso.",
+        "draftPresent": "Hai un messaggio non inviato nella chat della riunione, quindi TalkDraft non l’ha sovrascritto.",
+        "deliveryUncertain": "TalkDraft non ha potuto confermare se l’avviso è stato inviato in chat. Controlla la chat prima di inviarlo di nuovo.",
+        "chatUnavailable": "TalkDraft non ha potuto inviare automaticamente l’avviso nella chat della riunione."
       },
       "internalAttendeesQuestion": "Tutte le persone presenti alla riunione fanno parte della tua organizzazione?",
       "internalAttendeesConfirm": "Sì, avvia",
@@ -4898,7 +4914,7 @@
       "duplicate": "Esiste già uno snippet con questo trigger",
       "emptyTitle": "Quello che non dovresti dover dire",
       "emptyTitleAccent": "due volte",
-      "emptyDescription": "Pronuncia un trigger e OpenWhispr lo sostituisce con ciò che hai salvato: URL, presentazioni, firme, prompt.",
+      "emptyDescription": "Pronuncia un trigger e TalkDraft lo sostituisce con ciò che hai salvato: URL, presentazioni, firme, prompt.",
       "new": "Nuovo snippet",
       "examples": {
         "linkedinTrigger": "Il mio LinkedIn",
@@ -4945,8 +4961,8 @@
         "signoffTrigger": "Firma",
         "signoffGreeting": "Un saluto,",
         "referralLabel": "Link di invito",
-        "referralTrigger": "Condividi OpenWhispr",
-        "referralReplacement": "Prova OpenWhispr — avrai un mese gratis con il mio link: {{link}}",
+        "referralTrigger": "Condividi TalkDraft",
+        "referralReplacement": "Prova TalkDraft — avrai un mese gratis con il mio link: {{link}}",
         "quickLinkLabel": "Link rapido",
         "quickLinkTrigger": "Condividi link",
         "quickLinkPrefix": "Dai un'occhiata a questo:"
@@ -5232,7 +5248,7 @@
       "emptyStrip_one": "{{count}} collega non partecipa ancora alla classifica. La classifica inizierà quando lo farà.",
       "emptyStrip_other": "{{count}} colleghi non partecipano ancora alla classifica. La classifica inizierà quando lo faranno.",
       "copyNudge": "Copia promemoria",
-      "nudgeText": "Partecipa alla classifica in OpenWhispr → Insights per visualizzare la classifica del team.",
+      "nudgeText": "Partecipa alla classifica in TalkDraft → Insights per visualizzare la classifica del team.",
       "nudgeCopied": "Promemoria copiato",
       "nudgeCopyError": "Impossibile copiare il promemoria",
       "joinTitle": "Scopri la tua posizione in {{scope}}",
@@ -5276,7 +5292,7 @@
         "desktop_words": "Parole da desktop",
         "mobile_words": "Parole da dispositivo mobile"
       },
-      "shareText": "Guarda la mia posizione su OpenWhispr.",
+      "shareText": "Guarda la mia posizione su TalkDraft.",
       "shareTitle": "Condividi classifica",
       "shareDescription": "Copia o scarica questa scheda, oppure copiala prima di aprire l’editor di un social network.",
       "copyImage": "Copia immagine",
@@ -5388,8 +5404,8 @@
       "idea": {
         "tab": "Idea",
         "title": "Suggerisci un'idea",
-        "description": "Cosa renderebbe OpenWhispr più utile? Raccontaci per cosa lo useresti.",
-        "placeholder": "Cosa vorresti che facesse OpenWhispr e in cosa ti aiuterebbe",
+        "description": "Cosa renderebbe TalkDraft più utile? Raccontaci per cosa lo useresti.",
+        "placeholder": "Cosa vorresti che facesse TalkDraft e in cosa ti aiuterebbe",
         "send": "Invia idea",
         "sentTitle": "Grazie, la tua idea è arrivata."
       },
@@ -5436,13 +5452,13 @@
       },
       "discord": {
         "title": "Community su Discord",
-        "description": "Fai domande e scopri come usano OpenWhispr le altre persone.",
+        "description": "Fai domande e scopri come usano TalkDraft le altre persone.",
         "action": "Unisciti a Discord"
       }
     }
   },
   "postMigration": {
-    "title": "Bentornato su OpenWhispr",
+    "title": "Bentornato su TalkDraft",
     "description": "Le tue note e le tue impostazioni sono state mantenute dalla versione precedente. macOS però la considera come una nuova app, quindi dovrai concedere di nuovo alcune autorizzazioni.",
     "done": "Fatto",
     "remindLater": "Ricordamelo più tardi"
@@ -5471,14 +5487,14 @@
     "cudaDescription": "Accelerazione CUDA per GPU NVIDIA supportate. Richiede un driver NVIDIA aggiornato e compatibile.",
     "vulkanDescription": "Accelerazione Vulkan per GPU AMD, Intel e NVIDIA compatibili.",
     "activationFailed": "Accelerazione GPU non disponibile",
-    "activationFailedDescription": "OpenWhispr sta usando la trascrizione CPU.",
-    "reasoningActivationFailedDescription": "OpenWhispr sta usando l'elaborazione CPU.",
+    "activationFailedDescription": "TalkDraft sta usando la trascrizione CPU.",
+    "reasoningActivationFailedDescription": "TalkDraft sta usando l'elaborazione CPU.",
     "retryActivation": "Riprova l'accelerazione GPU",
     "redownloadNeeded": "Il pacchetto GPU deve essere scaricato di nuovo",
-    "redownloadNeededDescription": "Questa versione di OpenWhispr non può usare il pacchetto GPU installato. Scaricalo di nuovo per riattivare l'accelerazione GPU.",
+    "redownloadNeededDescription": "Questa versione di TalkDraft non può usare il pacchetto GPU installato. Scaricalo di nuovo per riattivare l'accelerazione GPU.",
     "redownloadButton": "Scarica di nuovo il pacchetto GPU",
     "downloadFailed": "Impossibile scaricare il pacchetto GPU.",
-    "removeFailed": "Impossibile rimuovere tutti i file {{backend}}, quindi l'accelerazione {{backend}} è disattivata. Per liberare spazio, chiudi OpenWhispr ed elimina questa cartella:",
+    "removeFailed": "Impossibile rimuovere tutti i file {{backend}}, quindi l'accelerazione {{backend}} è disattivata. Per liberare spazio, chiudi TalkDraft ed elimina questa cartella:",
     "blockedByWindows": "Windows ha bloccato questo file. Il Controllo intelligente delle app, un criterio di controllo delle applicazioni o un antivirus possono bloccare i pacchetti GPU scaricati.",
     "remove": "Rimuovi",
     "dismiss": "Non ora",
@@ -5501,11 +5517,11 @@
       "undo": "Annulla",
       "accessibilityMissing": {
         "title": "Autorizzazioni di accessibilità richieste",
-        "description": "OpenWhispr necessita delle autorizzazioni di accessibilità per rilevare il tasto di scelta rapida e incollare il testo. Abilitale nel Pannello di controllo."
+        "description": "TalkDraft necessita delle autorizzazioni di accessibilità per rilevare il tasto di scelta rapida e incollare il testo. Abilitale nel Pannello di controllo."
       },
       "gpuFallback": {
         "title": "Accelerazione GPU non disponibile",
-        "description": "OpenWhispr sta usando la trascrizione CPU.",
+        "description": "TalkDraft sta usando la trascrizione CPU.",
         "retry": "Riprova GPU"
       },
       "gpuPackMigration": {
@@ -5548,7 +5564,7 @@
       "visionModelDescription": "Instrada i comandi che includono uno screenshot verso un altro modello con capacità di visione.",
       "permissionTitle": "Registrazione schermo",
       "permissionDescription": "macOS richiede l'autorizzazione alla registrazione dello schermo per catturare lo schermo.",
-      "relaunchHint": "La registrazione dello schermo è stata concessa mentre OpenWhispr era in esecuzione. Chiudi e riapri OpenWhispr per iniziare a catturare gli screenshot."
+      "relaunchHint": "La registrazione dello schermo è stata concessa mentre TalkDraft era in esecuzione. Chiudi e riapri TalkDraft per iniziare a catturare gli screenshot."
     },
     "prompt": {
       "title": "Prompt dell'assistente",
@@ -5626,15 +5642,15 @@
       "openNote": "Apri nota",
       "unknownTool": "Strumento sconosciuto: {{name}}",
       "invalidArgs": "Argomenti dello strumento non validi per {{name}}",
-      "search_openwhispr_helpName": "Cerca nella guida di OpenWhispr",
-      "read_openwhispr_helpName": "Leggi la guida di OpenWhispr",
-      "get_openwhispr_contextName": "Leggi le impostazioni di OpenWhispr",
+      "search_openwhispr_helpName": "Cerca nella guida di TalkDraft",
+      "read_openwhispr_helpName": "Leggi la guida di TalkDraft",
+      "get_openwhispr_contextName": "Leggi le impostazioni di TalkDraft",
       "load_skillName": "Carica skill",
       "propose_skillName": "Proponi skill",
       "update_skillName": "Aggiorna skill",
-      "search_openwhispr_helpStatus": "Ricerca nella guida di OpenWhispr...",
-      "read_openwhispr_helpStatus": "Lettura della guida di OpenWhispr...",
-      "get_openwhispr_contextStatus": "Lettura delle impostazioni di OpenWhispr...",
+      "search_openwhispr_helpStatus": "Ricerca nella guida di TalkDraft...",
+      "read_openwhispr_helpStatus": "Lettura della guida di TalkDraft...",
+      "get_openwhispr_contextStatus": "Lettura delle impostazioni di TalkDraft...",
       "ask_userName": "Domanda",
       "ask_userStatus": "Ti sto chiedendo...",
       "request_connectionName": "Connessione",
@@ -5918,7 +5934,7 @@
       "disconnectConfirm": "Disconnettere {{email}}?",
       "disconnectDescription": "Le note delle riunioni non saranno più registrate da questo calendario.",
       "systemAudioRequired": "Autorizzazione Audio di Sistema richiesta",
-      "systemAudioDescription": "Per trascrivere le riunioni, OpenWhispr necessita dell'autorizzazione Audio di Sistema per catturare l'audio degli altri partecipanti. Non registriamo mai il tuo schermo. Verrai reindirizzato alle Impostazioni di Sistema per attivarla.",
+      "systemAudioDescription": "Per trascrivere le riunioni, TalkDraft necessita dell'autorizzazione Audio di Sistema per catturare l'audio degli altri partecipanti. Non registriamo mai il tuo schermo. Verrai reindirizzato alle Impostazioni di Sistema per attivarla.",
       "openSettings": "Apri Impostazioni di Sistema",
       "connectFailed": "Connessione non riuscita",
       "connectFailedDescription": "Si è verificato un errore durante la connessione a Google Calendar. Riprova."
@@ -5935,7 +5951,7 @@
       "disconnectConfirm": "Disconnettere {{email}}?",
       "disconnectDescription": "Le note delle riunioni non saranno più registrate da questo calendario.",
       "connectFailed": "Connessione non riuscita",
-      "identityConflict": "Questo indirizzo è già collegato su questo dispositivo. Scegli l’account Microsoft originale o scollega prima il suo calendario in OpenWhispr.",
+      "identityConflict": "Questo indirizzo è già collegato su questo dispositivo. Scegli l’account Microsoft originale o scollega prima il suo calendario in TalkDraft.",
       "connectFailedDescription": "Si è verificato un errore durante la connessione a Microsoft Calendar. Riprova."
     },
     "appleCalendar": {
@@ -5947,10 +5963,10 @@
       "disconnectConfirm": "Disconnettere il Calendario Apple?",
       "disconnectDescription": "Le note delle riunioni non saranno più registrate dal tuo Calendario Apple.",
       "permissionDenied": "Accesso al calendario richiesto",
-      "permissionDeniedDescription": "OpenWhispr ha bisogno dell'accesso al calendario per rilevare le riunioni. Attiva OpenWhispr in Impostazioni di Sistema, in Privacy e sicurezza → Calendari.",
+      "permissionDeniedDescription": "TalkDraft ha bisogno dell'accesso al calendario per rilevare le riunioni. Attiva TalkDraft in Impostazioni di Sistema, in Privacy e sicurezza → Calendari.",
       "openSettings": "Apri Impostazioni di Sistema",
       "connectFailed": "Connessione non riuscita",
-      "connectFailedDescription": "Si è verificato un errore durante la connessione a Calendar.app. Riavvia OpenWhispr e riprova."
+      "connectFailedDescription": "Si è verificato un errore durante la connessione a Calendar.app. Riavvia TalkDraft e riprova."
     },
     "api": {
       "description": "Gestisci le chiavi API per l'accesso programmatico",
@@ -5960,13 +5976,13 @@
     },
     "mcp": {
       "description": "Chatta, cerca e lavora con le tue note in Claude, ChatGPT e Cursor.",
-      "step1": "Nel tuo strumento di IA, aggiungi OpenWhispr MCP usando l'URL pubblico",
-      "proRequired": "Passa a un piano a pagamento per collegare OpenWhispr a Claude, ChatGPT e Cursor.",
+      "step1": "Nel tuo strumento di IA, aggiungi TalkDraft MCP usando l'URL pubblico",
+      "proRequired": "Passa a un piano a pagamento per collegare TalkDraft a Claude, ChatGPT e Cursor.",
       "worksWith": "Funziona con",
       "copyUrl": "Copia URL MCP",
       "copied": "Copiato",
       "oauthTitle": "Accedi con OAuth",
-      "oauthDescription": "In un client che supporta OAuth, aggiungi l’URL del server, accedi a OpenWhispr e autorizza l’accesso. Non serve una chiave API.",
+      "oauthDescription": "In un client che supporta OAuth, aggiungi l’URL del server, accedi a TalkDraft e autorizza l’accesso. Non serve una chiave API.",
       "apiKeyTitle": "Usa una chiave API",
       "apiKeyDescription": "Per i client che accettano intestazioni di richiesta, crea una chiave API personale con le autorizzazioni necessarie e usa l’intestazione seguente."
     },
@@ -5977,7 +5993,7 @@
       "local": {
         "label": "Locale",
         "freeBadge": "Gratis",
-        "description": "Leggi le tue note locali direttamente. Nessun login o chiave API — funziona mentre OpenWhispr è aperto."
+        "description": "Leggi le tue note locali direttamente. Nessun login o chiave API — funziona mentre TalkDraft è aperto."
       },
       "cloud": {
         "label": "Cloud",
@@ -5997,8 +6013,8 @@
           "cli": "Skill CLI",
           "api": "Skill API"
         },
-        "cliDescription": "Installa la skill CLI di OpenWhispr così il tuo agente di coding sa leggere e gestire le tue note in locale o nel cloud.",
-        "apiDescription": "Installa la skill API di OpenWhispr per agenti che chiamano direttamente l'API REST HTTP o il server MCP remoto.",
+        "cliDescription": "Installa la skill CLI di TalkDraft così il tuo agente di coding sa leggere e gestire le tue note in locale o nel cloud.",
+        "apiDescription": "Installa la skill API di TalkDraft per agenti che chiamano direttamente l'API REST HTTP o il server MCP remoto.",
         "status": {
           "installed": "Installata",
           "updateAvailable": "Aggiornamento disponibile",
@@ -6042,7 +6058,7 @@
       "upgrade": "Aggiorna"
     },
     "notABot": {
-      "description": "OpenWhispr cattura l'audio direttamente dal tuo sistema — non entra mai nelle tue riunioni come partecipante. Basta collegare il calendario e prendere appunti normalmente."
+      "description": "TalkDraft cattura l'audio direttamente dal tuo sistema — non entra mai nelle tue riunioni come partecipante. Basta collegare il calendario e prendere appunti normalmente."
     },
     "nav": {
       "label": "Sezioni integrazioni",
@@ -6097,7 +6113,7 @@
         "reconnect_needed": "Slack deve essere ricollegato nelle Impostazioni.",
         "connection_changed": "La connessione Slack è cambiata prima dell'invio, quindi non è stato inviato nulla.",
         "rate_limited": "Slack è occupato. Riprova a breve.",
-        "missing_scope": "OpenWhispr non ha il permesso di pubblicare lì. Ricollega Slack nelle Impostazioni.",
+        "missing_scope": "TalkDraft non ha il permesso di pubblicare lì. Ricollega Slack nelle Impostazioni.",
         "msg_too_long": "Il messaggio è troppo lungo per Slack (massimo 12.000 caratteri, una volta formattato).",
         "no_text": "Il messaggio è vuoto.",
         "network": "Impossibile raggiungere Slack. Non è stato inviato nulla.",
@@ -6116,9 +6132,9 @@
           "connection_changed": "La connessione GitHub è cambiata prima della pubblicazione, quindi non è stato pubblicato nulla.",
           "credential_save_failed": "Impossibile salvare l'accesso a GitHub su questo computer. Non è stato pubblicato nulla. Riprova.",
           "generic": "Qualcosa è andato storto. Non è stato pubblicato nulla su GitHub.",
-          "not_installed": "L'app GitHub di OpenWhispr non è installata in questo repository. Aggiungila nelle Impostazioni. Non è stato pubblicato nulla.",
-          "repo_unlisted": "Impossibile confermare che l'app GitHub di OpenWhispr sia installata in questo repository. Controlla il nome del repository. Non è stato pubblicato nulla.",
-          "no_repositories": "Non hai ancora scelto repository per l'app GitHub di OpenWhispr. Sceglili nelle Impostazioni. Non è stato pubblicato nulla.",
+          "not_installed": "L'app GitHub di TalkDraft non è installata in questo repository. Aggiungila nelle Impostazioni. Non è stato pubblicato nulla.",
+          "repo_unlisted": "Impossibile confermare che l'app GitHub di TalkDraft sia installata in questo repository. Controlla il nome del repository. Non è stato pubblicato nulla.",
+          "no_repositories": "Non hai ancora scelto repository per l'app GitHub di TalkDraft. Sceglili nelle Impostazioni. Non è stato pubblicato nulla.",
           "forbidden": "Non hai il permesso di farlo in questo repository. Non è stato pubblicato nulla.",
           "not_found": "Impossibile trovare la issue o la pull request. Non è stato pubblicato nulla.",
           "issues_disabled": "Le issue sono disattivate in questo repository. Non è stato pubblicato nulla.",
@@ -6163,7 +6179,7 @@
           "wrong_workspace": "Quella issue è in un altro workspace di Linear. Non è stato inviato nulla.",
           "invalid_reference": "Non è una issue di Linear. Non è stato inviato nulla.",
           "refused": "Linear ha rifiutato la richiesta. Non è stato inviato nulla.",
-          "unknown_action": "OpenWhispr non può farlo in Linear. Non è stato inviato nulla.",
+          "unknown_action": "TalkDraft non può farlo in Linear. Non è stato inviato nulla.",
           "generic": "Qualcosa è andato storto. Non è stato inviato nulla a Linear."
         },
         "salesforce": {
@@ -6176,7 +6192,7 @@
           "invalid_input": "Salesforce non ha potuto accettarlo così com'è. Non è stato inviato nulla.",
           "too_long": "Troppo lungo per Salesforce. Non è stato inviato nulla.",
           "refused": "Salesforce ha rifiutato la richiesta. Non è stato inviato nulla.",
-          "unknown_action": "OpenWhispr non può farlo in Salesforce. Non è stato inviato nulla.",
+          "unknown_action": "TalkDraft non può farlo in Salesforce. Non è stato inviato nulla.",
           "generic": "Qualcosa è andato storto. Non è stato inviato nulla a Salesforce.",
           "stale_record": "Salesforce è cambiato da questa revisione. Aggiorna e rivedi di nuovo.",
           "source_unavailable": "La nota di origine è assente o inaccessibile.",
@@ -6325,19 +6341,19 @@
         "oauth_denied": "Slack non è stato connesso perché l'accesso non è stato consentito.",
         "oauth_timeout": "La connessione ha impiegato troppo tempo. Riprova.",
         "oauth_state_mismatch": "Quel link di accesso non era più valido. Riprova.",
-        "ports_busy": "Un'altra app sta usando le porte di cui OpenWhispr ha bisogno per connettersi. Chiudila e riprova.",
+        "ports_busy": "Un'altra app sta usando le porte di cui TalkDraft ha bisogno per connettersi. Chiudila e riprova.",
         "token_exchange_failed": "Slack non ha completato la connessione. Riprova.",
         "not_configured": "Slack non è disponibile in questa versione.",
         "connection_changed": "Il tuo account o la connessione Slack sono cambiati durante la connessione. Riprova.",
-        "signed_out": "Accedi a OpenWhispr per connettere Slack.",
+        "signed_out": "Accedi a TalkDraft per connettere Slack.",
         "policy_blocked": "La tua organizzazione ha disattivato i connettori.",
         "policy_unavailable": "Non è stato possibile verificare le impostazioni della tua organizzazione. Riprova."
       },
       "browser": {
         "connectedTitle": "Slack è connesso",
-        "connectedBody": "Puoi chiudere questa scheda e tornare a OpenWhispr.",
+        "connectedBody": "Puoi chiudere questa scheda e tornare a TalkDraft.",
         "failedTitle": "Slack non è stato connesso",
-        "failedBody": "Torna a OpenWhispr per riprovare."
+        "failedBody": "Torna a TalkDraft per riprovare."
       },
       "pickDestination": "Quale «{{destination}}» intendevi?"
     },
@@ -6353,7 +6369,7 @@
       "connectedAs_unknown": "Connesso come {{account}}",
       "needsReconnect": "GitHub deve essere ricollegato.",
       "reviewOnGithub": "Controlla su GitHub",
-      "disconnectedHint": "Disconnesso da questo computer. GitHub mantiene l'autorizzazione di OpenWhispr finché non la rimuovi da lì.",
+      "disconnectedHint": "Disconnesso da questo computer. GitHub mantiene l'autorizzazione di TalkDraft finché non la rimuovi da lì.",
       "errors": {
         "connect_failed": "Impossibile connettere GitHub. Riprova.",
         "disconnect_failed": "Impossibile disconnettere GitHub. Riprova.",
@@ -6361,7 +6377,7 @@
         "token_exchange_failed": "GitHub non ha completato la connessione. Riprova.",
         "not_configured": "GitHub non è disponibile in questa versione.",
         "connection_changed": "Il tuo account o la connessione GitHub sono cambiati durante la connessione. Riprova.",
-        "signed_out": "Accedi a OpenWhispr per connettere GitHub.",
+        "signed_out": "Accedi a TalkDraft per connettere GitHub.",
         "policy_blocked": "La tua organizzazione ha disattivato i connettori.",
         "policy_unavailable": "Non è stato possibile verificare le impostazioni della tua organizzazione. Riprova.",
         "code_expired": "Il codice è scaduto. Riprova.",
@@ -6387,32 +6403,32 @@
       "connect": "Connetti",
       "reconnect": "Riconnetti",
       "disconnect": "Disconnetti",
-      "connecting": "Completa la connessione nel tuo browser… Se Google indica che l'accesso è bloccato, l'amministratore Google della tua organizzazione deve consentire OpenWhispr.",
+      "connecting": "Completa la connessione nel tuo browser… Se Google indica che l'accesso è bloccato, l'amministratore Google della tua organizzazione deve consentire TalkDraft.",
       "connectedAs": "Connesso come {{account}}",
       "needsReconnect": "Gmail deve essere ricollegato.",
-      "grantKept": "Disconnesso. Google Calendar usa la stessa autorizzazione Google, quindi OpenWhispr resta elencato nel tuo account Google finché non disconnetti anche Google Calendar.",
+      "grantKept": "Disconnesso. Google Calendar usa la stessa autorizzazione Google, quindi TalkDraft resta elencato nel tuo account Google finché non disconnetti anche Google Calendar.",
       "errors": {
         "connect_failed": "Impossibile connettere Gmail. Riprova.",
         "disconnect_failed": "Impossibile disconnettere Gmail. Riprova.",
         "oauth_denied": "Gmail non è stato connesso perché l'accesso non è stato consentito.",
-        "oauth_timeout": "La connessione ha impiegato troppo tempo. Se Google ha indicato che l'accesso è bloccato, chiedi all'amministratore Google della tua organizzazione di consentire OpenWhispr. Altrimenti, riprova.",
+        "oauth_timeout": "La connessione ha impiegato troppo tempo. Se Google ha indicato che l'accesso è bloccato, chiedi all'amministratore Google della tua organizzazione di consentire TalkDraft. Altrimenti, riprova.",
         "oauth_state_mismatch": "Quel link di accesso non era più valido. Riprova.",
-        "ports_busy": "Un'altra app sta usando le porte di cui OpenWhispr ha bisogno per connettersi. Chiudila e riprova.",
+        "ports_busy": "Un'altra app sta usando le porte di cui TalkDraft ha bisogno per connettersi. Chiudila e riprova.",
         "token_exchange_failed": "Google non ha completato la connessione. Riprova.",
         "not_configured": "Gmail non è disponibile in questa versione.",
         "connection_changed": "Il tuo account o la connessione Gmail sono cambiati durante la connessione. Riprova.",
-        "signed_out": "Accedi a OpenWhispr per connettere Gmail.",
+        "signed_out": "Accedi a TalkDraft per connettere Gmail.",
         "policy_blocked": "La tua organizzazione ha disattivato i connettori.",
         "policy_unavailable": "Non è stato possibile verificare le impostazioni della tua organizzazione. Riprova.",
         "permission_not_granted": "Gmail non è stato connesso perché non è stato concesso il permesso di inviare email. Connetti di nuovo e lascia selezionato quel permesso.",
         "email_not_verified": "Google non ha verificato l'indirizzo email di questo account, quindi Gmail non è stato connesso.",
-        "domain_policy": "L'amministratore Google della tua organizzazione ha bloccato questa app. Chiedigli di consentire OpenWhispr."
+        "domain_policy": "L'amministratore Google della tua organizzazione ha bloccato questa app. Chiedigli di consentire TalkDraft."
       },
       "browser": {
         "connectedTitle": "Gmail è connesso",
-        "connectedBody": "Puoi chiudere questa scheda e tornare a OpenWhispr.",
+        "connectedBody": "Puoi chiudere questa scheda e tornare a TalkDraft.",
         "failedTitle": "Gmail non è stato connesso",
-        "failedBody": "Torna a OpenWhispr per riprovare."
+        "failedBody": "Torna a TalkDraft per riprovare."
       }
     },
     "linear": {
@@ -6430,20 +6446,20 @@
         "oauth_denied": "Linear non è stato connesso perché l'accesso non è stato consentito.",
         "oauth_timeout": "La connessione ha impiegato troppo tempo. Riprova.",
         "oauth_state_mismatch": "Quel link di accesso non era più valido. Riprova.",
-        "ports_busy": "Un'altra app sta usando le porte di cui OpenWhispr ha bisogno per connettersi. Chiudila e riprova.",
+        "ports_busy": "Un'altra app sta usando le porte di cui TalkDraft ha bisogno per connettersi. Chiudila e riprova.",
         "token_exchange_failed": "Linear non ha completato la connessione. Riprova.",
         "not_configured": "Linear non è disponibile in questa versione.",
         "connection_changed": "Il tuo account o la connessione Linear sono cambiati durante la connessione. Riprova.",
-        "signed_out": "Accedi a OpenWhispr per connettere Linear.",
+        "signed_out": "Accedi a TalkDraft per connettere Linear.",
         "policy_blocked": "La tua organizzazione ha disattivato i connettori.",
         "policy_unavailable": "Non è stato possibile verificare le impostazioni della tua organizzazione. Riprova.",
         "permission_not_granted": "Linear non è stato connesso perché non sono stati concessi tutti i permessi. Connetti di nuovo e consentili tutti."
       },
       "browser": {
         "connectedTitle": "Linear è connesso",
-        "connectedBody": "Puoi chiudere questa scheda e tornare a OpenWhispr.",
+        "connectedBody": "Puoi chiudere questa scheda e tornare a TalkDraft.",
         "failedTitle": "Linear non è stato connesso",
-        "failedBody": "Torna a OpenWhispr per riprovare."
+        "failedBody": "Torna a TalkDraft per riprovare."
       },
       "notes": {
         "priority": {
@@ -6531,8 +6547,8 @@
           "connection_changed": "La connessione GitHub è cambiata.",
           "credential_save_failed": "Impossibile salvare l'accesso a GitHub su questo computer.",
           "generic": "Non ha funzionato su GitHub.",
-          "not_installed": "L'app GitHub di OpenWhispr non è installata lì.",
-          "repo_unlisted": "Impossibile confermare che l'app GitHub di OpenWhispr sia installata lì.",
+          "not_installed": "L'app GitHub di TalkDraft non è installata lì.",
+          "repo_unlisted": "Impossibile confermare che l'app GitHub di TalkDraft sia installata lì.",
           "no_repositories": "Nessun repository GitHub ancora scelto.",
           "forbidden": "Nessun permesso in quel repository.",
           "not_found": "Impossibile trovare quella issue o pull request.",
@@ -6633,11 +6649,11 @@
         "oauth_denied": "Salesforce non è stato connesso perché l'accesso non è stato consentito.",
         "oauth_timeout": "La connessione ha impiegato troppo tempo. Riprova.",
         "oauth_state_mismatch": "Quel link di accesso non era più valido. Riprova.",
-        "ports_busy": "Un'altra app sta usando le porte di cui OpenWhispr ha bisogno per connettersi. Chiudila e riprova.",
+        "ports_busy": "Un'altra app sta usando le porte di cui TalkDraft ha bisogno per connettersi. Chiudila e riprova.",
         "token_exchange_failed": "Salesforce non ha completato la connessione. Riprova.",
         "not_configured": "Salesforce non è disponibile in questa versione.",
         "connection_changed": "Il tuo account o la connessione Salesforce sono cambiati durante la connessione. Riprova.",
-        "signed_out": "Accedi a OpenWhispr per connettere Salesforce.",
+        "signed_out": "Accedi a TalkDraft per connettere Salesforce.",
         "policy_blocked": "La tua organizzazione ha disattivato i connettori.",
         "policy_unavailable": "Non è stato possibile verificare le impostazioni della tua organizzazione. Riprova.",
         "permission_not_granted": "Salesforce non è stato connesso perché non sono stati concessi tutti i permessi. Connetti di nuovo e consentili tutti.",
@@ -6645,19 +6661,19 @@
       },
       "browser": {
         "connectedTitle": "Salesforce è connesso",
-        "connectedBody": "Puoi chiudere questa scheda e tornare a OpenWhispr.",
+        "connectedBody": "Puoi chiudere questa scheda e tornare a TalkDraft.",
         "failedTitle": "Salesforce non è stato connesso",
-        "failedBody": "Torna a OpenWhispr per riprovare."
+        "failedBody": "Torna a TalkDraft per riprovare."
       },
       "notes": {
         "updateExisting": "Aggiorna l’attività salvata in precedenza; non verrà creata un’altra attività.",
         "earlierAttemptUncertain": "Un tentativo precedente potrebbe averlo già salvato in Salesforce. Controlla il record prima di inviare di nuovo.",
         "replacesMissing": "L’attività salvata in precedenza non è più su questo record di Salesforce, oppure non puoi più vederla, quindi ne verrà creata una nuova.",
-        "editedInSalesforce": "Questa attività è stata modificata in Salesforce dopo che OpenWhispr l'ha salvata. Inviando, queste modifiche verranno sostituite.",
+        "editedInSalesforce": "Questa attività è stata modificata in Salesforce dopo che TalkDraft l'ha salvata. Inviando, queste modifiche verranno sostituite.",
         "sourceNote": "Dalla nota «{{title}}».",
         "sourceNoteUntitled": "Da una nota senza titolo."
       },
-      "provenance": "Fonte: OpenWhispr — {{title}}{{date}}",
+      "provenance": "Fonte: TalkDraft — {{title}}{{date}}",
       "briefing": {
         "untitledRecord": "Record di Salesforce selezionato",
         "retrieved": "Recuperato: {{time}}",
@@ -6773,7 +6789,7 @@
       "more": "Altre opzioni per {{name}}",
       "files": "File",
       "copyFile": "Copia {{path}}",
-      "neverRun": "OpenWhispr non esegue mai script",
+      "neverRun": "TalkDraft non esegue mai script",
       "uninstall": "Disinstalla",
       "uninstallConfirm": "Disinstallare {{name}}? Verrà rimossa da questo computer.",
       "uninstallConfirmSynced": "Disinstallare {{name}}? Verrà rimossa da questo computer e dagli altri tuoi dispositivi.",
@@ -6796,7 +6812,7 @@
       "revealFailed": "Impossibile trovare la cartella della skill",
       "writeFailed": "Impossibile salvare la skill",
       "writeFailedNoSpace": "Il disco è pieno.",
-      "writeFailedPermission": "OpenWhispr non può scrivere nella sua cartella delle skill.",
+      "writeFailedPermission": "TalkDraft non può scrivere nella sua cartella delle skill.",
       "loadFailed": "Impossibile leggere le tue skill"
     },
     "manage": {
@@ -6883,7 +6899,7 @@
       "reservedWord": "I nomi che contengono \"claude\" o \"anthropic\" non possono essere caricati su Claude",
       "longBody": "Le istruzioni superano le 500 righe e possono rallentare l'assistente",
       "longDescription": "La descrizione supera i 300 caratteri; quelle più brevi vengono scelte in modo più affidabile",
-      "unknownKeys": "In cima ci sono dettagli in più che OpenWhispr conserva ma non usa"
+      "unknownKeys": "In cima ci sono dettagli in più che TalkDraft conserva ma non usa"
     },
     "recommended": {
       "action-items-to-linear": {
@@ -6997,7 +7013,7 @@
     "systemAudioRequired": "L'autorizzazione Audio di Sistema è necessaria per catturare l'audio degli altri partecipanti.",
     "openSettings": "Apri Impostazioni di Sistema",
     "connectCalendar": "Collega il tuo calendario",
-    "connectCalendarDescription": "Vedi le tue riunioni e partecipa senza uscire da OpenWhispr.",
+    "connectCalendarDescription": "Vedi le tue riunioni e partecipa senza uscire da TalkDraft.",
     "finishInBrowser": "Completa la connessione nel browser…"
   },
   "notesView": {
@@ -7114,12 +7130,12 @@
   },
   "permissionsGate": {
     "title": "Autorizzazioni necessarie",
-    "description": "OpenWhispr ha bisogno di alcune autorizzazioni per funzionare su questo computer.",
+    "description": "TalkDraft ha bisogno di alcune autorizzazioni per funzionare su questo computer.",
     "continue": "Continua"
   },
   "apiKeysSection": {
     "title": "Chiavi API",
-    "description": "Crea chiavi per accedere all'API di OpenWhispr in modo programmatico.",
+    "description": "Crea chiavi per accedere all'API di TalkDraft in modo programmatico.",
     "empty": "Nessuna chiave API ancora",
     "createButton": "Crea chiave API",
     "create": {
@@ -7644,20 +7660,20 @@
       }
     },
     "setup": {
-      "introTitle": "Fai scrivere OpenWhispr\ncome parli tu",
+      "introTitle": "Fai scrivere TalkDraft\ncome parli tu",
       "introDescription": "Imposta tono e stile per app diverse.",
       "personalize": "Personalizza",
-      "cleanupOffTitle": "Insegna a OpenWhispr\nil tuo stile",
+      "cleanupOffTitle": "Insegna a TalkDraft\nil tuo stile",
       "cleanupOffDescription": "Attiva la correzione testo, poi imposta tono e stile per app diverse.",
       "stepDescription": "Scegli l'esempio che ti somiglia di più.",
       "progress": "Passo {{current}} di {{total}}",
       "finish": "Fine"
     },
     "banner": {
-      "title": "Insegna a OpenWhispr come scrivi",
+      "title": "Insegna a TalkDraft come scrivi",
       "description": "Imposta il tuo tono preferito per lavoro, amici e tutto ciò che sta in mezzo.",
       "start": "Inizia ora",
-      "cleanupOffTitle": "Insegna a OpenWhispr il tuo stile",
+      "cleanupOffTitle": "Insegna a TalkDraft il tuo stile",
       "cleanupOffDescription": "Attiva la correzione testo e scegli un tono per messaggi, email e altro.",
       "notNow": "Non ora",
       "decoration": "Le tue parole dovrebbero somigliarti. Qualunque cosa tu scriva, per chiunque sia."
@@ -7751,7 +7767,7 @@
         "timeout": "Il provider audio non ha risposto in tempo. Controlla la rete o la VPN.",
         "credentialMissing": "Una credenziale necessaria per questa connessione non è configurata su questo dispositivo.",
         "configChanged": "La tua organizzazione ha modificato questa configurazione audio. Riapri la configurazione e riprova.",
-        "protocolFailed": "Il provider audio ha risposto in un formato che OpenWhispr non supporta. Controlla il deployment e il protocollo.",
+        "protocolFailed": "Il provider audio ha risposto in un formato che TalkDraft non supporta. Controlla il deployment e il protocollo.",
         "networkFailed": "Impossibile raggiungere il provider audio. Controlla rete, VPN e DNS.",
         "secureStorageUnavailable": "Questo dispositivo non ha un archivio sicuro per le credenziali. Su Linux, installa e sblocca un portachiavi (come GNOME Keyring o KWallet), poi riprova."
       },
@@ -7763,7 +7779,7 @@
         "rateLimited": "Troppe richieste di test. Attendi qualche minuto e riprova."
       },
       "bootstrapNotProtected": "Il file di bootstrap deve appartenere a te ed essere leggibile solo da te. Chiedi all'IT di distribuirlo di nuovo.",
-      "bootstrapUnreadable": "OpenWhispr non riesce a leggere il file di bootstrap. Chiedi all'IT di renderlo leggibile dal tuo account.",
+      "bootstrapUnreadable": "TalkDraft non riesce a leggere il file di bootstrap. Chiedi all'IT di renderlo leggibile dal tuo account.",
       "bootstrapMismatch": "Il file di bootstrap non corrisponde al tuo account, a questo workspace o alle credenziali configurate.",
       "testLinkOtherWorkspace": "Questo link di test è per un altro workspace. Passa a quel workspace e apri di nuovo il link."
     }

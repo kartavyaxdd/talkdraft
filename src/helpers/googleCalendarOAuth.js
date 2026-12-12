@@ -1,10 +1,11 @@
 const { net } = require("electron");
 const { runOAuthLoopbackFlow, OAuthFlowError } = require("./oauthLoopbackFlow");
+const secretCrypto = require("./secretCrypto");
 
 const GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
 const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
 const CALENDAR_SCOPE =
-  "openid email https://www.googleapis.com/auth/calendar.events.readonly https://www.googleapis.com/auth/calendar.calendarlist.readonly";
+  "openid email https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.calendarlist.readonly";
 
 class GoogleCalendarOAuth {
   constructor(databaseManager) {
@@ -23,6 +24,10 @@ class GoogleCalendarOAuth {
   // that finishes after a sign-out or account switch is dropped unsaved.
   startOAuthFlow({ signal } = {}) {
     const accountId = this.databaseManager.activeAccountId ?? null;
+    if (!this.getClientId() || !this.getClientSecret()) {
+      // Google answers client_id=undefined with "401: invalid_client".
+      throw new Error("GOOGLE_CALENDAR_CLIENT_ID and GOOGLE_CALENDAR_CLIENT_SECRET are not set");
+    }
     return runOAuthLoopbackFlow({
       signal,
       errorParam: "gcal_error",
@@ -77,7 +82,7 @@ class GoogleCalendarOAuth {
         this.databaseManager.saveGoogleTokens({
           google_email: email,
           access_token: tokenData.access_token,
-          refresh_token: tokenData.refresh_token,
+          refresh_token: this.encodeRefreshToken(tokenData.refresh_token),
           expires_at: Date.now() + tokenData.expires_in * 1000,
           scope: tokenData.scope || CALENDAR_SCOPE,
           account_id: accountId,
@@ -119,9 +124,18 @@ class GoogleCalendarOAuth {
     if (!tokens)
       throw new Error(`No Google tokens found${accountEmail ? ` for ${accountEmail}` : ""}`);
 
+    const refreshToken = this.decodeRefreshToken(tokens.refresh_token);
+    // Upgrade legacy plaintext tokens in place on first use. Fail closed if
+    // secure storage is unavailable, matching API-key storage behavior.
+    if (refreshToken && !tokens.refresh_token.startsWith("owenc:")) {
+      tokens.refresh_token = this.encodeRefreshToken(refreshToken);
+      const migrated = this.databaseManager.updateGoogleTokens(tokens.id, tokens);
+      if (!migrated.success) throw new Error("Google Calendar login changed during migration");
+    }
+
     const fiveMinutes = 5 * 60 * 1000;
     if (tokens.expires_at - fiveMinutes < Date.now()) {
-      const refreshed = await this.refreshAccessToken(tokens.refresh_token);
+      const refreshed = await this.refreshAccessToken(refreshToken);
       if (refreshed.error) {
         throw new Error(`Token refresh failed: ${refreshed.error_description || refreshed.error}`);
       }
@@ -129,7 +143,9 @@ class GoogleCalendarOAuth {
       const newExpiresAt = Date.now() + refreshed.expires_in * 1000;
       const result = this.databaseManager.updateGoogleTokens(tokens.id, {
         access_token: refreshed.access_token,
-        refresh_token: tokens.refresh_token,
+        refresh_token: refreshed.refresh_token
+          ? this.encodeRefreshToken(refreshed.refresh_token)
+          : tokens.refresh_token,
         expires_at: newExpiresAt,
         scope: tokens.scope,
       });
@@ -148,6 +164,16 @@ class GoogleCalendarOAuth {
     } catch {
       // Best-effort — token may already be revoked or network unavailable
     }
+  }
+
+  encodeRefreshToken(token) {
+    if (!token) throw new Error("Google did not return a refresh token; reconnect Calendar");
+    return `owenc:${secretCrypto.encrypt(token).toString("base64")}`;
+  }
+
+  decodeRefreshToken(token) {
+    if (!token?.startsWith("owenc:")) return token;
+    return secretCrypto.decrypt(Buffer.from(token.slice(6), "base64")).value;
   }
 
   async _httpsPost(urlString, body, signal) {

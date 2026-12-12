@@ -98,6 +98,7 @@ const EXPECTED_SHARED_FIELD_DIRECTIONS = {
 };
 
 const EXPECTED_NATIVE_FIELD_DIRECTIONS = {
+  "src/components/integrations/CalendarActions.tsx": ["auto"],
   "src/components/CreateTeamDialog.tsx": ["auto"],
   // A teamspace's description is prose in any script.
   "src/components/notes/CreateSpaceDialog.tsx": ["auto"],

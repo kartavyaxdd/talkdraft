@@ -1,13 +1,14 @@
 {
-  "appId": "com.gizmolabs.openwhispr",
+  "appId": "com.talkdraft.desktop",
   "afterPack": "scripts/afterPack.js",
   "afterSign": "scripts/afterSign.js",
   "extraMetadata": {
     "windowsTrayIdentity": true
   },
-  "productName": "OpenWhispr",
+  "productName": "TalkDraft",
+  "copyright": "Copyright © 2024 OpenWhispr Team, © 2026 kartavyaxdd",
   "protocols": {
-    "name": "OpenWhispr Protocol",
+    "name": "TalkDraft Protocol",
     "schemes": ["openwhispr"]
   },
   "directories": {
@@ -182,11 +183,11 @@
     "extendInfo": {
       "LSUIElement": false,
       "CFBundleIconName": "openwhispr",
-      "NSMicrophoneUsageDescription": "OpenWhispr uses the microphone to capture your voice for transcription.",
-      "NSAudioCaptureUsageDescription": "OpenWhispr uses system audio to capture other participants' audio from calls and meetings.",
-      "NSAccessibilityUsageDescription": "OpenWhispr needs accessibility permissions to paste transcribed text into other applications.",
-      "NSCalendarsUsageDescription": "OpenWhispr reads your calendar to detect upcoming meetings and link meeting notes to events.",
-      "NSCalendarsFullAccessUsageDescription": "OpenWhispr reads your calendar to detect upcoming meetings and link meeting notes to events."
+      "NSMicrophoneUsageDescription": "TalkDraft uses the microphone to capture your voice for transcription.",
+      "NSAudioCaptureUsageDescription": "TalkDraft uses system audio to capture other participants' audio from calls and meetings.",
+      "NSAccessibilityUsageDescription": "TalkDraft needs accessibility permissions to paste transcribed text into other applications.",
+      "NSCalendarsUsageDescription": "TalkDraft reads your calendar to detect upcoming meetings and link meeting notes to events.",
+      "NSCalendarsFullAccessUsageDescription": "TalkDraft reads your calendar to detect upcoming meetings and link meeting notes to events."
     }
   },
   "win": {
@@ -277,7 +278,7 @@
     "include": "resources/nsis/installer.nsh"
   },
   "dmg": {
-    "title": "OpenWhispr",
+    "title": "TalkDraft",
     "icon": "src/assets/icon.icns",
     "window": {
       "width": 540,
@@ -286,8 +287,8 @@
   },
   "publish": {
     "provider": "github",
-    "owner": "OpenWhispr",
-    "repo": "openwhispr",
+    "owner": "kartavyaxdd",
+    "repo": "talkdraft",
     "private": false,
     "releaseType": "draft"
   }

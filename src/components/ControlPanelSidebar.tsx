@@ -9,6 +9,7 @@ import { Button } from "./ui/button";
 import WorkspaceSwitcher from "./WorkspaceSwitcher";
 import { useGitHubStarNudge } from "../hooks/useGitHubStarNudge";
 import { sidebarCards } from "../lib/githubStarNudge";
+import { CLOUD_UNAVAILABLE } from "../config/constants";
 import { GITHUB_REPO_URL } from "../lib/support";
 import type { UpsellDecision } from "../lib/upsell";
 import type { SettingsNavigationStore } from "../stores/settingsNavigationStore";
@@ -198,7 +199,7 @@ export default function ControlPanelSidebar({
         </div>
       )}
 
-      {cards.upgrade && (
+      {cards.upgrade && !CLOUD_UNAVAILABLE && (
         <div className="px-2 pb-2">
           <div className="relative rounded-xl border border-accent-solid/25 dark:border-accent-solid/40 bg-surface-primary bg-gradient-to-b from-accent-solid/15 via-accent-solid/5 to-transparent dark:from-accent-solid/30 dark:via-accent-solid/10 p-3">
             <button

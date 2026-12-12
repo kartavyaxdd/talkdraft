@@ -66,8 +66,9 @@ class UpdateManager {
 
     autoUpdater.setFeedURL({
       provider: "github",
-      owner: "OpenWhispr",
-      repo: "openwhispr",
+      // Never upstream: its releases would replace this app.
+      owner: "kartavyaxdd",
+      repo: "talkdraft",
       private: false,
     });
 

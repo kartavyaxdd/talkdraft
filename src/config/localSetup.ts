@@ -16,6 +16,7 @@ import {
 } from "../stores/policyRules";
 import type { PolicyDecisionSnapshot } from "../stores/policyRules";
 import { getASRModelOrganization } from "../helpers/localASROrganization";
+import { CLOUD_UNAVAILABLE } from "./constants";
 import { formatBytes, spaceSizeUnit } from "../utils/formatBytes";
 import modelRegistryData from "../models/modelRegistryData.json" with { type: "json" };
 import { registryData } from "../models/registryData.js";
@@ -455,7 +456,7 @@ export function buildLocalSetupPlan(input: {
     graphicsPack,
     startingSwitches: { cleanup: machine.cleanup.startsOn !== false, assistant: true },
     organizationRunsText,
-    cloudAllowed,
+    cloudAllowed: cloudAllowed && !CLOUD_UNAVAILABLE,
   };
 }
 

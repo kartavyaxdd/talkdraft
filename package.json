@@ -98,8 +98,7 @@
     "desktop-app"
   ],
   "author": {
-    "name": "OpenWhispr Team",
-    "email": "support@openwhispr.com"
+    "name": "kartavyaxdd"
   },
   "license": "MIT",
   "devDependencies": {

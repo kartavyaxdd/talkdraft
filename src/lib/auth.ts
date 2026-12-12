@@ -15,6 +15,7 @@ import {
 import { clearOfflineAccountProfile } from "./offlineAccountProfile";
 import { refreshEffectivePolicy, usePolicyStore } from "../stores/policyStore";
 import i18n from "../i18n";
+import { CLOUD_UNAVAILABLE } from "../config/constants";
 
 async function deviceAwareAuthFetch(...args: Parameters<typeof fetch>): Promise<Response> {
   if (window.electronAPI?.getEffectivePolicy && !usePolicyStore.getState().deviceReady)
@@ -28,14 +29,18 @@ async function deviceAwareAuthFetch(...args: Parameters<typeof fetch>): Promise<
   return authContextFetch(...args);
 }
 
-export const AUTH_URL = import.meta.env.VITE_AUTH_URL || "https://auth.openwhispr.com";
+const DEFAULT_AUTH_URL = "https://auth.openwhispr.com";
+// Empty when the build has no Cloud: every sign-in surface then says so.
+export const AUTH_URL: string = CLOUD_UNAVAILABLE
+  ? ""
+  : import.meta.env.VITE_AUTH_URL || DEFAULT_AUTH_URL;
 // Recorded by the API as the origin of an account created here; sent only when
 // Electron names the platform, so an unknown one stays unknown.
 const REGISTRATION_OS: string | undefined = (
   { darwin: "macos", win32: "windows", linux: "linux" } as Record<string, string>
 )[window.electronAPI?.getPlatform?.() ?? ""];
 export const authClient = createAuthClient({
-  baseURL: AUTH_URL,
+  baseURL: AUTH_URL || DEFAULT_AUTH_URL,
   plugins: [ssoClient()],
   fetchOptions: {
     credentials: "omit",

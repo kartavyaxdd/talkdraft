@@ -1695,6 +1695,9 @@ contextBridge.exposeInMainWorld("electronAPI", {
   // Google Calendar
   gcalStartOAuth: (requestId) => ipcRenderer.invoke("gcal-start-oauth", requestId),
   calendarCancelConnect: (requestId) => ipcRenderer.invoke("calendar-cancel-connect", requestId),
+  gcalActionsGet: () => ipcRenderer.invoke("gcal-actions-get"),
+  gcalActionsSettings: (settings) => ipcRenderer.invoke("gcal-actions-settings", settings),
+  gcalActionsReview: (key, approve) => ipcRenderer.invoke("gcal-actions-review", key, approve),
   gcalDisconnect: (email) => ipcRenderer.invoke("gcal-disconnect", email),
   gcalGetConnectionStatus: () => ipcRenderer.invoke("gcal-get-connection-status"),
   gcalGetCalendars: () => ipcRenderer.invoke("gcal-get-calendars"),
