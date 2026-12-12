@@ -7615,10 +7615,10 @@
     "upgradeEnterpriseSecurity": "أمان على مستوى المؤسسات SOC 2 Type II, HIPAA, ISO27001",
     "learnMore": "معرفة المزيد",
     "githubStar": {
-      "title": "OpenWhispr مفتوح المصدر",
+      "title": "TalkDraft مفتوح المصدر",
       "body": "إذا وفّر عليك الوقت، فإن نجمة على GitHub تساعد المزيد من الناس على اكتشافه.",
       "localTitle": "صوتك يبقى على هذا الجهاز",
-      "localBody": "OpenWhispr مفتوح المصدر. نجمة على GitHub تساعد المزيد من الناس على اكتشافه.",
+      "localBody": "TalkDraft مفتوح المصدر. نجمة على GitHub تساعد المزيد من الناس على اكتشافه.",
       "action": "أضف نجمة على GitHub"
     },
     "integrations": "التكاملات",
@@ -7919,6 +7919,10 @@
         "description": "اطرح أسئلتك وشاهد كيف يستخدم الآخرون TalkDraft.",
         "action": "انضم إلى Discord"
       }
+    },
+    "licenses": {
+      "title": "تراخيص المصادر المفتوحة",
+      "description": "يعتمد TalkDraft على OpenWhispr، © 2024 OpenWhispr Team، ويُستخدم بموجب ترخيص MIT."
     }
   },
   "postMigration": {

@@ -3,10 +3,12 @@ import { useTranslation } from "react-i18next";
 import githubMark from "../../assets/icons/github.svg";
 import { useAuth } from "../../hooks/useAuth";
 import { useCopyFeedback } from "../../hooks/useCopyFeedback";
+import { CLOUD_UNAVAILABLE } from "../../config/constants";
 import { AUTH_URL } from "../../lib/auth";
 import {
   DISCORD_URL,
   HELP_CENTER_URL,
+  LICENSE_URL,
   SUPPORT_EMAIL,
   githubIssueUrl,
   supportGmailComposeUrl,
@@ -103,58 +105,63 @@ export default function HelpSection(): ReactElement {
         <p className="text-sm text-secondary">{t("settingsModal.sections.help.description")}</p>
       </header>
 
-      <BillingBox>
-        <LinkRow
-          icon={<BookOpen className="size-4" />}
-          title={t("help.helpCenter.title")}
-          description={t("help.helpCenter.description")}
-          action={t("help.open")}
-          url={HELP_CENTER_URL}
-        />
-      </BillingBox>
-
-      <BillingBlock title={t("help.feedback.title")}>
+      {/* The help center, support inbox and Discord are OpenWhispr's; only its Cloud builds offer them. */}
+      {!CLOUD_UNAVAILABLE && (
         <BillingBox>
-          {formEmail ? (
-            <FeedbackForm email={formEmail} diagnostics={diagnostics} />
-          ) : (
-            <div className="flex flex-col gap-4 p-5">
-              <div className="flex flex-col gap-1">
-                <p dir="auto" className="text-sm font-medium text-primary">
-                  {t("help.feedback.email.title")}
-                </p>
-                <p dir="auto" className="text-xs leading-relaxed text-secondary">
-                  {t(
-                    canSignIn
-                      ? "help.feedback.email.description"
-                      : isSignedIn && !localOnly
-                        ? "help.feedback.email.unverifiedDescription"
-                        : "help.feedback.email.localOnlyDescription"
-                  )}
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <PillButton variant="primary" icon={Mail} onClick={() => void emailSupport()}>
-                  {t("help.feedback.email.send")}
-                </PillButton>
-                {/* A mailto: handed to a browser with no mail site set opens nothing, and the OS still reports success. */}
-                <PillButton
-                  variant="secondary"
-                  icon={copied ? Check : Copy}
-                  onClick={() => void copySupportEmail()}
-                >
-                  {copied ? t("common.copied") : t("help.feedback.email.copyAddress")}
-                </PillButton>
-                {canSignIn && (
-                  <PillButton variant="secondary" onClick={requestSignIn}>
-                    {t("help.feedback.email.signIn")}
-                  </PillButton>
-                )}
-              </div>
-            </div>
-          )}
+          <LinkRow
+            icon={<BookOpen className="size-4" />}
+            title={t("help.helpCenter.title")}
+            description={t("help.helpCenter.description")}
+            action={t("help.open")}
+            url={HELP_CENTER_URL}
+          />
         </BillingBox>
-      </BillingBlock>
+      )}
+
+      {!CLOUD_UNAVAILABLE && (
+        <BillingBlock title={t("help.feedback.title")}>
+          <BillingBox>
+            {formEmail ? (
+              <FeedbackForm email={formEmail} diagnostics={diagnostics} />
+            ) : (
+              <div className="flex flex-col gap-4 p-5">
+                <div className="flex flex-col gap-1">
+                  <p dir="auto" className="text-sm font-medium text-primary">
+                    {t("help.feedback.email.title")}
+                  </p>
+                  <p dir="auto" className="text-xs leading-relaxed text-secondary">
+                    {t(
+                      canSignIn
+                        ? "help.feedback.email.description"
+                        : isSignedIn && !localOnly
+                          ? "help.feedback.email.unverifiedDescription"
+                          : "help.feedback.email.localOnlyDescription"
+                    )}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <PillButton variant="primary" icon={Mail} onClick={() => void emailSupport()}>
+                    {t("help.feedback.email.send")}
+                  </PillButton>
+                  {/* A mailto: handed to a browser with no mail site set opens nothing, and the OS still reports success. */}
+                  <PillButton
+                    variant="secondary"
+                    icon={copied ? Check : Copy}
+                    onClick={() => void copySupportEmail()}
+                  >
+                    {copied ? t("common.copied") : t("help.feedback.email.copyAddress")}
+                  </PillButton>
+                  {canSignIn && (
+                    <PillButton variant="secondary" onClick={requestSignIn}>
+                      {t("help.feedback.email.signIn")}
+                    </PillButton>
+                  )}
+                </div>
+              </div>
+            )}
+          </BillingBox>
+        </BillingBlock>
+      )}
 
       <BillingBlock title={t("help.community.title")}>
         <BillingBox>
@@ -173,15 +180,27 @@ export default function HelpSection(): ReactElement {
             action={t("help.community.github.action")}
             url={githubIssueUrl(diagnostics)}
           />
-          <LinkRow
-            icon={<DiscordIcon className="size-4" />}
-            title={t("help.community.discord.title")}
-            description={t("help.community.discord.description")}
-            action={t("help.community.discord.action")}
-            url={DISCORD_URL}
-          />
+          {!CLOUD_UNAVAILABLE && (
+            <LinkRow
+              icon={<DiscordIcon className="size-4" />}
+              title={t("help.community.discord.title")}
+              description={t("help.community.discord.description")}
+              action={t("help.community.discord.action")}
+              url={DISCORD_URL}
+            />
+          )}
         </BillingBox>
       </BillingBlock>
+
+      <BillingBox>
+        <LinkRow
+          icon={<BookOpen className="size-4" />}
+          title={t("help.licenses.title")}
+          description={t("help.licenses.description")}
+          action={t("help.open")}
+          url={LICENSE_URL}
+        />
+      </BillingBox>
     </div>
   );
 }

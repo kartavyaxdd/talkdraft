@@ -5480,10 +5480,10 @@
     "upgradeEnterpriseSecurity": "Корпоративная безопасность SOC 2 Type II, HIPAA, ISO27001",
     "learnMore": "Узнать больше",
     "githubStar": {
-      "title": "OpenWhispr с открытым кодом",
+      "title": "TalkDraft с открытым кодом",
       "body": "Если приложение экономит ваше время, звезда на GitHub поможет другим его найти.",
       "localTitle": "Ваш голос остаётся на этом устройстве",
-      "localBody": "OpenWhispr имеет открытый код. Звезда на GitHub поможет другим его найти.",
+      "localBody": "TalkDraft имеет открытый код. Звезда на GitHub поможет другим его найти.",
       "action": "Поставить звезду на GitHub"
     },
     "integrations": "Интеграции",
@@ -5611,6 +5611,10 @@
         "description": "Задавайте вопросы и смотрите, как TalkDraft используют другие.",
         "action": "Присоединиться к Discord"
       }
+    },
+    "licenses": {
+      "title": "Лицензии открытого ПО",
+      "description": "TalkDraft основан на OpenWhispr, © 2024 OpenWhispr Team, и используется по лицензии MIT."
     }
   },
   "postMigration": {

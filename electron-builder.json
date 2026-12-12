@@ -104,6 +104,7 @@
   ],
   "extraResources": [
     ".env",
+    "LICENSE",
     {
       "from": "src/assets",
       "to": "src/assets",

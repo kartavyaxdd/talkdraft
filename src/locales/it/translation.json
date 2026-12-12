@@ -5324,10 +5324,10 @@
     "upgradeEnterpriseSecurity": "Sicurezza enterprise SOC 2 Type II, HIPAA, ISO27001",
     "learnMore": "Scopri di più",
     "githubStar": {
-      "title": "OpenWhispr è open source",
+      "title": "TalkDraft è open source",
       "body": "Se ti fa risparmiare tempo, una stella su GitHub aiuta più persone a trovarlo.",
       "localTitle": "La tua voce resta su questo dispositivo",
-      "localBody": "OpenWhispr è open source. Una stella su GitHub aiuta più persone a trovarlo.",
+      "localBody": "TalkDraft è open source. Una stella su GitHub aiuta più persone a trovarlo.",
       "action": "Metti una stella su GitHub"
     },
     "integrations": "Integrazioni",
@@ -5455,6 +5455,10 @@
         "description": "Fai domande e scopri come usano TalkDraft le altre persone.",
         "action": "Unisciti a Discord"
       }
+    },
+    "licenses": {
+      "title": "Licenze open source",
+      "description": "TalkDraft è basato su OpenWhispr, © 2024 OpenWhispr Team, usato con licenza MIT."
     }
   },
   "postMigration": {

@@ -5300,10 +5300,10 @@
     "upgradeEnterpriseSecurity": "企業級安全 SOC 2 Type II, HIPAA, ISO27001",
     "learnMore": "瞭解更多",
     "githubStar": {
-      "title": "OpenWhispr 是開源的",
+      "title": "TalkDraft 是開源的",
       "body": "如果它幫你節省了時間,在 GitHub 上加顆星能讓更多人發現它。",
       "localTitle": "你的聲音只留在這台裝置上",
-      "localBody": "OpenWhispr 是開源的。在 GitHub 上加顆星能讓更多人發現它。",
+      "localBody": "TalkDraft 是開源的。在 GitHub 上加顆星能讓更多人發現它。",
       "action": "在 GitHub 上加星"
     },
     "integrations": "整合",
@@ -5431,6 +5431,10 @@
         "description": "提問,看看其他人是怎麼使用 TalkDraft 的。",
         "action": "加入 Discord"
       }
+    },
+    "licenses": {
+      "title": "開放原始碼授權",
+      "description": "TalkDraft 以 OpenWhispr（© 2024 OpenWhispr Team）為基礎，依 MIT 授權條款使用。"
     }
   },
   "postMigration": {

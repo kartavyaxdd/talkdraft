@@ -1,7 +1,7 @@
 {
   "name": "open-whispr",
   "version": "1.12.6",
-  "description": "A desktop dictation application using whisper.cpp for speech-to-text transcription",
+  "description": "Private voice dictation and meeting notes that run on your own computer",
   "main": "main.js",
   "private": true,
   "engines": {
