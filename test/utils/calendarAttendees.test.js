@@ -201,3 +201,24 @@ test("policy skips non-person Google calendar entries wherever the provider list
     "external"
   );
 });
+
+test("the upcoming list hides personal routines and keeps meetings and one-off plans", async () => {
+  const { withoutRoutines } = await load();
+  const solo = (id, summary, extra) => event({ id, summary, attendees_count: 0, ...extra });
+  const link = { hangout_link: "https://meet.google.com/abc-defg-hij" };
+  const guests = { attendees: null, attendees_count: 3 };
+  const shown = withoutRoutines([
+    ...[1, 2, 3].map((n) => solo(`water-${n}`, n === 2 ? "drink water " : "Drink water")),
+    ...[1, 2, 3].map((n) => solo(`standup-${n}`, "Standup", guests)),
+    ...[1, 2, 3].map((n) => solo(`call-${n}`, "Coaching call", link)),
+    solo("match", "Málaga - Barcelona"),
+    solo("client-1", "Client meeting"),
+    solo("client-2", "Client meeting"),
+    ...[1, 2, 3].map((n) => solo(`untitled-${n}`, null)),
+  ]);
+  assert.deepEqual(
+    shown.map((e) => e.id).filter((id) => !/^(standup|call|untitled)-/.test(id)),
+    ["match", "client-1", "client-2"]
+  );
+  assert.equal(shown.length, 12, "guests, links and untitled events are never routines");
+});
