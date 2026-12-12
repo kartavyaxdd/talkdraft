@@ -1,11 +1,58 @@
 const modelManager = require("../helpers/modelManagerBridge").default;
 const debugLogger = require("../helpers/debugLogger");
+const {
+  joinContinuation,
+  reusablePrefix,
+  transcriptOf,
+  withoutFullStop,
+  wrapTranscript,
+} = require("../helpers/earlyCleanup");
 
 class LocalReasoningService {
   constructor() {
     this.isProcessing = false;
     this.activeRequestId = null;
     this.abortController = null;
+    // The last dictation cleanup's model and prompt, which the next one almost always
+    // shares, and the cleanup running ahead of it.
+    this.cleanupRequest = null;
+    this.early = null;
+  }
+
+  // Cleans what has been said so far, on a server that is already up. Best effort: the
+  // cleanup after stop checks that its request matches before using any of it.
+  cleanEarly(priorText, segment) {
+    const request = this.cleanupRequest;
+    const server = modelManager.serverManager;
+    if (!request || this.isProcessing || !server?.ready) return;
+    if (modelManager.currentServerModelId !== request.modelId) return;
+    const text = withoutFullStop([priorText, segment.trim()].filter(Boolean).join(" "));
+    this.early?.controller.abort();
+    const controller = new AbortController();
+    const early = { ...request, text, output: null, controller };
+    this.early = early;
+    early.done = modelManager
+      .runInference(request.modelId, wrapTranscript(text), {
+        maxTokens: this.calculateMaxTokens(text.length),
+        temperature: 0,
+        systemPrompt: request.systemPrompt,
+        disableThinking: true,
+        busyWaitMs: 0,
+        signal: controller.signal,
+      })
+      .then((output) => {
+        early.output = output;
+      })
+      .catch(() => {});
+  }
+
+  // What this request can continue from the early cleanup, if anything.
+  _earlyPrefix(early, text, modelId, config) {
+    const transcript = transcriptOf(text);
+    if (transcript === null || config.temperature !== 0) return null;
+    const systemPrompt = config.systemPrompt || "";
+    this.cleanupRequest = { modelId, systemPrompt };
+    return reusablePrefix(early, { modelId, systemPrompt, transcript });
   }
 
   async isAvailable() {
@@ -40,6 +87,15 @@ class LocalReasoningService {
 
     try {
       config.signal?.throwIfAborted();
+      const early = this.early;
+      this.early = null;
+      if (early && !early.output) {
+        // Waiting for one still running would cost what it was meant to save.
+        early.controller.abort();
+        await early.done;
+        config.signal?.throwIfAborted();
+      }
+      const assistantPrefix = this._earlyPrefix(early, text, modelId, config);
       const inferenceConfig = {
         maxTokens: config.maxTokens ?? this.calculateMaxTokens(text.length),
         temperature: config.temperature ?? 0.7,
@@ -64,13 +120,15 @@ class LocalReasoningService {
         config: inferenceConfig,
       });
 
-      const result = await modelManager.runInference(modelId, text, {
+      const output = await modelManager.runInference(modelId, text, {
         ...inferenceConfig,
+        assistantPrefix,
         signal: config.signal
           ? AbortSignal.any([config.signal, abortController.signal])
           : abortController.signal,
       });
       config.signal?.throwIfAborted();
+      const result = assistantPrefix ? joinContinuation(assistantPrefix, output) : output;
       let cleanResult = result;
       // Thinking tags inside a JSON string are document data. The caller
       // validates the complete envelope instead of stripping anything from it.
@@ -86,6 +144,7 @@ class LocalReasoningService {
       debugLogger.logReasoning("LOCAL_BRIDGE_SUCCESS", {
         modelId,
         processingTimeMs: processingTime,
+        continuedEarlyCleanup: !!assistantPrefix,
         resultLength: cleanResult.length,
         resultPreview: cleanResult.substring(0, 100) + (cleanResult.length > 100 ? "..." : ""),
       });

@@ -6540,6 +6540,11 @@ class IPCHandlers {
           error: result.error,
         });
 
+        if (typeof options.cleanEarlyAfter === "string" && result.success && result.text)
+          require("../services/localReasoningBridge").default.cleanEarly(
+            options.cleanEarlyAfter,
+            result.text
+          );
         if (options.preview && result.success && result.text)
           this._previewDictationText?.(result.text);
 

@@ -943,6 +943,20 @@ class AudioManager {
     };
     window.addEventListener("api-key-changed", this._onApiKeyChanged);
 
+    // The first audio graph after launch can take over a second to start. Starting one
+    // now and closing it leaves Windows' audio service ready for the first dictation.
+    try {
+      if (this._usesPcmTap()) {
+        warmPcmTap(this.getWorkletBlobUrl());
+        setTimeout(() => {
+          if (!this.micStreamHold.active && !this.preparedMicCapture.active && !this.isRecording)
+            releaseWarmPcmTap();
+        }, 3000);
+      }
+    } catch (e) {
+      logger.debug("Audio graph warm-up failed", { error: e.message }, "audio");
+    }
+
     // Invalidate the pinned mic device when the OS adds/removes/suspends inputs.
     // Otherwise wake-after-idle keeps requesting a stale deviceId that yields silence.
     this._onDeviceChange = () => {
@@ -1763,13 +1777,15 @@ class AudioManager {
 
   _startSpeculativeTranscriber(model) {
     const language = getBaseLanguageCode(this.getEffectiveSttLanguage(getSettings()));
-    return new SpeculativeTranscriber(async (samples) => {
+    return new SpeculativeTranscriber(async (samples, priorText) => {
       const wav = await buildWav(samples, 16000).arrayBuffer();
       const result = await window.electronAPI.transcribeLocalParakeet(wav, {
         model,
         language,
         // The live preview shows these segments instead of decoding the speech again.
         preview: this.isRecording,
+        // English only: the early cleanup has to recognise a spoken correction.
+        ...(this.isRecording && language === "en" ? { cleanEarlyAfter: priorText } : {}),
       });
       if (result.success) return result.text || "";
       if (result.message === "No audio detected") return "";

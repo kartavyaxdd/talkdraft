@@ -744,6 +744,8 @@ class ModelManager {
     const messages = [
       { role: "system", content: options.systemPrompt || "" },
       { role: "user", content: prompt },
+      // The reply continues this text instead of starting over.
+      ...(options.assistantPrefix ? [{ role: "assistant", content: options.assistantPrefix }] : []),
     ];
 
     const maxTokens = options.maxTokens ?? 512;

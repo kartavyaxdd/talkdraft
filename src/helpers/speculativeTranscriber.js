@@ -22,7 +22,7 @@ function concat(chunks) {
 }
 
 export class SpeculativeTranscriber {
-  // `decode(samples)` resolves to the segment's text ("" for silence) and throws on failure.
+  // `decode(samples, priorText)` resolves to the segment's text ("" for silence) and throws on failure.
   constructor(decode) {
     this._decode = decode;
     this._segment = [];
@@ -70,7 +70,7 @@ export class SpeculativeTranscriber {
     this._queue = this._queue.then(async () => {
       if (this._failed) return;
       try {
-        this._results[index] = (await this._decode(concat(chunks))).trim();
+        this._results[index] = (await this._decode(concat(chunks), this._text(index))).trim();
       } catch {
         this._failed = true;
       }
@@ -88,11 +88,17 @@ export class SpeculativeTranscriber {
     this._segment = [];
     await this._queue;
     if (this._failed) return null;
-    const texts = this._results.filter(Boolean);
+    return this._text(this._results.length, { last: true }) || null;
+  }
+
+  _text(count, { last = false } = {}) {
+    const texts = this._results.slice(0, count).filter(Boolean);
     // The model ends every segment with a full stop, even one cut mid-sentence. Without
     // it the cleanup model puts the sentences back together, which is why callers only
     // use this ahead of a cleanup pass.
-    return texts.map((t, i) => (i < texts.length - 1 ? t.replace(/\.$/, "") : t)).join(" ") || null;
+    return texts
+      .map((t, i) => (i < texts.length - 1 || !last ? t.replace(/\.$/, "") : t))
+      .join(" ");
   }
 
   cancel() {
