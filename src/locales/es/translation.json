@@ -946,7 +946,7 @@
     },
     "keepModelLoaded": {
       "label": "Mantener el modelo cargado",
-      "help": "Permanece en memoria en lugar de liberarse tras 5 minutos de inactividad, así la siguiente solicitud evita el arranque en frío. Se aplica a todas las funciones que usan un modelo local."
+      "help": "Permanece en memoria en lugar de liberarse tras 10 minutos de inactividad, así la siguiente solicitud evita el arranque en frío. Se aplica a todas las funciones que usan un modelo local."
     },
     "selfHosted": {
       "endpointHelp": "Apunta a un servidor compatible con OpenAI en tu red local (p. ej. Ollama, LM Studio, vLLM o llama-server)."

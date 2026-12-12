@@ -62,6 +62,8 @@ function waitOrAbort(ms, signal) {
   });
 }
 const HEALTH_CHECK_INTERVAL_MS = 5000;
+// The model holds about 1 GB. The next recording starts it again as it begins.
+const IDLE_UNLOAD_MS = 10 * 60 * 1000;
 const FLOAT32_BYTES_PER_SAMPLE = 4;
 const ONLINE_CHUNK_BYTES = 8000 * FLOAT32_BYTES_PER_SAMPLE;
 const FLOAT32_BYTES_PER_SECOND = 16000 * FLOAT32_BYTES_PER_SAMPLE;
@@ -162,6 +164,32 @@ class ParakeetWsServer {
     this.stopController = new AbortController();
     this.activeTranscriptions = new Set();
     this.healthCheckInterval = null;
+    this.idleTimer = null;
+    this.keepResident = false;
+  }
+
+  // The "Keep model loaded" setting. Every window resends it on load, so only a change
+  // may touch the timer.
+  setKeepResident(keepResident) {
+    if (this.keepResident === keepResident) return;
+    this.keepResident = keepResident;
+    this.postponeIdleStop();
+  }
+
+  postponeIdleStop() {
+    clearTimeout(this.idleTimer);
+    this.idleTimer = null;
+    // An online stream outlives any one request, so nothing here knows when it ends.
+    if (this.keepResident || !this.ready || this.modelRuntime !== "offline") return;
+    this.idleTimer = setTimeout(() => {
+      if (this.activeTranscriptions.size > 0) {
+        this.postponeIdleStop();
+        return;
+      }
+      debugLogger.info("parakeet-ws idle, stopping to free memory", { model: this.modelName });
+      void this.stop();
+    }, IDLE_UNLOAD_MS);
+    this.idleTimer.unref?.();
   }
 
   getWsBinaryPath(runtime = "offline") {
@@ -186,7 +214,10 @@ class ParakeetWsServer {
   }
 
   reserveTranscription() {
-    const release = () => this.activeTranscriptions.delete(release);
+    const release = () => {
+      this.activeTranscriptions.delete(release);
+      this.postponeIdleStop();
+    };
     this.activeTranscriptions.add(release);
     return release;
   }
@@ -548,6 +579,7 @@ class ParakeetWsServer {
     }
 
     this.ready = true;
+    this.postponeIdleStop();
     debugLogger.debug("parakeet-ws ready", { startupTimeMs: Date.now() - startTime });
   }
 
@@ -949,6 +981,7 @@ class ParakeetWsServer {
   _stopProcess() {
     this.stopHealthCheck();
     this.ready = false;
+    this.postponeIdleStop();
     if (this.stoppingPromise) return this.stoppingPromise;
 
     const child = this.process;

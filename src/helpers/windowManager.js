@@ -2095,7 +2095,6 @@ class WindowManager {
     this._onboardingActive = false;
     if (!this._floatingIconAutoHide) this.showDictationPanel({ reposition: true });
     this.requestCancelShortcutApproval();
-    this.agentWindow?.prewarm();
     return true;
   }
 

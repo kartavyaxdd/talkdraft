@@ -8779,6 +8779,7 @@ class IPCHandlers {
       const keepResident = prefs.keepLocalModelLoaded === true;
       modelManager.serverManager.setKeepResident(keepResident);
       this.parakeetManager?.serverManager?.cohereOnnxServer?.setKeepResident?.(keepResident);
+      this.parakeetManager?.serverManager?.wsServer?.setKeepResident?.(keepResident);
 
       // A signed-in window whose workspace policy is still loading reports
       // unclamped modes, so it neither pre-warms nor stops the shared

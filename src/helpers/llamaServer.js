@@ -32,7 +32,9 @@ const HEALTH_CHECK_INTERVAL_MS = 5000;
 const HEALTH_CHECK_TIMEOUT_MS = 2000;
 const STARTUP_POLL_INTERVAL_MS = 500;
 const HEALTH_CHECK_FAILURE_THRESHOLD = 3;
-const IDLE_TIMEOUT_MS = 5 * 60 * 1000;
+const IDLE_TIMEOUT_MS = 10 * 60 * 1000;
+// Enough to come back to a conversation; unset, llama-server lets this grow to 8 GB.
+const DEFAULT_CACHE_RAM_MIB = 256;
 // A restart waits this long for an answer in progress, unless the caller says otherwise.
 const DEFAULT_BUSY_WAIT_MS = 60000;
 const BUSY_WAIT_POLL_MS = 200;
@@ -502,7 +504,7 @@ class LlamaServerManager {
     // llama-server otherwise reserves 8192 MiB of host RAM for the prompt
     // cache, on top of the KV cache, which would undo the memory budget. Cap
     // it rather than disabling it: 0 forces a full re-prefill every request.
-    if (options.cacheRamMiB) args.push("--cache-ram", String(options.cacheRamMiB));
+    args.push("--cache-ram", String(options.cacheRamMiB || DEFAULT_CACHE_RAM_MIB));
 
     return args;
   }

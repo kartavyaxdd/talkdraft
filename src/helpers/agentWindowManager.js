@@ -73,10 +73,6 @@ class AgentWindowManager {
     return this.voiceState === "recording";
   }
 
-  prewarm() {
-    this._ensureWindow();
-  }
-
   // The agent hotkey. The renderer decides what the press means (listen,
   // submit, switch from typing to voice); main captures what the user was
   // working in, before the window can take focus from it.

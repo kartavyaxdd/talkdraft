@@ -14,6 +14,8 @@ function createLocalSpeechPrewarm({ parakeetManager, whisperManager, startWhispe
     const manager = current.engine === "parakeet" ? parakeetManager : whisperManager;
     if (!manager?.isModelDownloaded?.(current.model)) return;
     if (current.engine === "whisper" && manager.isRewarmingAfterWake?.()) return;
+    // An idle stop due in the next moments would land in this recording.
+    manager.serverManager?.wsServer?.postponeIdleStop?.();
     const status = manager.getServerStatus?.();
     if (!status || status.running || status.starting || manager.serverManager?.startupPromise) {
       return;
