@@ -2164,7 +2164,7 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
     return "openwhispr" as InferenceMode;
   })(),
   cleanupRemoteUrl: readString("cleanupRemoteUrl", ""),
-  keepLocalModelLoaded: readBoolean("keepLocalModelLoaded", false),
+  keepLocalModelLoaded: readBoolean("keepLocalModelLoaded", true),
 
   meetingTranscriptionMode: (() => {
     const v = readString("meetingTranscriptionMode", "openwhispr");

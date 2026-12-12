@@ -223,3 +223,15 @@ test("close discards the copy and releases the context", async (t) => {
   assert.equal(contexts[0].closed, 1);
   assert.equal(await tap.stop(), null);
 });
+
+test("a warm context is shared between taps and outlives them", async (t) => {
+  const { contexts } = installFakes(t);
+  const { PcmTap, releaseWarmPcmTap, warmPcmTap } = await load();
+  const warm = warmPcmTap("blob:worklet");
+  assert.equal(warmPcmTap("blob:worklet"), warm);
+  for (let i = 0; i < 2; i++) new PcmTap("blob:worklet", { warm }).close();
+  assert.equal(contexts.length, 1, "no tap opened a context of its own");
+  assert.equal(contexts[0].closed, 0);
+  releaseWarmPcmTap();
+  assert.equal(contexts[0].closed, 1);
+});

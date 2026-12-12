@@ -52,7 +52,9 @@ import {
   PRE_ROLL_MAX_AGE_MS,
 } from "./preparedMicCapture";
 import { MicStreamHold } from "./micStreamHold";
-import { PcmTap } from "./pcmTap";
+import { PcmTap, releaseWarmPcmTap, warmPcmTap } from "./pcmTap";
+import { SpeculativeTranscriber } from "./speculativeTranscriber";
+import { buildWav } from "../utils/wavBuilder";
 import {
   STREAMING_PCM_FRAME_SAMPLES,
   getPcmStreamingWorkletUrl,
@@ -900,7 +902,10 @@ class AudioManager {
     this._micDeviceKey = micDeviceKey(micSettings);
     this.micStreamHold = new MicStreamHold({
       holdSeconds: this._micHoldSeconds,
-      onHoldChange: () => this._syncMicOpenGate(),
+      onHoldChange: (active) => {
+        if (!active) releaseWarmPcmTap();
+        this._syncMicOpenGate();
+      },
       isBusy: () =>
         this.isRecording ||
         this.isStreaming ||
@@ -1729,18 +1734,47 @@ class AudioManager {
   // batch recorder gets a PCM shadow (PcmTap). Online models commit their own
   // stream and every cloud lane wants the smaller WebM, so those get none.
   _startPcmTap() {
-    const { useLocalWhisper, localTranscriptionProvider, parakeetModel } = getSettings();
-    const offlineLocal =
-      useLocalWhisper &&
-      !getManagedTranscriptionResolution() &&
-      !(localTranscriptionProvider === "nvidia" && isOnlineParakeetModel(parakeetModel));
-    if (!offlineLocal) return null;
+    const { localTranscriptionProvider, parakeetModel } = getSettings();
+    if (!this._usesPcmTap()) return null;
     try {
-      return new PcmTap(this.getWorkletBlobUrl());
+      const transcriber =
+        localTranscriptionProvider === "nvidia" && getSettings().useCleanupModel
+          ? this._startSpeculativeTranscriber(parakeetModel)
+          : null;
+      const workletUrl = this.getWorkletBlobUrl();
+      return new PcmTap(workletUrl, {
+        transcriber,
+        warm: this._micHoldSeconds > 0 ? warmPcmTap(workletUrl) : null,
+      });
     } catch (e) {
       logger.debug("PCM tap unavailable", { error: e.message }, "audio");
       return null;
     }
+  }
+
+  _usesPcmTap() {
+    const { useLocalWhisper, localTranscriptionProvider, parakeetModel } = getSettings();
+    return (
+      useLocalWhisper &&
+      !getManagedTranscriptionResolution() &&
+      !(localTranscriptionProvider === "nvidia" && isOnlineParakeetModel(parakeetModel))
+    );
+  }
+
+  _startSpeculativeTranscriber(model) {
+    const language = getBaseLanguageCode(this.getEffectiveSttLanguage(getSettings()));
+    return new SpeculativeTranscriber(async (samples) => {
+      const wav = await buildWav(samples, 16000).arrayBuffer();
+      const result = await window.electronAPI.transcribeLocalParakeet(wav, {
+        model,
+        language,
+        // The live preview shows these segments instead of decoding the speech again.
+        preview: this.isRecording,
+      });
+      if (result.success) return result.text || "";
+      if (result.message === "No audio detected") return "";
+      throw new Error(result.message || result.error || "Early decode failed");
+    });
   }
 
   _closeBatchPcmTap() {
@@ -2033,7 +2067,8 @@ class AudioManager {
               this._previewFlushResolve?.();
               return;
             }
-            if (sameOwner()) window.electronAPI?.sendDictationPreviewAudio?.(event.data);
+            if (sameOwner() && !this._batchPcmTap?.transcribing)
+              window.electronAPI?.sendDictationPreviewAudio?.(event.data);
           };
           this._previewSource.connect(this._previewProcessor);
 
@@ -2169,7 +2204,8 @@ class AudioManager {
     const previewStopPromise = this.cleanupPreview({
       showCleanup: this.shouldShowPreviewCleanupState(),
     });
-    const rawWavPromise = this._batchPcmTap?.stop();
+    const pcmTap = this._batchPcmTap;
+    const rawWavPromise = pcmTap?.stop();
     this._batchPcmTap = null;
     this.isRecording = false;
     this.isProcessing = true;
@@ -2272,7 +2308,7 @@ class AudioManager {
         ...(salvagedRecording ? { salvagedRecording: true } : {}),
         ...(previewStop?.streamed ? { streamedText: previewStop.text } : {}),
         ...(isTranscriptionPolicyRefusal(previewStop) ? { localPolicyRefusal: previewStop } : {}),
-        ...(rawWav ? { rawWav } : {}),
+        ...(rawWav ? { rawWav, earlyText: pcmTap.earlyText } : {}),
       },
       processingPipeline
     );
@@ -3082,7 +3118,19 @@ class AudioManager {
         logger.debug("Parakeet using committed streaming transcript", { model }, "performance");
         timings.transcriptionProcessingDurationMs = 0;
         result = { success: true, text: streamedText };
-      } else {
+      }
+      const earlyStart = performance.now();
+      const earlyText = result ? null : await metadata.earlyText;
+      if (earlyText) {
+        timings.transcriptionProcessingDurationMs = Math.round(performance.now() - earlyStart);
+        logger.debug(
+          "Parakeet using the transcript decoded while speaking",
+          timings,
+          "performance"
+        );
+        result = { success: true, text: earlyText };
+      }
+      if (!result) {
         const source = metadata.rawWav ?? audioBlob;
         const arrayBuffer = await source.arrayBuffer();
 

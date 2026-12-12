@@ -9,7 +9,7 @@ const fs = require("fs");
 const path = require("path");
 const WebSocket = require("ws");
 const debugLogger = require("./debugLogger");
-const { lowerWindowsInferencePriority } = require("./windowsInferencePriority");
+const { raiseWindowsInferencePriority } = require("./windowsInferencePriority");
 const { windowsPowerShellEnv } = require("./windowsPowerShell");
 const {
   findAvailablePort,
@@ -384,7 +384,7 @@ class ParakeetWsServer {
         cwd: getSafeTempDir(),
         detached: process.platform !== "win32",
       });
-      lowerWindowsInferencePriority(child.pid);
+      raiseWindowsInferencePriority(child.pid);
       this.process = child;
       sidecarPidFile.write("parakeet", child.pid);
 

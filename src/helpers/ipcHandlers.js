@@ -6540,6 +6540,9 @@ class IPCHandlers {
           error: result.error,
         });
 
+        if (options.preview && result.success && result.text)
+          this._previewDictationText?.(result.text);
+
         return result;
       } catch (error) {
         debugLogger.error("Local Parakeet transcription error", error);
@@ -14689,6 +14692,11 @@ class IPCHandlers {
       dictationPreviewModel = null;
       dictationPreviewLanguage = null;
       dictationPreviewDisplay = true;
+    };
+
+    this._previewDictationText = (text) => {
+      if (dictationPreviewMode && dictationPreviewDisplay)
+        this.windowManager.appendTranscriptionPreview(text.trim());
     };
 
     this._stopLocalDictationPreview = () => {

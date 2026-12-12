@@ -129,14 +129,14 @@ test("lowerWindowsInferencePriority sets PRIORITY_BELOW_NORMAL only for valid Wi
   assert.deepEqual(calls, [{ pid: 7777, priority: os.constants.priority.PRIORITY_BELOW_NORMAL }]);
 });
 
-test("parakeetWsServer and llamaServer lower child priority to BELOW_NORMAL on Windows", async () => {
+test("parakeetWsServer and llamaServer raise child priority to ABOVE_NORMAL on Windows", async () => {
   const calls = [];
   const setPriority = (pid, priority) => calls.push({ pid, priority });
   await runParakeetSpawn({ platform: "win32", pid: 4242, setPriority });
   await runLlamaSpawn({ platform: "win32", pid: 5353, setPriority });
   assert.deepEqual(calls, [
-    { pid: 4242, priority: os.constants.priority.PRIORITY_BELOW_NORMAL },
-    { pid: 5353, priority: os.constants.priority.PRIORITY_BELOW_NORMAL },
+    { pid: 4242, priority: os.constants.priority.PRIORITY_ABOVE_NORMAL },
+    { pid: 5353, priority: os.constants.priority.PRIORITY_ABOVE_NORMAL },
   ]);
 });
 

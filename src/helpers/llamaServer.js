@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const http = require("http");
 const debugLogger = require("./debugLogger");
-const { lowerWindowsInferencePriority } = require("./windowsInferencePriority");
+const { raiseWindowsInferencePriority } = require("./windowsInferencePriority");
 const { killProcess } = require("../utils/process");
 const { findAvailablePort } = require("../utils/serverUtils");
 const { app } = require("electron");
@@ -745,6 +745,10 @@ class LlamaServerManager {
   _buildEnv(binaryPath) {
     const binDir = path.dirname(binaryPath);
     const env = { ...process.env };
+    // The weights live in VRAM; mapping the file too kept ~0.8 GB of it in RAM. Set as
+    // an environment variable because a binary that doesn't know it ignores it.
+    if (path.basename(binaryPath).startsWith("llama-server-vulkan"))
+      env.LLAMA_ARG_LOAD_MODE ??= "none";
 
     if (process.platform === "darwin") {
       env.DYLD_LIBRARY_PATH = binDir + (env.DYLD_LIBRARY_PATH ? `:${env.DYLD_LIBRARY_PATH}` : "");
@@ -788,7 +792,7 @@ class LlamaServerManager {
         error.isLaunchError = true;
         throw error;
       }
-      lowerWindowsInferencePriority(child.pid);
+      raiseWindowsInferencePriority(child.pid);
       this.process = child;
       sidecarPidFile.write("llama", child.pid);
 
