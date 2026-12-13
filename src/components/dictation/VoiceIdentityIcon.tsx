@@ -1,10 +1,9 @@
-import { useEffect, useRef, type RefObject } from "react";
 import { cn } from "../lib/utils";
-import {
-  AGENT_MODE_PATH,
-  resolveVoiceIdentityMorphPaths,
-  VOICE_IDENTITY_MORPH_DURATION_MS,
-} from "./voiceIdentityMorph";
+import { BRAND_MARK_PATH } from "./BrandMarkIcon";
+
+// The supplied sparkle/leaf Agent mark (20x20 viewBox, drawn with currentColor).
+export const AGENT_MODE_PATH =
+  "M6.14226 7.53708L5.97827 7.8973C5.95264 7.95595 5.9094 8.00606 5.854 8.0413C5.7986 8.07654 5.73352 8.09535 5.66694 8.09535C5.60037 8.09535 5.53528 8.07654 5.47988 8.0413C5.42448 8.00606 5.38125 7.95595 5.35562 7.8973L5.19162 7.53708C4.90328 6.89985 4.37523 6.38893 3.71166 6.10514L3.20567 5.88939C3.14428 5.86244 3.09228 5.81924 3.05583 5.76493C3.01937 5.71062 3 5.64746 3 5.58296C3 5.51845 3.01937 5.4553 3.05583 5.40099C3.09228 5.34668 3.14428 5.30348 3.20567 5.27652L3.68366 5.0735C4.36391 4.78163 4.901 4.25181 5.18429 3.59319L5.35362 3.20434C5.37839 3.14411 5.42159 3.09239 5.4776 3.05595C5.53361 3.0195 5.59982 3 5.66761 3C5.73539 3 5.80161 3.0195 5.85761 3.05595C5.91362 3.09239 5.95683 3.14411 5.9816 3.20434L6.15026 3.59256C6.43325 4.2513 6.9701 4.78135 7.65023 5.0735L8.12888 5.27716C8.19008 5.30419 8.2419 5.34738 8.27821 5.40163C8.31453 5.45587 8.33383 5.5189 8.33383 5.58328C8.33383 5.64765 8.31453 5.71068 8.27821 5.76493C8.2419 5.81917 8.19008 5.86236 8.12888 5.88939L7.62223 6.1045C6.95879 6.38858 6.43097 6.89973 6.14293 7.53708M7.22357 13.0657C7.3409 12.6953 7.47223 12.328 7.62689 11.9316C8.99753 8.41407 11.2801 6.23497 15.0094 5.68319C14.6674 6.41062 14.3441 6.91657 14.0581 7.1896L13.3908 7.82729L12.4481 8.72846L13.4188 9.65381C12.6654 10.9807 11.1768 12.0372 9.50152 12.237C8.62354 12.342 7.86222 12.6233 7.2229 13.0663M15 9.36297L14.3334 8.72655L15.002 8.08822C15.6683 7.45138 16.3342 6.17918 17 4.27162C7.20757 4.27162 5.72627 12.8155 5.04296 16.7556L5.00029 17H6.33226C6.77625 14.8786 7.88778 13.7118 9.66684 13.4997C12.3334 13.1815 14.3334 11.2722 15 9.36297Z";
 
 interface VoiceIdentityIconProps {
   size?: number;
@@ -12,65 +11,12 @@ interface VoiceIdentityIconProps {
   className?: string;
 }
 
-const setPath = (ref: RefObject<SVGPathElement | null>, path: string, opacity: number) => {
-  ref.current?.setAttribute("d", path);
-  if (ref.current) ref.current.style.opacity = String(opacity);
-};
-
-/**
- * A real one-SVG morph: the listening ring becomes a leaf contour, its audio
- * bars bend into the leaf structure, and the left bar emits the Agent spark.
- */
+/** The TalkDraft mark, cross-fading into the Agent mark in one fixed box. */
 export function VoiceIdentityIcon({
   size = 24,
   agentMode = false,
   className,
 }: VoiceIdentityIconProps) {
-  const progressRef = useRef(agentMode ? 1 : 0);
-  const shellRef = useRef<SVGPathElement>(null);
-  const leftBarRef = useRef<SVGPathElement>(null);
-  const centerBarRef = useRef<SVGPathElement>(null);
-  const rightBarRef = useRef<SVGPathElement>(null);
-  const sparkCrossRef = useRef<SVGPathElement>(null);
-  const agentRef = useRef<SVGPathElement>(null);
-  const renderedMorph = resolveVoiceIdentityMorphPaths(progressRef.current);
-
-  useEffect(() => {
-    const target = agentMode ? 1 : 0;
-    const start = progressRef.current;
-    const distance = Math.abs(target - start);
-
-    const applyProgress = (progress: number) => {
-      const morph = resolveVoiceIdentityMorphPaths(progress);
-      progressRef.current = progress;
-      setPath(shellRef, morph.shell, morph.constructionOpacity);
-      setPath(leftBarRef, morph.leftBar, morph.constructionOpacity);
-      setPath(centerBarRef, morph.centerBar, morph.constructionOpacity);
-      setPath(rightBarRef, morph.rightBar, morph.constructionOpacity);
-      setPath(sparkCrossRef, morph.sparkCross, morph.sparkOpacity);
-      if (agentRef.current) agentRef.current.style.opacity = String(morph.agentOpacity);
-    };
-
-    if (distance === 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      applyProgress(target);
-      return;
-    }
-
-    const startedAt = performance.now();
-    const duration = VOICE_IDENTITY_MORPH_DURATION_MS * distance;
-    let frame = 0;
-
-    const animate = (now: number) => {
-      const elapsed = Math.min(1, (now - startedAt) / duration);
-      const eased = elapsed < 0.5 ? 4 * elapsed ** 3 : 1 - (-2 * elapsed + 2) ** 3 / 2;
-      applyProgress(start + (target - start) * eased);
-      if (elapsed < 1) frame = requestAnimationFrame(animate);
-    };
-
-    frame = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(frame);
-  }, [agentMode]);
-
   return (
     <span
       className={cn("voice-identity-icon relative inline-block shrink-0", className)}
@@ -86,61 +32,12 @@ export function VoiceIdentityIcon({
         className="voice-identity-svg absolute inset-0 overflow-visible"
         aria-hidden="true"
       >
-        <g className="voice-identity-construction">
-          <path
-            ref={shellRef}
-            className="voice-identity-morph-shell"
-            d={renderedMorph.shell}
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            style={{ opacity: renderedMorph.constructionOpacity }}
-          />
-          <path
-            ref={leftBarRef}
-            className="voice-identity-morph-bar voice-identity-morph-bar-left"
-            d={renderedMorph.leftBar}
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            style={{ opacity: renderedMorph.constructionOpacity }}
-          />
-          <path
-            ref={centerBarRef}
-            className="voice-identity-morph-bar voice-identity-morph-bar-center"
-            d={renderedMorph.centerBar}
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            style={{ opacity: renderedMorph.constructionOpacity }}
-          />
-          <path
-            ref={rightBarRef}
-            className="voice-identity-morph-bar voice-identity-morph-bar-right"
-            d={renderedMorph.rightBar}
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            style={{ opacity: renderedMorph.constructionOpacity }}
-          />
-          <path
-            ref={sparkCrossRef}
-            className="voice-identity-morph-spark"
-            d={renderedMorph.sparkCross}
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            style={{ opacity: renderedMorph.sparkOpacity }}
-          />
-        </g>
+        <path className="voice-identity-brand" d={BRAND_MARK_PATH} fill="currentColor" />
         <path
-          ref={agentRef}
           className="voice-identity-final-agent"
           d={AGENT_MODE_PATH}
           fill="currentColor"
           transform="scale(1.2)"
-          style={{ opacity: renderedMorph.agentOpacity }}
         />
       </svg>
     </span>

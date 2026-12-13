@@ -211,7 +211,7 @@ test("Note Recording modes survive the follow-flag migration", async (t) => {
     }
   );
 
-  await t.test("a ≤1.6.7 OpenWhispr Cloud profile stays on OpenWhispr Cloud", async () => {
+  await t.test("a ≤1.6.7 TalkDraft Cloud profile stays on TalkDraft Cloud", async () => {
     const { state } = await load({
       useLocalWhisper: "false",
       cloudTranscriptionMode: "openwhispr",

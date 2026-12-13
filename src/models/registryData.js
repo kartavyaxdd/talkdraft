@@ -21,12 +21,25 @@ function freeze(value) {
   return value;
 }
 
+// The catalog is OpenWhispr's, and a newer signed one replaces it while the app runs, so
+// TalkDraft's names are applied as it is read. Ids, files and URLs stay as published.
+const withAppNames = (catalog) =>
+  JSON.parse(
+    JSON.stringify(catalog, (key, value) => {
+      if (typeof value !== "string" || (key !== "name" && key !== "description")) return value;
+      return value
+        .replace(/^OpenWhispr's (\w)/, (_, first) => first.toUpperCase())
+        .replace(/^OpenWhispr /, "")
+        .replace(/^OpenWhispr$/, "TalkDraft");
+    })
+  );
+
 const retiredKey = (section, providerId, modelId) => `${section}\0${providerId}\0${modelId}`;
 
 // Retired models leave the catalog every picker and route reads, so nothing can offer or
 // select them; the index keeps what lifecycle code needs to move selections on.
 function splitRetired(catalog) {
-  const visible = structuredClone(catalog);
+  const visible = withAppNames(catalog);
   const retired = new Map();
   // Nothing a catalog holds may stop the app from starting, and every reader expects lists
   // and maps. Registry CI and model-registry:verify stop these shapes reaching a release.

@@ -26,19 +26,19 @@ import type {
   OnboardingDemoKind,
   OnboardingDemoStatus,
 } from "../../types/electron";
-import founderAvatar from "../../assets/onboarding-founder.webp";
+import logo from "../../assets/logo.svg";
 import gmailMark from "../../assets/icons/gmail.svg";
 
 /**
  * The dictation success celebration: one soft burst from each side edge, angled
  * inward and up so the middle of the screen stays readable.
  *
- * One volley of ~70 small pieces in the onboarding blues plus one warm accent,
+ * One volley of ~70 small pieces in the brand greens plus one warm accent,
  * settling in about a second: an acknowledgement, not a continuous stream.
  */
 const CONFETTI_BASE = {
   // --color-brand-solid and two lighter tints of it, plus one warm accent.
-  colors: ["#4577e9", "#7da2f2", "#b9cdf8", "#f5c518"],
+  colors: ["#437f3c", "#8fc27a", "#d6edb5", "#f5c518"],
   shapes: ["circle", "square"] as ("circle" | "square")[],
   particleCount: 36,
   scalar: 0.85,
@@ -83,10 +83,10 @@ function ConfettiLayer() {
 }
 
 // Figma "Frame 26": 40px round avatar, bottom-aligned with the bubble beside it.
-function FounderAvatar() {
+function AppAvatar() {
   return (
     <img
-      src={founderAvatar}
+      src={logo}
       // Decorative: the demo conversation never names the sender, so a
       // descriptive alt would announce a person the transcript doesn't mention.
       alt=""
@@ -365,7 +365,7 @@ export default function DemoStep({
           <div className="flex flex-col gap-3">
             {messageCount === 0 ? (
               <div className="flex items-end gap-2.5">
-                <FounderAvatar />
+                <AppAvatar />
                 <TypingBubble />
               </div>
             ) : (
@@ -378,7 +378,7 @@ export default function DemoStep({
                 </div>
                 {/* Frame 33 */}
                 <div className="flex items-end gap-2.5">
-                  <FounderAvatar />
+                  <AppAvatar />
                   {messageCount === 1 ? (
                     <TypingBubble />
                   ) : (

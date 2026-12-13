@@ -30,11 +30,7 @@ const RENDERER_STREAMING_PROVIDERS = [
 
 // Providers that share the dictation-realtime-* IPC channels and therefore
 // need a fetchRealtimeToken entry under exactly their renderer name.
-const SHARED_CHANNEL_PROVIDERS = [
-  "openai-realtime",
-  "elevenlabs-realtime",
-  "tinfoil-realtime",
-];
+const SHARED_CHANNEL_PROVIDERS = ["openai-realtime", "elevenlabs-realtime", "tinfoil-realtime"];
 
 const SETTINGS_DEFAULTS = {
   cloudTranscriptionProvider: "openai",
@@ -170,7 +166,7 @@ const RESOLUTION_MATRIX = [
     "openai-realtime",
   ],
   [
-    "elevenlabs Scribe v3 Live on OpenWhispr Cloud stays on the managed path",
+    "elevenlabs Scribe v3 Live on TalkDraft Cloud stays on the managed path",
     {
       settings: settingsWith({
         cloudTranscriptionProvider: "elevenlabs",
@@ -373,13 +369,13 @@ test("options: openai-realtime sends provider explicitly and no preview (#1624)"
     providerName: "openai-realtime",
     settings: settingsWith({}),
     language: "en",
-    keyterms: ["OpenWhispr"],
+    keyterms: ["TalkDraft"],
   });
   assert.deepEqual(options, {
     provider: "openai-realtime",
     sampleRate: 16000,
     language: "en",
-    keyterms: ["OpenWhispr"],
+    keyterms: ["TalkDraft"],
     model: "gpt-4o-mini-transcribe",
     mode: "openwhispr",
     environment: undefined,
@@ -538,14 +534,14 @@ test("options: sarvam resolves a model left by another provider before connectin
         cloudTranscriptionMode: "byok",
         cloudTranscriptionModel,
         sarvamMode: "translate",
-        customDictionary: ["OpenWhispr"],
+        customDictionary: ["TalkDraft"],
       }),
       language: "hi",
     });
   const stale = build("gpt-4o-mini-transcribe");
   assert.equal(stale.sarvamMode, "translate");
   assert.equal(stale.model, "saaras:v4");
-  assert.deepEqual(stale.keyterms, ["OpenWhispr"]);
+  assert.deepEqual(stale.keyterms, ["TalkDraft"]);
   const v3 = build("saaras:v3");
   assert.equal(v3.model, "saaras:v3");
   assert.equal(v3.keyterms, undefined);
@@ -553,7 +549,7 @@ test("options: sarvam resolves a model left by another provider before connectin
 
 test("options: managed gemini forwards pipelineOptions while BYOK gemini omits them", async () => {
   const { buildStreamingSessionOptions } = await loadRouting();
-  const pipelineOptions = { language: "en", customDictionary: ["OpenWhispr"] };
+  const pipelineOptions = { language: "en", customDictionary: ["TalkDraft"] };
   const managed = buildStreamingSessionOptions({
     providerName: "gemini",
     settings: settingsWith({ cloudTranscriptionMode: "openwhispr" }),

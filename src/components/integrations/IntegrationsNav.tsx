@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { BookOpen } from "../icons";
 import { Badge } from "../ui/badge";
 import { cn } from "../lib/utils";
+import { CLOUD_UNAVAILABLE } from "../../config/constants";
 import {
   INTEGRATIONS_SECTION_GROUPS,
   INTEGRATIONS_SECTION_ICONS,
@@ -102,14 +103,16 @@ export function IntegrationsNav({
       ))}
 
       <div className="flex-1" />
-      <button
-        type="button"
-        onClick={() => window.electronAPI?.openExternal?.(INTEGRATIONS_DOCS_URL)}
-        className="flex items-center gap-2 h-7 px-2.5 rounded-md text-xs text-secondary outline-none transition-colors hover:text-primary hover:bg-text-primary/4 focus-visible:ring-1 focus-visible:ring-brand-solid/30"
-      >
-        <BookOpen size={14} className="shrink-0" />
-        {t("integrations.nav.docs")}
-      </button>
+      {!CLOUD_UNAVAILABLE && (
+        <button
+          type="button"
+          onClick={() => window.electronAPI?.openExternal?.(INTEGRATIONS_DOCS_URL)}
+          className="flex items-center gap-2 h-7 px-2.5 rounded-md text-xs text-secondary outline-none transition-colors hover:text-primary hover:bg-text-primary/4 focus-visible:ring-1 focus-visible:ring-brand-solid/30"
+        >
+          <BookOpen size={14} className="shrink-0" />
+          {t("integrations.nav.docs")}
+        </button>
+      )}
     </nav>
   );
 }

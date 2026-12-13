@@ -154,7 +154,7 @@ test("debug logging enabled in Settings survives a settings save and the next la
   fs.writeFileSync(
     envPath,
     [
-      "# OpenWhispr Environment Variables",
+      "# TalkDraft Environment Variables",
       "DICTATION_KEY=Fn",
       "ACTIVATION_MODE=tap",
       "",

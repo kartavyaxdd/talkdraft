@@ -311,7 +311,7 @@ function createServerTokenPoster({
   return async (path, body = {}, { signal } = {}) => {
     const apiUrl = getApiUrl();
     if (!apiUrl) {
-      const err = new Error("OpenWhispr API URL not configured");
+      const err = new Error("TalkDraft API URL not configured");
       err.code = "NO_API";
       throw err;
     }

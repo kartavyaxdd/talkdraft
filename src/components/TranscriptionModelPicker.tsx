@@ -279,7 +279,7 @@ function LocalModelCard({
               // idle GPU (#2521).
               className={`w-1.5 h-1.5 rounded-full ${
                 isSelected
-                  ? "bg-brand-solid shadow-[0_0_6px_oklch(0.62_0.22_260/0.6)]"
+                  ? "bg-brand-solid shadow-[0_0_6px_oklch(0.62_0.12_141/0.6)]"
                   : "bg-green-solid shadow-[0_0_4px_rgba(34,197,94,0.5)]"
               }`}
             />

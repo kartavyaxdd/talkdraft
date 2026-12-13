@@ -578,8 +578,8 @@ test("a Cloud request that never reached the server is worded as a network failu
   const unreachable = asCloudNetworkError(new Error("net::ERR_NAME_NOT_RESOLVED"));
   assert.equal(unreachable.code, "PROVIDER_UNREACHABLE");
   assert.equal(unreachable.messageKey, "providerErrors.unreachable");
-  assert.deepEqual(unreachable.messageParams, { provider: "OpenWhispr" });
-  assert.equal(unreachable.message, "Couldn't reach OpenWhispr. Check your connection.");
+  assert.deepEqual(unreachable.messageParams, { provider: "TalkDraft" });
+  assert.equal(unreachable.message, "Couldn't reach TalkDraft. Check your connection.");
   assert.equal(unreachable.technicalDetails.underlyingError, "net::ERR_NAME_NOT_RESOLVED");
 
   const timedOut = asCloudNetworkError(new Error("net::ERR_CONNECTION_TIMED_OUT"));

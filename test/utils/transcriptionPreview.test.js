@@ -9,7 +9,7 @@ test("live transcription preview remains available for local transcription", asy
   assert.equal(supportsLiveTranscriptionPreview("local"), true);
 });
 
-test("managed OpenWhispr Cloud advertises live transcription preview", async () => {
+test("managed TalkDraft Cloud advertises live transcription preview", async () => {
   const { supportsLiveTranscriptionPreview } = await load();
 
   assert.equal(supportsLiveTranscriptionPreview("openwhispr", false), true);
@@ -39,7 +39,7 @@ test("live preview joins completed cloud turns with the current partial turn", a
   assert.equal(buildLiveTranscriptionPreview("", "  Starting now  "), "Starting now");
 });
 
-test("streaming preview runs for BYOK and live-partial OpenWhispr Cloud routes, while suppressing micro-batched routes", async () => {
+test("streaming preview runs for BYOK and live-partial TalkDraft Cloud routes, while suppressing micro-batched routes", async () => {
   const { shouldShowByokStreamingPreview, shouldShowStreamingPreview } = await load();
 
   assert.equal(shouldShowStreamingPreview(true, "byok", false, true), true);

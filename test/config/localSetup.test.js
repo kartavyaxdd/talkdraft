@@ -217,7 +217,7 @@ test("rows follow memory needs on top of the table, per platform", async () => {
   assert.equal(row(mac8, "assistant").reason, "memory");
   assert.deepEqual(row(mac8, "cleanup").line, {
     key: "notEnoughMemory",
-    model: "OpenWhispr Text Edit 2B",
+    model: "Text Edit 2B",
     neededGb: 16,
     haveGb: 8,
   });

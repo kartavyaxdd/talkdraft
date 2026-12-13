@@ -11,6 +11,7 @@ import {
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
 import { useAuth } from "../hooks/useAuth";
+import { CLOUD_UNAVAILABLE } from "../config/constants";
 import { useUsage } from "../hooks/useUsage";
 import { useAccountPlan } from "../hooks/useAccountPlan";
 
@@ -29,7 +30,7 @@ export default function ProfileMenu({
   onOpenSettings,
   onOpenReferrals,
   onSignOut,
-}: ProfileMenuProps): React.ReactElement {
+}: ProfileMenuProps): React.ReactElement | null {
   const { t } = useTranslation();
   const { isSignedIn, isLoaded, user, isOfflineAccount } = useAuth();
   const usage = useUsage();
@@ -41,6 +42,7 @@ export default function ProfileMenu({
 
   // Signed out there is nothing to choose between: Profile is where sign-in lives.
   if (!isSignedIn || !user) {
+    if (CLOUD_UNAVAILABLE) return null;
     return (
       <button
         type="button"

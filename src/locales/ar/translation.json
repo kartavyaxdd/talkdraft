@@ -17,7 +17,7 @@
   },
   "hooks": {
     "audioRecording": {
-      "cleanupSignedOut": "يستخدم تنظيف الذكاء الاصطناعي OpenWhispr Cloud، لكنك لم تسجّل الدخول.",
+      "cleanupSignedOut": "يستخدم تنظيف الذكاء الاصطناعي TalkDraft Cloud، لكنك لم تسجّل الدخول.",
       "cleanupUnconfigured": "تنظيف الذكاء الاصطناعي مفعّل، ولكن لم يُضبط نموذج للتنظيف.",
       "errorTitles": {
         "sessionExpired": "انتهت الجلسة",
@@ -74,7 +74,7 @@
         "description": "تعذر تفريغ جزء من التسجيل."
       },
       "errorDescriptions": {
-        "sessionExpired": "جلسة OpenWhispr Cloud الخاصة بك غير متاحة. يرجى تسجيل الدخول مرة أخرى من الإعدادات.",
+        "sessionExpired": "جلسة TalkDraft Cloud الخاصة بك غير متاحة. يرجى تسجيل الدخول مرة أخرى من الإعدادات.",
         "offline": "أنت غير متصل بالإنترنت. يتطلب التفريغ السحابي اتصالًا بالإنترنت.",
         "dailyLimitReached": "لقد وصلت إلى حد التفريغ اليومي. حاول مرة أخرى غدًا أو قم بترقية خطتك.",
         "cloudLimitReachedSaved": "تم حفظ تسجيلك في السجل. قم بالترقية لتفريغه.",
@@ -299,7 +299,7 @@
         "nemotron_3_5_asr_streaming_0_6b": "تعرف على الكلام المتدفق متعدد اللغات من NVIDIA Nemotron مع اكتشاف تلقائي للغة (15 لغة)",
         "orukeet": "نسخة مضبوطة من Parakeet للتعرف على الكلام متعدد اللغات",
         "parakeet_tdt_110m_en": "تعرف خفيف على الكلام الإنجليزي مع علامات الترقيم للأجهزة محدودة القدرات",
-        "ribbon_1": "نموذج التعرف على الكلام السريع من OpenWhispr لـ 25 لغة، مدرّب على الإملاء والأكواد المنطوقة"
+        "ribbon_1": "نموذج التعرف على الكلام السريع لـ 25 لغة، مدرّب على الإملاء والأكواد المنطوقة"
       },
       "diarization": {
         "segmentation": "اكتشاف حدود الكلام للتعرف على المتحدثين",
@@ -495,9 +495,9 @@
         "mistral_ministral_3_8b_instruct_2512_q4_k_m": "نموذج سريع بلا مرحلة تفكير للتنظيف والأدوات",
         "mistral_ministral_3_3b_instruct_2512_q4_k_m": "صغير وسريع لتنظيف الإملاء",
         "gemma_gemma_4_12b_it_qat_q4_0": "إصدار QAT الرسمي من Google، الأنسب للأجهزة بذاكرة 16 GB",
-        "openwhispr_text_edit_0_8b_v1_q8_0": "أسرع نموذج تنظيف من OpenWhispr، مدرّب على الإملاء",
-        "openwhispr_text_edit_2b_v1_q4_k_m": "نموذج التنظيف المتوازن من OpenWhispr، مدرّب على الإملاء",
-        "openwhispr_text_edit_4b_v1_q4_k_m": "أدق نموذج تنظيف من OpenWhispr، مدرّب على الإملاء"
+        "openwhispr_text_edit_0_8b_v1_q8_0": "أسرع نموذج تنظيف، مدرّب على الإملاء",
+        "openwhispr_text_edit_2b_v1_q4_k_m": "نموذج التنظيف المتوازن، مدرّب على الإملاء",
+        "openwhispr_text_edit_4b_v1_q4_k_m": "أدق نموذج تنظيف، مدرّب على الإملاء"
       }
     },
     "errors": {
@@ -800,7 +800,7 @@
     },
     "cloudNudge": {
       "title": "تم تسجيل دخولك",
-      "description": "لا يزال الإملاء يعمل على إعدادك الخاص. يمكنك التبديل إلى OpenWhispr Cloud في أي وقت.",
+      "description": "لا يزال الإملاء يعمل على إعدادك الخاص. يمكنك التبديل إلى TalkDraft Cloud في أي وقت.",
       "action": "فتح الإعدادات"
     }
   },
@@ -2762,7 +2762,7 @@
       "none": "لا شيء",
       "outputLabel": "المخرجات",
       "processing": "جاري المعالجة...",
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "TalkDraft Cloud",
       "providerLabel": "المزود",
       "run": "تشغيل الاختبار",
       "customEndpoint": "نقطة نهاية مخصصة",
@@ -3423,7 +3423,7 @@
         "invitationActions": "إجراءات الدعوة",
         "resendSent": "تم إرسال الدعوة",
         "resendThrottled": "تم إرسال الدعوة مؤخرًا. حاول مرة أخرى بعد دقيقة.",
-        "syncPrompt": "تحتفظ المشاركة بنسخة من هذه الملاحظة في سحابة OpenWhispr الخاصة بك. لا يراها أحد سواك حتى تختار من تشاركها معه.",
+        "syncPrompt": "تحتفظ المشاركة بنسخة من هذه الملاحظة في سحابة TalkDraft الخاصة بك. لا يراها أحد سواك حتى تختار من تشاركها معه.",
         "syncAndShare": "مزامنة الملاحظة",
         "visibility": {
           "label": "من يمكنه الاطلاع",
@@ -3969,7 +3969,7 @@
       "newFolder": "مجلد جديد",
       "folderName": "اسم المجلد",
       "create": "إنشاء",
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "TalkDraft Cloud",
       "custom": "مخصص",
       "selectFolder": "تحديد مجلد",
       "transcriptionFailed": "فشل التفريغ",
@@ -3979,17 +3979,17 @@
       "noProviderDescription": "أضف مفتاح API أو قم بتنزيل نموذج محلي لبدء التفريغ.",
       "noProviderAction": "فتح إعدادات التفريغ",
       "fileTooLarge": "يتجاوز هذا الملف حد الـ 500 ميغابايت.",
-      "paidPlanRequired": "التفريغ السحابي للملفات التي يزيد حجمها عن 25 ميغابايت يتطلب خطة مدفوعة. تتم معالجة الملفات الكبيرة باستخدام OpenWhispr Cloud للحصول على نتائج موثوقة وعالية الجودة.",
+      "paidPlanRequired": "التفريغ السحابي للملفات التي يزيد حجمها عن 25 ميغابايت يتطلب خطة مدفوعة. تتم معالجة الملفات الكبيرة باستخدام TalkDraft Cloud للحصول على نتائج موثوقة وعالية الجودة.",
       "largeFileNote": "يتم تقسيم الملفات الكبيرة وتفريغها بالتوازي.",
       "chunkProgress": "جاري تفريغ الجزء {{completed}} من {{total}}...",
       "byokTooLarge": "تدعم مفاتيح API التابعة لجهات خارجية ملفات يصل حجمها إلى {{size}} ميغابايت فقط.",
-      "byokTooLargeDetail": "بالنسبة إلى الملفات التي يزيد حجمها على {{size}} ميغابايت، يتولى OpenWhispr Cloud تقسيمها ومعالجتها بالتوازي وإعادة تجميعها — لتحصل على نتائج موثوقة دون الاعتماد على حدود مزودي الجهات الخارجية.",
-      "byokTooLargeNeedsAccount": "أنشئ حسابًا وقم بالترقية إلى خطة مدفوعة لتفريغ الملفات الأكبر حجمًا باستخدام OpenWhispr Cloud.",
-      "byokTooLargeNeedsUpgrade": "قم بالترقية إلى خطة مدفوعة لتفريغ الملفات الأكبر حجمًا باستخدام OpenWhispr Cloud.",
-      "switchToCloudForLargeFiles": "قم بالتبديل إلى OpenWhispr Cloud لتفريغ هذا الملف.",
+      "byokTooLargeDetail": "بالنسبة إلى الملفات التي يزيد حجمها على {{size}} ميغابايت، يتولى TalkDraft Cloud تقسيمها ومعالجتها بالتوازي وإعادة تجميعها — لتحصل على نتائج موثوقة دون الاعتماد على حدود مزودي الجهات الخارجية.",
+      "byokTooLargeNeedsAccount": "أنشئ حسابًا وقم بالترقية إلى خطة مدفوعة لتفريغ الملفات الأكبر حجمًا باستخدام TalkDraft Cloud.",
+      "byokTooLargeNeedsUpgrade": "قم بالترقية إلى خطة مدفوعة لتفريغ الملفات الأكبر حجمًا باستخدام TalkDraft Cloud.",
+      "switchToCloudForLargeFiles": "قم بالتبديل إلى TalkDraft Cloud لتفريغ هذا الملف.",
       "createAccount": "إنشاء حساب",
       "upgrade": "ترقية",
-      "switchToCloud": "OpenWhispr Cloud",
+      "switchToCloud": "TalkDraft Cloud",
       "orDivider": "أو",
       "urlPlaceholder": "الصق رابط YouTube أو رابط صوتي",
       "urlDownloading": "جاري تنزيل الصوت...",
@@ -4042,7 +4042,7 @@
         "dictation": "النموذج مثبت بالفعل ويُستخدم للإملاء. سيُستخدم أيضًا لتسجيل الملاحظات.",
         "local": "النموذج مثبت بالفعل. سيُستخدم لتسجيل الملاحظات.",
         "cloud": "استخدام السحابة لهذا التسجيل",
-        "cloudDisclosure": "سيُرسَل صوت هذا التسجيل إلى OpenWhispr لنسخه.",
+        "cloudDisclosure": "سيُرسَل صوت هذا التسجيل إلى TalkDraft لنسخه.",
         "download": "تنزيل نموذج محلي",
         "choose": "اختيار طريقة النسخ"
       },
@@ -4529,7 +4529,7 @@
         "titleLineOne": "جرب",
         "titleLineTwo": "إملاءك الأول",
         "description": "اضغط على {{hotkey}} وابدأ في التحدث. سيقوم TalkDraft بتحويل صوتك إلى نص.",
-        "founder": "مرحبًا، أنا غيب (Gabe)، المؤسس. شكرًا لتجربتك OpenWhispr!",
+        "founder": "مرحبًا! شكرًا لتجربتك TalkDraft.",
         "prompt": "انقر في المربع أدناه، واضغط على اختصارك، وأخبرني: ماذا تود أن يفعل TalkDraft من أجلك؟",
         "placeholder": "انقر هنا ثم اضغط على اختصارك. يكتب TalkDraft في أي مربع نص."
       },
@@ -4612,7 +4612,7 @@
           "description": "سياسة مساحة العمل الخاصة بك لا تسمح بإعداد كامل للتفريغ والذكاء الاصطناعي. اتصل بالمسؤول."
         },
         "cloud": {
-          "title": "OpenWhispr Cloud",
+          "title": "TalkDraft Cloud",
           "description": "أسرع وأدق تحويل للصوت إلى نص لدينا.",
           "continue": "المتابعة مجانًا",
           "signIn": "سجّل الدخول مجاناً",
@@ -4649,7 +4649,7 @@
             "device": "يبقى الصوت خاصاً 100% على جهازك",
             "offline": "يعمل دون إنترنت في أي مكان بعد الإعداد",
             "free": "نماذج محلية رائدة ومجانية بالكامل",
-            "flagshipModels": "يشمل OpenWhispr Ribbon 1 و Cohere Transcribe 2 والمزيد"
+            "flagshipModels": "يشمل TalkDraft Ribbon 1 و Cohere Transcribe 2 والمزيد"
           },
           "tradeoffs": {
             "space": "يتطلب مساحة تخزين لا تقل عن {{minimumSpace}} غيغابايت",
@@ -4780,7 +4780,7 @@
           "downloading": "جارٍ التنزيل",
           "proceed": "متابعة",
           "noSpace": "المساحة الحرة غير كافية",
-          "useCloud": "استخدام OpenWhispr Cloud بدلاً من ذلك"
+          "useCloud": "استخدام TalkDraft Cloud بدلاً من ذلك"
         },
         "retry": "إعادة المحاولة",
         "retryRow": "إعادة محاولة {{row}}",
@@ -4852,7 +4852,7 @@
       "textareaPlaceholder": "انقر هنا واستخدم اختصار لوحة المفاتيح الخاص بك للإملاء..."
     },
     "connectivity": {
-      "title": "لا يمكننا الوصول إلى OpenWhispr Cloud من هذه الشبكة",
+      "title": "لا يمكننا الوصول إلى TalkDraft Cloud من هذه الشبكة",
       "body": "{{cause}} يمكنك التبديل إلى المحرك المحلي، أو المتابعة والمحاولة مرة أخرى لاحقًا.",
       "useLocal": "استخدام المحرك المحلي",
       "continue": "المتابعة على أي حال"
@@ -4902,7 +4902,7 @@
     },
     "finish": {
       "title": "لقد انتهيت من الإعداد",
-      "cloudDescription": "أنت تستخدم OpenWhispr Cloud — سريع ودقيق ولا يحتفظ بالبيانات، مع 2,000 كلمة مجانية كل أسبوع. هل تفضل كل شيء على جهازك؟ قم بالتبديل إلى المعالجة المحلية في الإعدادات.",
+      "cloudDescription": "أنت تستخدم TalkDraft Cloud — سريع ودقيق ولا يحتفظ بالبيانات، مع 2,000 كلمة مجانية كل أسبوع. هل تفضل كل شيء على جهازك؟ قم بالتبديل إلى المعالجة المحلية في الإعدادات.",
       "localDescription": "لقد قمت بإعداد المعالجة المحلية أو مفتاحك الخاص. يمكنك ضبط كيفية معالجة صوتك في أي وقت في الإعدادات.",
       "cleanupNote": "يعمل تنظيف النص بالذكاء الاصطناعي بإعدادات افتراضية معقولة. يمكنك تعديلها في أي وقت في الإعدادات.",
       "openSettings": "فتح الإعدادات",
@@ -5896,7 +5896,7 @@
       "title": "الحساب",
       "toasts": {
         "approachingLimit": {
-          "description": "استخدمت {{used}} من {{limit}} كلمة في OpenWhispr Cloud هذا الأسبوع. قم بالترقية إلى Pro للاستخدام غير المحدود.",
+          "description": "استخدمت {{used}} من {{limit}} كلمة في TalkDraft Cloud هذا الأسبوع. قم بالترقية إلى Pro للاستخدام غير المحدود.",
           "title": "الاقتراب من الحد السحابي للكلمات"
         }
       },
@@ -5978,7 +5978,7 @@
       "enableTextCleanup": "تمكين تنظيف النص",
       "enableTextCleanupDescription": "استخدم الذكاء الاصطناعي لإزالة كلمات الحشو، وإصلاح القواعد، وتنسيق علامات الترقيم",
       "modes": {
-        "openwhispr": "OpenWhispr Cloud",
+        "openwhispr": "TalkDraft Cloud",
         "providers": "إحضار مفتاحك الخاص",
         "local": "محلي",
         "selfHosted": "مستضاف ذاتيًا",
@@ -5989,13 +5989,13 @@
         "selfHostedDesc": "خادمك الخاص على شبكتك.",
         "enterpriseDesc": "استخدم الحساب السحابي لمؤسستك (AWS، Azure، GCP)."
       },
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "TalkDraft Cloud",
       "openwhisprCloudDescription": "دقة موثوقة. لا حاجة للإعداد.",
       "title": "تحسين النص بالذكاء الاصطناعي",
       "toasts": {
         "switchedCloud": {
-          "description": "سيستخدم تحسين النص الخدمة السحابية لـ OpenWhispr.",
-          "title": "تم التبديل إلى OpenWhispr Cloud"
+          "description": "سيستخدم تحسين النص الخدمة السحابية لـ TalkDraft.",
+          "title": "تم التبديل إلى TalkDraft Cloud"
         },
         "switchedCustom": {
           "description": "قم بتكوين المزود ومفتاح API الخاصين بك.",
@@ -6358,7 +6358,7 @@
       "usageAnalytics": "تحليلات الاستخدام",
       "usageAnalyticsDescription": "ساعدنا في تحسين TalkDraft من خلال مشاركة مقاييس الأداء المجهولة. لا نرسل أبدًا محتوى التفريغ — فقط بيانات التوقيت والأخطاء.",
       "modelListUpdates": "تحديثات قائمة النماذج",
-      "modelListUpdatesDescription": "يتحقق كل 15 دقيقة من قائمة نماذج OpenWhispr العامة على GitHub بحثًا عن النماذج الجديدة والمتوقفة. تسري التغييرات بالكامل بعد إعادة التشغيل.",
+      "modelListUpdatesDescription": "يتحقق كل 15 دقيقة من قائمة النماذج العامة على GitHub بحثًا عن النماذج الجديدة والمتوقفة. تسري التغييرات بالكامل بعد إعادة التشغيل.",
       "audioRetention": "الاحتفاظ بالصوت",
       "audioRetentionDescription": "تخزين صوت الإملاء محليًا لإعادة التفريغ والتنزيل. تُحذف الملفات الصوتية على هذا الجهاز تلقائيًا بعد فترة الاحتفاظ، أيًّا كان الحساب الذي سجّلها. لا يتم تخزين صوت الاجتماعات أبدًا.",
       "audioRetentionDisabled": "معطل",
@@ -6445,7 +6445,7 @@
       "customSetupDescription": "استخدم المزود ومفتاح API الخاص بك.",
       "description": "اختر كيف يفرّغ TalkDraft صوتك",
       "modes": {
-        "openwhispr": "OpenWhispr Cloud",
+        "openwhispr": "TalkDraft Cloud",
         "providers": "مزودو الخدمات السحابية",
         "local": "محلي",
         "selfHosted": "مستضاف ذاتيًا",
@@ -6456,13 +6456,13 @@
         "enterprise": "السحابة المؤسسية",
         "enterpriseDesc": "يُرسَل الصوت إلى السحابة الخاصة بمؤسستك."
       },
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "TalkDraft Cloud",
       "openwhisprCloudDescription": "دقة موثوقة. لا حاجة للإعداد.",
       "title": "تحويل الكلام إلى نص",
       "toasts": {
         "switchedCloud": {
-          "description": "سيستخدم التفريغ الخدمة السحابية لـ OpenWhispr.",
-          "title": "تم التبديل إلى OpenWhispr Cloud"
+          "description": "سيستخدم التفريغ الخدمة السحابية لـ TalkDraft.",
+          "title": "تم التبديل إلى TalkDraft Cloud"
         },
         "switchedCustom": {
           "description": "قم بتكوين المزود ومفتاح API الخاصين بك.",
@@ -6549,7 +6549,7 @@
         }
       },
       "meetingEnterpriseOnly": "لا تسمح مؤسستك إلا بالتفريغ عبر السحابة المؤسسية، وهو لا يشمل تسجيل الاجتماعات بعد.",
-      "meetingCloudSignedOut": "لا يمكن بدء تسجيل الملاحظات عبر OpenWhispr Cloud وأنت غير مسجل الدخول. اختر محركًا آخر أعلاه."
+      "meetingCloudSignedOut": "لا يمكن بدء تسجيل الملاحظات عبر TalkDraft Cloud وأنت غير مسجل الدخول. اختر محركًا آخر أعلاه."
     },
     "intelligence": {
       "gpuDevice": {
@@ -6893,7 +6893,7 @@
         "planLine": {
           "seatPrice": "{{price}} لكل مقعد شهريًا",
           "customPricing": "أسعار مخصصة",
-          "invoicedByOpenWhispr": "تصدر OpenWhispr الفواتير",
+          "invoicedByOpenWhispr": "تصدر TalkDraft الفواتير",
           "paidBy": "تدفع {{workspace}}",
           "personalApplies": "تنطبق خطتك الشخصية"
         },
@@ -6978,7 +6978,7 @@
           "yourRole": "دورك",
           "yourSeat": "مقعدك",
           "managedBy": "يديرها",
-          "invoicedByOpenWhispr": "تصدر OpenWhispr الفواتير",
+          "invoicedByOpenWhispr": "تصدر TalkDraft الفواتير",
           "paidSeat": "مقعد مدفوع",
           "noPaidSeat": "لا يوجد مقعد مدفوع"
         }
@@ -7296,7 +7296,7 @@
   "streaming": {
     "errors": {
       "cloudUnreachable": {
-        "title": "لا يمكن الوصول إلى OpenWhispr Cloud",
+        "title": "لا يمكن الوصول إلى TalkDraft Cloud",
         "generic": "فشل طلب الشبكة. تحقق من اتصالك.",
         "dnsBlocked": "لا يستطيع DNS تحليل openwhispr.com — قد يقوم مانع الإعلانات أو مرشح بحظره.",
         "refused": "تم رفض الاتصال — على الأرجح بسبب جدار حماية أو VPN.",

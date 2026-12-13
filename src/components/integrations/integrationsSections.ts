@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { CLOUD_UNAVAILABLE } from "../../config/constants";
 import { Calendar, Key, Link2, Network, SkillStack, Terminal } from "../icons";
 
 export type IntegrationsSection = "connectors" | "skills" | "calendars" | "api" | "mcp" | "cli";
@@ -10,8 +11,9 @@ export const INTEGRATIONS_SECTION_GROUPS: ReadonlyArray<{
   sections: readonly IntegrationsSection[];
 }> = [
   { id: "meetings", sections: ["calendars"] },
-  { id: "assistant", sections: ["connectors", "skills"] },
-  { id: "developer", sections: ["api", "mcp", "cli"] },
+  // Connectors and the developer sections need an OpenWhispr Cloud account.
+  { id: "assistant", sections: CLOUD_UNAVAILABLE ? ["skills"] : ["connectors", "skills"] },
+  ...(CLOUD_UNAVAILABLE ? [] : [{ id: "developer", sections: ["api", "mcp", "cli"] } as const]),
 ];
 
 export const INTEGRATIONS_SECTION_ICONS: Record<

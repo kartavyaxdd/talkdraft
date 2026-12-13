@@ -27,8 +27,8 @@ function Bubble({ text, selected }: { text: string; selected: boolean }) {
   return (
     <div
       className={cn(
-        "relative max-w-[92%] rounded-2xl px-2.5 py-2 text-[15px] leading-[21px] text-white",
-        selected ? "bg-brand-solid" : "bg-[#2f8cf7]"
+        "relative max-w-[92%] rounded-2xl px-2.5 py-2 text-[15px] leading-[21px]",
+        selected ? "bg-brand-solid text-on-solid" : "bg-[#2f8cf7] text-white"
       )}
     >
       {text}

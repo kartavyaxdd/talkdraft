@@ -931,7 +931,7 @@ test("a provider the tab can't use is named, not replaced", async (t) => {
     );
   });
   for (const context of ["meeting", "upload"]) {
-    await t.test(`${context} left on OpenWhispr Cloud by onboarding`, async (t) => {
+    await t.test(`${context} left on TalkDraft Cloud by onboarding`, async (t) => {
       const { panel, saves } = await scopePicker(t, context, {
         provider: "openwhispr",
         settings: dictating("groq", "whisper-large-v3-turbo", {

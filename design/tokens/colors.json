@@ -1,5 +1,5 @@
 {
-  "$description": "Colors collection from the OpenWhispr UI Kit Figma library (the source of truth; the product files consume it as a library). Values are the variable's Light and Dark mode values; {name} is an alias to another token. Regenerate src/styles/theme-tokens.css with `node scripts/generate-theme-tokens.js` after editing.",
+  "$description": "TalkDraft's colors: the OpenWhispr UI Kit token names, with brand and accent taken from the green of the TalkDraft logo (#233C39, #D6EDB5). Values are the Light and Dark mode values; {name} is an alias to another token. Regenerate src/styles/theme-tokens.css with `node scripts/generate-theme-tokens.js` after editing.",
   "source": {
     "fileKey": "Xka1lcxnlbvq9ne8k0gZd0",
     "fileName": "OpenWhispr UI Kit",
@@ -8,12 +8,12 @@
   },
   "tokens": {
     "accent/solid": {
-      "light": "#6c50e9",
-      "dark": "#6c50e9"
+      "light": "#2f7668",
+      "dark": "#8fd0bf"
     },
     "accent/text": {
-      "light": "#5236c9",
-      "dark": "#b4a8ff"
+      "light": "#24594e",
+      "dark": "#9fd8c8"
     },
     "amber/border": {
       "light": "#fde68a",
@@ -44,20 +44,20 @@
       "dark": "#3d3d3d"
     },
     "brand/border": {
-      "light": "#dae5fd",
-      "dark": "#233968"
+      "light": "#d6edb5",
+      "dark": "#2f4a38"
     },
     "brand/solid": {
-      "light": "#4577e9",
-      "dark": "#4577e9"
+      "light": "#437f3c",
+      "dark": "#d6edb5"
     },
     "brand/surface": {
-      "light": "#f2f6ff",
-      "dark": "#151c2a"
+      "light": "#f3f9ea",
+      "dark": "#17211b"
     },
     "brand/text": {
-      "light": "#2e58b1",
-      "dark": "#9cbeff"
+      "light": "#2f5f2d",
+      "dark": "#d6edb5"
     },
     "green/border": {
       "light": "#d5ecd9",
@@ -65,7 +65,7 @@
     },
     "green/solid": {
       "light": "#049041",
-      "dark": "#049041"
+      "dark": "#3fae62"
     },
     "green/surface": {
       "light": "#f0f9f2",
@@ -81,7 +81,7 @@
     },
     "red/solid": {
       "light": "#de3b3d",
-      "dark": "#de3b3d"
+      "dark": "#ee6a66"
     },
     "red/surface": {
       "light": "#fff3f2",
@@ -113,7 +113,7 @@
     },
     "text/on-solid": {
       "light": "#ffffff",
-      "dark": "#ffffff"
+      "dark": "#14231d"
     },
     "text/primary": {
       "light": "#000000",

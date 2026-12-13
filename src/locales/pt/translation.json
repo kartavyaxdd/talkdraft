@@ -291,7 +291,7 @@
         "titleLineOne": "Experimente seu",
         "titleLineTwo": "primeiro ditado",
         "description": "Pressione {{hotkey}} e comece a falar. O TalkDraft vai transformar sua voz em texto.",
-        "founder": "Oi, eu sou o Gabe, o fundador. Obrigado por experimentar o OpenWhispr!",
+        "founder": "Oi! Obrigado por experimentar o TalkDraft.",
         "prompt": "Clique na caixa abaixo, pressione seu atalho e me conte: o que você adoraria que o TalkDraft fizesse por você?",
         "placeholder": "Clique aqui e depois pressione seu atalho. O TalkDraft digita em qualquer caixa de texto."
       },
@@ -374,7 +374,7 @@
           "description": "A política do seu espaço de trabalho não permite uma configuração completa de transcrição e IA. Entre em contato com o administrador."
         },
         "cloud": {
-          "title": "OpenWhispr Cloud",
+          "title": "TalkDraft Cloud",
           "description": "A nossa transcrição mais rápida e precisa.",
           "continue": "Continuar de graça",
           "signIn": "Entrar gratuitamente",
@@ -411,7 +411,7 @@
             "device": "O áudio fica 100% privado no seu computador",
             "offline": "Funciona offline após a configuração",
             "free": "Modelos locais líderes, 100% gratuitos",
-            "flagshipModels": "OpenWhispr Ribbon 1, Cohere Transcribe 2 e mais"
+            "flagshipModels": "TalkDraft Ribbon 1, Cohere Transcribe 2 e mais"
           },
           "tradeoffs": {
             "space": "Precisa de pelo menos {{minimumSpace}} GB em disco",
@@ -542,7 +542,7 @@
           "downloading": "Baixando",
           "proceed": "Prosseguir",
           "noSpace": "Espaço livre insuficiente",
-          "useCloud": "Usar o OpenWhispr Cloud em vez disso"
+          "useCloud": "Usar o TalkDraft Cloud em vez disso"
         },
         "retry": "Tentar novamente",
         "retryRow": "Tentar novamente: {{row}}",
@@ -614,7 +614,7 @@
       "textareaPlaceholder": "Clique aqui e use seu atalho para ditar..."
     },
     "connectivity": {
-      "title": "Não conseguimos acessar o OpenWhispr Cloud nesta rede",
+      "title": "Não conseguimos acessar o TalkDraft Cloud nesta rede",
       "body": "{{cause}} Você pode mudar para o motor local ou continuar e tentar de novo depois.",
       "useLocal": "Usar motor local",
       "continue": "Continuar mesmo assim"
@@ -664,7 +664,7 @@
     },
     "finish": {
       "title": "Tudo pronto",
-      "cloudDescription": "Você está no OpenWhispr Cloud — rápido, preciso, zero retenção de dados e 2.000 palavras grátis por semana. Prefere tudo no seu dispositivo? Mude para o processamento local nas Configurações.",
+      "cloudDescription": "Você está no TalkDraft Cloud — rápido, preciso, zero retenção de dados e 2.000 palavras grátis por semana. Prefere tudo no seu dispositivo? Mude para o processamento local nas Configurações.",
       "localDescription": "Você está configurado com processamento local ou sua própria chave. Ajuste como seu áudio é processado a qualquer momento nas Configurações.",
       "cleanupNote": "A limpeza de texto por IA usa padrões sensatos. Você pode ajustá-la a qualquer momento nas Configurações.",
       "openSettings": "Abrir Configurações",
@@ -714,7 +714,7 @@
   "streaming": {
     "errors": {
       "cloudUnreachable": {
-        "title": "Não foi possível acessar o OpenWhispr Cloud",
+        "title": "Não foi possível acessar o TalkDraft Cloud",
         "generic": "A solicitação de rede falhou. Verifique sua conexão.",
         "dnsBlocked": "O DNS não está resolvendo openwhispr.com — pode ser um bloqueador de anúncios ou filtro.",
         "refused": "A conexão foi recusada — provavelmente um firewall ou VPN.",
@@ -845,7 +845,7 @@
     },
     "cloudNudge": {
       "title": "Você entrou",
-      "description": "O ditado continua usando sua própria configuração. Você pode mudar para o OpenWhispr Cloud a qualquer momento.",
+      "description": "O ditado continua usando sua própria configuração. Você pode mudar para o TalkDraft Cloud a qualquer momento.",
       "action": "Abrir Configurações"
     }
   },
@@ -1066,7 +1066,7 @@
   },
   "hooks": {
     "audioRecording": {
-      "cleanupSignedOut": "A limpeza por IA usa o OpenWhispr Cloud, mas você não está conectado.",
+      "cleanupSignedOut": "A limpeza por IA usa o TalkDraft Cloud, mas você não está conectado.",
       "cleanupUnconfigured": "A limpeza por IA está ativada, mas nenhum modelo de limpeza foi configurado.",
       "errorTitles": {
         "sessionExpired": "Sessão expirada",
@@ -1123,7 +1123,7 @@
         "description": "Não foi possível transcrever parte da gravação."
       },
       "errorDescriptions": {
-        "sessionExpired": "Sua sessão do OpenWhispr Cloud está indisponível. Entre novamente nas Configurações.",
+        "sessionExpired": "Sua sessão do TalkDraft Cloud está indisponível. Entre novamente nas Configurações.",
         "offline": "Você está offline. A transcrição na nuvem exige conexão com a internet.",
         "dailyLimitReached": "Você atingiu o limite de transcrições de hoje. Tente novamente amanhã ou faça upgrade do seu plano.",
         "cloudLimitReachedSaved": "Sua gravação foi salva no histórico. Faça upgrade para transcrevê-la.",
@@ -1685,7 +1685,7 @@
       "none": "Nenhum",
       "outputLabel": "Saída",
       "processing": "Processando...",
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "TalkDraft Cloud",
       "providerLabel": "Provedor",
       "run": "Executar teste",
       "customEndpoint": "Endpoint personalizado",
@@ -1819,7 +1819,7 @@
       "title": "Conta",
       "toasts": {
         "approachingLimit": {
-          "description": "Você usou {{used}} de {{limit}} palavras do OpenWhispr Cloud esta semana. Faça upgrade para Pro para uso ilimitado.",
+          "description": "Você usou {{used}} de {{limit}} palavras do TalkDraft Cloud esta semana. Faça upgrade para Pro para uso ilimitado.",
           "title": "Aproximando-se do limite de palavras da nuvem"
         }
       },
@@ -1949,7 +1949,7 @@
       "enableTextCleanup": "Ativar limpeza de texto",
       "enableTextCleanupDescription": "A IA remove palavras de preenchimento, corrige gramática e pontuação",
       "modes": {
-        "openwhispr": "OpenWhispr Cloud",
+        "openwhispr": "TalkDraft Cloud",
         "providers": "Traga sua própria chave",
         "local": "Local",
         "selfHosted": "Auto-hospedado",
@@ -1960,13 +1960,13 @@
         "enterprise": "Corporativo",
         "enterpriseDesc": "Use a conta de nuvem da sua organização (AWS, Azure, GCP)."
       },
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "TalkDraft Cloud",
       "openwhisprCloudDescription": "Resultados confiáveis. Sem configuração.",
       "title": "Melhoria de texto com IA",
       "toasts": {
         "switchedCloud": {
-          "description": "A melhoria de texto usará o serviço de nuvem do OpenWhispr.",
-          "title": "Mudou para OpenWhispr Cloud"
+          "description": "A melhoria de texto usará o serviço de nuvem do TalkDraft.",
+          "title": "Mudou para TalkDraft Cloud"
         },
         "switchedCustom": {
           "description": "Configure seu próprio provedor e chave API.",
@@ -2336,7 +2336,7 @@
       "usageAnalytics": "Análise de uso",
       "usageAnalyticsDescription": "Ajude-nos a melhorar o TalkDraft compartilhando métricas anônimas de desempenho. Nunca enviamos conteúdo de transcrição — apenas dados de tempo e erros.",
       "modelListUpdates": "Atualizações da lista de modelos",
-      "modelListUpdatesDescription": "Verifica a cada 15 minutos a lista pública de modelos do OpenWhispr no GitHub para encontrar modelos novos e descontinuados. As alterações entram totalmente em vigor após reiniciar.",
+      "modelListUpdatesDescription": "Verifica a cada 15 minutos a lista pública de modelos no GitHub para encontrar modelos novos e descontinuados. As alterações entram totalmente em vigor após reiniciar.",
       "dataRetention": "Retenção de dados",
       "dataRetentionDescription": "Armazenar transcrições e áudio localmente no seu histórico. Quando desativado, as transcrições são coladas mas não salvas.",
       "transcriptRetention": "Retenção de transcrições",
@@ -2394,7 +2394,7 @@
       "customSetupDescription": "Use seu próprio provedor e chave API.",
       "description": "Escolha como o TalkDraft transcreve sua voz",
       "modes": {
-        "openwhispr": "OpenWhispr Cloud",
+        "openwhispr": "TalkDraft Cloud",
         "providers": "Provedores na nuvem",
         "local": "Local",
         "selfHosted": "Auto-hospedado",
@@ -2405,13 +2405,13 @@
         "enterprise": "Nuvem corporativa",
         "enterpriseDesc": "O áudio vai para a nuvem da sua organização."
       },
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "TalkDraft Cloud",
       "openwhisprCloudDescription": "Resultados confiáveis. Sem configuração.",
       "title": "Fala para texto",
       "toasts": {
         "switchedCloud": {
-          "description": "A transcrição usará o serviço de nuvem do OpenWhispr.",
-          "title": "Mudou para OpenWhispr Cloud"
+          "description": "A transcrição usará o serviço de nuvem do TalkDraft.",
+          "title": "Mudou para TalkDraft Cloud"
         },
         "switchedCustom": {
           "description": "Configure seu próprio provedor e chave API.",
@@ -2498,7 +2498,7 @@
         }
       },
       "meetingEnterpriseOnly": "A sua organização só permite transcrição em nuvem corporativa, que ainda não abrange a gravação de reuniões.",
-      "meetingCloudSignedOut": "As gravações de notas não podem começar no OpenWhispr Cloud enquanto você estiver desconectado. Escolha outro motor acima."
+      "meetingCloudSignedOut": "As gravações de notas não podem começar no TalkDraft Cloud enquanto você estiver desconectado. Escolha outro motor acima."
     },
     "intelligence": {
       "gpuDevice": {
@@ -3511,7 +3511,7 @@
         "planLine": {
           "seatPrice": "{{price}} por assento por mês",
           "customPricing": "Preços personalizados",
-          "invoicedByOpenWhispr": "Faturado pela OpenWhispr",
+          "invoicedByOpenWhispr": "Faturado pela TalkDraft",
           "paidBy": "Pago por {{workspace}}",
           "personalApplies": "Seu plano pessoal se aplica"
         },
@@ -3588,7 +3588,7 @@
           "yourRole": "Sua função",
           "yourSeat": "Sua vaga",
           "managedBy": "Gerenciado por",
-          "invoicedByOpenWhispr": "Faturado pela OpenWhispr",
+          "invoicedByOpenWhispr": "Faturado pela TalkDraft",
           "paidSeat": "Vaga paga",
           "noPaidSeat": "Sem vaga paga"
         }
@@ -3667,7 +3667,7 @@
         "nemotron_3_5_asr_streaming_0_6b": "ASR multilíngue por streaming da NVIDIA Nemotron com detecção automática de idioma (15 idiomas)",
         "orukeet": "Parakeet ajustado para reconhecimento de fala multilíngue",
         "parakeet_tdt_110m_en": "ASR leve em inglês com pontuação para computadores mais simples",
-        "ribbon_1": "O rápido modelo de voz do OpenWhispr para 25 idiomas, treinado para ditado e código falado"
+        "ribbon_1": "O rápido modelo de voz para 25 idiomas, treinado para ditado e código falado"
       },
       "whisper": {
         "tiny": "Mais rápido, qualidade inferior",
@@ -3859,9 +3859,9 @@
         "mistral_ministral_3_8b_instruct_2512_q4_k_m": "Modelo rápido sem etapa de raciocínio para limpeza e ferramentas",
         "mistral_ministral_3_3b_instruct_2512_q4_k_m": "Pequeno e rápido para limpeza de ditado",
         "gemma_gemma_4_12b_it_qat_q4_0": "Build QAT oficial do Google, ideal para computadores de 16 GB",
-        "openwhispr_text_edit_0_8b_v1_q8_0": "O modelo de limpeza mais rápido do OpenWhispr, treinado para ditado",
-        "openwhispr_text_edit_2b_v1_q4_k_m": "O modelo de limpeza equilibrado do OpenWhispr, treinado para ditado",
-        "openwhispr_text_edit_4b_v1_q4_k_m": "O modelo de limpeza mais preciso do OpenWhispr, treinado para ditado"
+        "openwhispr_text_edit_0_8b_v1_q8_0": "O modelo de limpeza mais rápido, treinado para ditado",
+        "openwhispr_text_edit_2b_v1_q4_k_m": "O modelo de limpeza equilibrado, treinado para ditado",
+        "openwhispr_text_edit_4b_v1_q4_k_m": "O modelo de limpeza mais preciso, treinado para ditado"
       },
       "diarization": {
         "segmentation": "Detecção de limites de fala para identificação de falantes",
@@ -4411,7 +4411,7 @@
       "newFolder": "Nova pasta",
       "folderName": "Nome da pasta",
       "create": "Criar",
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "TalkDraft Cloud",
       "custom": "Personalizado",
       "selectFolder": "Selecionar pasta",
       "transcriptionFailed": "Falha na transcrição",
@@ -4423,15 +4423,15 @@
       "fileTooLarge": "Este arquivo excede o limite de 500 MB.",
       "largeFileNote": "Arquivos grandes são divididos e transcritos em paralelo.",
       "chunkProgress": "Transcrevendo parte {{completed}} de {{total}}...",
-      "paidPlanRequired": "A transcrição na nuvem para arquivos acima de 25 MB requer um plano pago. Arquivos grandes são processados com o OpenWhispr Cloud para resultados confiáveis e de alta qualidade.",
+      "paidPlanRequired": "A transcrição na nuvem para arquivos acima de 25 MB requer um plano pago. Arquivos grandes são processados com o TalkDraft Cloud para resultados confiáveis e de alta qualidade.",
       "byokTooLarge": "Chaves API de terceiros suportam apenas arquivos de até {{size}} MB.",
-      "byokTooLargeDetail": "Para arquivos acima de {{size}} MB, o OpenWhispr Cloud cuida da divisão, processamento paralelo e remontagem — para resultados confiáveis sem depender dos limites de provedores de terceiros.",
-      "byokTooLargeNeedsAccount": "Crie uma conta e mude para um plano pago para transcrever arquivos maiores com o OpenWhispr Cloud.",
-      "byokTooLargeNeedsUpgrade": "Mude para um plano pago para transcrever arquivos maiores com o OpenWhispr Cloud.",
-      "switchToCloudForLargeFiles": "Mude para o OpenWhispr Cloud para transcrever este arquivo.",
+      "byokTooLargeDetail": "Para arquivos acima de {{size}} MB, o TalkDraft Cloud cuida da divisão, processamento paralelo e remontagem — para resultados confiáveis sem depender dos limites de provedores de terceiros.",
+      "byokTooLargeNeedsAccount": "Crie uma conta e mude para um plano pago para transcrever arquivos maiores com o TalkDraft Cloud.",
+      "byokTooLargeNeedsUpgrade": "Mude para um plano pago para transcrever arquivos maiores com o TalkDraft Cloud.",
+      "switchToCloudForLargeFiles": "Mude para o TalkDraft Cloud para transcrever este arquivo.",
       "createAccount": "Criar conta",
       "upgrade": "Fazer upgrade",
-      "switchToCloud": "OpenWhispr Cloud",
+      "switchToCloud": "TalkDraft Cloud",
       "orDivider": "ou",
       "urlPlaceholder": "Cole uma URL do YouTube ou de áudio",
       "urlDownloading": "Baixando áudio...",
@@ -4483,7 +4483,7 @@
         "dictation": "Já está instalado e em uso no ditado. Este será o modelo usado na gravação de notas.",
         "local": "Já está instalado. Este será o modelo usado na gravação de notas.",
         "cloud": "Usar a nuvem nesta gravação",
-        "cloudDisclosure": "O áudio desta gravação será enviado ao OpenWhispr para transcrição.",
+        "cloudDisclosure": "O áudio desta gravação será enviado ao TalkDraft para transcrição.",
         "download": "Baixar um modelo local",
         "choose": "Escolher transcrição"
       },
@@ -7078,7 +7078,7 @@
         "invitationActions": "Ações do convite",
         "resendSent": "Convite enviado",
         "resendThrottled": "Convite enviado há pouco. Tente novamente em um minuto.",
-        "syncPrompt": "O compartilhamento mantém uma cópia desta nota na sua nuvem OpenWhispr. Só você pode vê-la até escolher com quem compartilhá-la.",
+        "syncPrompt": "O compartilhamento mantém uma cópia desta nota na sua nuvem TalkDraft. Só você pode vê-la até escolher com quem compartilhá-la.",
         "syncAndShare": "Sincronizar nota",
         "visibility": {
           "label": "Visibilidade",

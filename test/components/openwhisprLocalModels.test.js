@@ -29,7 +29,7 @@ async function render(vite, element) {
   return renderToStaticMarkup(React.createElement(ToastProvider, null, element));
 }
 
-test("OpenWhispr leads local speech organizations and uses the full-color desktop app icon", async (t) => {
+test("TalkDraft leads local speech organizations and uses the full-color desktop app icon", async (t) => {
   const vite = await renderer(t);
   const {
     LOCAL_ASR_ORGANIZATIONS,
@@ -44,7 +44,7 @@ test("OpenWhispr leads local speech organizations and uses the full-color deskto
     LOCAL_ASR_ORGANIZATIONS.map((org) => org.id),
     ["openwhispr", "oruk", "whisper", "nvidia", "cohere"]
   );
-  assert.equal(LOCAL_ASR_ORGANIZATIONS[0].name, "OpenWhispr");
+  assert.equal(LOCAL_ASR_ORGANIZATIONS[0].name, "TalkDraft");
   assert.equal(usesParakeetManager("openwhispr"), true);
   assert.equal(getASRModelOrganization("openwhispr-ribbon-1"), "openwhispr");
   assert.equal(getSelectedASROrganization("nvidia", "openwhispr-ribbon-1"), "openwhispr");
@@ -58,7 +58,7 @@ test("OpenWhispr leads local speech organizations and uses the full-color deskto
   assert.equal(isMonochromeProvider("openwhispr-local"), false);
 });
 
-test("all three transcription pickers open the OpenWhispr tab for Ribbon 1", async (t) => {
+test("all three transcription pickers open the TalkDraft tab for Ribbon 1", async (t) => {
   const vite = await renderer(t);
   const { default: Picker } = await vite.ssrLoadModule("/components/TranscriptionModelPicker.tsx");
   for (const transcriptionContext of ["dictation", "upload", "meeting"]) {
@@ -73,7 +73,7 @@ test("all three transcription pickers open the OpenWhispr tab for Ribbon 1", asy
         onModeChange: noop,
       })
     );
-    assert.match(markup, />OpenWhispr</, transcriptionContext);
+    assert.match(markup, />TalkDraft</, transcriptionContext);
     assert.match(markup, />Ribbon 1</, transcriptionContext);
     assert.doesNotMatch(markup, />Orukeet</, transcriptionContext);
   }
@@ -110,7 +110,7 @@ test("all three transcription pickers open the OpenWhispr tab for Ribbon 1", asy
   assert.match(legacyCohereMarkup, />Legacy</);
 });
 
-test("Dictation Cleanup puts OpenWhispr first and hides cleanup-only models from general LLM scopes", async (t) => {
+test("Dictation Cleanup puts TalkDraft first and hides cleanup-only models from general LLM scopes", async (t) => {
   const vite = await renderer(t);
   const { default: ReasoningModelSelector } = await vite.ssrLoadModule(
     "/components/ReasoningModelSelector.tsx"
@@ -129,13 +129,13 @@ test("Dictation Cleanup puts OpenWhispr first and hides cleanup-only models from
       scope: "dictationCleanup",
     })
   );
-  assert.match(cleanupMarkup, />OpenWhispr</);
-  assert.match(cleanupMarkup, />OpenWhispr Text Edit 0\.8B</);
-  assert.match(cleanupMarkup, />OpenWhispr Text Edit 2B</);
-  assert.match(cleanupMarkup, />OpenWhispr Text Edit 4B</);
+  assert.match(cleanupMarkup, />TalkDraft</);
+  assert.match(cleanupMarkup, />Text Edit 0\.8B</);
+  assert.match(cleanupMarkup, />Text Edit 2B</);
+  assert.match(cleanupMarkup, />Text Edit 4B</);
   assert.ok(
-    cleanupMarkup.indexOf(">OpenWhispr<") < cleanupMarkup.indexOf(">Qwen<"),
-    "OpenWhispr tab precedes Qwen in dictation cleanup"
+    cleanupMarkup.indexOf(">TalkDraft<") < cleanupMarkup.indexOf(">Qwen<"),
+    "TalkDraft tab precedes Qwen in dictation cleanup"
   );
 
   for (const scope of [
@@ -157,7 +157,7 @@ test("Dictation Cleanup puts OpenWhispr first and hides cleanup-only models from
         scope,
       })
     );
-    assert.doesNotMatch(otherMarkup, />OpenWhispr Text Edit/, `${scope} omits cleanup-only models`);
+    assert.doesNotMatch(otherMarkup, />Text Edit/, `${scope} omits cleanup-only models`);
     assert.match(otherMarkup, />Qwen</, `${scope} shows general local providers`);
   }
 });

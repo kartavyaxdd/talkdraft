@@ -362,7 +362,7 @@ const cleanupFailureFromError = (error) => ({
 
 const cloudSignInRequiredError = () => {
   const err = new Error(
-    "OpenWhispr Cloud requires sign-in. Please sign in again or switch to BYOK mode."
+    "TalkDraft Cloud requires sign-in. Please sign in again or switch to BYOK mode."
   );
   err.code = "AUTH_REQUIRED";
   err.messageKey = "hooks.audioRecording.errorDescriptions.sessionExpired";
@@ -4058,7 +4058,7 @@ class AudioManager {
     const cleanupProvider = settings.cleanupProvider || "auto";
     const cleanupReachable = !!settings.useCleanupModel && (!!cleanupModel || isCloud);
     const agentName =
-      typeof window !== "undefined" && window.localStorage ? getAgentName() : "OpenWhispr";
+      typeof window !== "undefined" && window.localStorage ? getAgentName() : "TalkDraft";
 
     // A provider that cleaned the transcript itself (AssemblyAI Dictation) can
     // stand in for the cleanup step. Voice-assistant commands and translation
@@ -6788,7 +6788,7 @@ class AudioManager {
       if (error.code === "AUTH_EXPIRED" || error.code === "AUTH_REQUIRED") {
         errorTitle = "Sign-in Required";
         errorDescription =
-          "Your OpenWhispr Cloud session is unavailable. Please sign in again from Settings.";
+          "Your TalkDraft Cloud session is unavailable. Please sign in again from Settings.";
       } else if (error.code === "NETWORK_ERROR") {
         errorTitle = "streaming.errors.cloudUnreachable.title";
         errorDescription = error.messageKey || "streaming.errors.cloudUnreachable.generic";
@@ -7838,11 +7838,7 @@ class AudioManager {
       ) {
         failBatchFallback(new Error("Transcription settings changed during recording"));
       } else if (target === "skip") {
-        logger.warn(
-          "Skipping batch fallback: OpenWhispr Cloud session signed out",
-          {},
-          "streaming"
-        );
+        logger.warn("Skipping batch fallback: TalkDraft Cloud session signed out", {}, "streaming");
         failBatchFallback(cloudSignInRequiredError());
       } else {
         logger.info(

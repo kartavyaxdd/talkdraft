@@ -58,14 +58,14 @@
   --shadow-chat-card:
     inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.5),
     0 28px 64px -24px rgba(15, 23, 42, 0.3), 0 2px 10px rgba(15, 23, 42, 0.06);
-  /* Same rim on brand-blue surfaces (mic/send buttons): the app icon's glass.
+  /* Same rim on brand-green surfaces (mic/send buttons): the app icon's glass.
      Softer than --shadow-glass because it sits on colour. */
   --shadow-brand-glass:
     inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.16),
     inset 0 -1px 1px rgba(0, 0, 0, 0.12);
   /* The fill under that rim: Button default, mic/send circles, the onboarding brand tile. */
-  --gradient-brand-glass: linear-gradient(180deg, #5588f0 0%, #3466e2 100%);
-  /* Today's upcoming-events card: a brand-blue band lit at both ends, crossed by two soft
+  --gradient-brand-glass: linear-gradient(180deg, #5a9a51 0%, #3b7235 100%);
+  /* Today's upcoming-events card: a brand-green band lit at both ends, crossed by two soft
      diagonal highlights, as in the Home design. */
   --gradient-calendar-today:
     linear-gradient(
@@ -77,9 +77,9 @@
       rgb(255 255 255 / 0.08) 64%,
       transparent 72%
     ),
-    linear-gradient(90deg, #58a7fe 0%, #1a7bff 22%, #1f80ff 55%, #2a88ff 72%, #62afff 100%);
+    linear-gradient(90deg, #7fb56a 0%, #437f3c 22%, #3f7a39 55%, #4a8a43 72%, #86bb72 100%);
   /* The brand tile floats over the onboarding hero, so it adds a soft coloured lift. */
-  --shadow-brand-tile: var(--shadow-brand-glass), 0 10px 24px -8px rgb(52 102 226 / 0.45);
+  --shadow-brand-tile: var(--shadow-brand-glass), 0 10px 24px -8px rgb(47 95 45 / 0.45);
 }
 
 .dark {
@@ -95,7 +95,7 @@
   /* Premium effects */
   --shadow-metallic-dark: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 2px 8px rgba(0, 0, 0, 0.2);
   --shadow-selected-glow:
-    inset 0 0 0 1px oklch(0.65 0.2 260 / 0.2), 0 0 16px -4px oklch(0.65 0.2 260 / 0.2);
+    inset 0 0 0 1px oklch(0.62 0.12 141 / 0.2), 0 0 16px -4px oklch(0.62 0.12 141 / 0.2);
   --shadow-card-hover-subtle: 0 2px 8px -2px rgba(0, 0, 0, 0.12);
 
   /* Liquid-glass edge — faint rim on charcoal, deeper lift */
@@ -106,6 +106,10 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.06),
     0 32px 72px -24px rgba(0, 0, 0, 0.8), 0 2px 12px rgba(0, 0, 0, 0.35);
   --shadow-brand-tile: var(--shadow-brand-glass), 0 10px 24px -8px rgb(0 0 0 / 0.6);
+
+  /* On charcoal the brand is the logo's mint, so what sits on it is dark (text-on-solid). */
+  --gradient-brand-glass: linear-gradient(180deg, #e3f4cb 0%, #c4e09d 100%);
+  --gradient-calendar-today: linear-gradient(90deg, #e3f4cb 0%, #cbe6a6 40%, #d6edb5 100%);
 }
 
 @layer base {
@@ -235,7 +239,7 @@ body:has(.onboarding-canvas) {
   font-optical-sizing: auto;
 
   /* Onboarding design tokens from the Figma library, except the accent: that is
-     the app's one brand blue, so both themes resolve it through --color-brand-solid. */
+     the app's one brand green, so both themes resolve it through --color-brand-solid. */
   --onboarding-accent: var(--color-brand-solid);
   --onboarding-accent-foreground: #ffffff;
   /* Hover on a filled accent means "darker" on light and "lighter" on dark, so the
@@ -294,14 +298,9 @@ body:has(.onboarding-canvas) {
 .dark .onboarding-canvas,
 .dark:has(.onboarding-canvas),
 body.dark:has(.onboarding-canvas) {
-  /* White, same as light: a filled brand CTA reads as the brand in both themes,
-     and flipping its label to near-black made the dark-mode buttons look like a
-     different component. */
-  --onboarding-accent-foreground: #ffffff;
-  /* The blue and link colour onboarding had before the app took Figma's dark
-     values; kept so this palette moves only when onboarding itself does. */
-  --onboarding-accent: oklch(0.65 0.2 260);
-  --onboarding-link: oklch(0.67 0.1 250);
+  --onboarding-accent-foreground: var(--color-text-on-solid);
+  --onboarding-accent: var(--color-brand-solid);
+  --onboarding-link: var(--color-brand-text);
   --onboarding-accent-hover: color-mix(in srgb, var(--onboarding-accent) 88%, white);
   --onboarding-text-primary: #f5f5f5;
   --onboarding-text-secondary: #a1a1a1;
@@ -1038,8 +1037,8 @@ a:hover {
   height: 1px;
   background: linear-gradient(
     90deg,
-    oklch(0.65 0.2 260 / 0.5),
-    oklch(0.7 0.18 280 / 0.3),
+    oklch(0.62 0.12 141 / 0.5),
+    oklch(0.75 0.1 125 / 0.3),
     transparent 80%
   );
   pointer-events: none;
@@ -1276,7 +1275,7 @@ a:hover {
 .referral-mesh-bg::before {
   width: 300px;
   height: 300px;
-  background: oklch(0.65 0.2 260);
+  background: oklch(0.62 0.12 141);
   opacity: 0.04;
   top: -80px;
   right: -60px;
@@ -1346,11 +1345,11 @@ a:hover {
   border-radius: inherit;
   background: conic-gradient(
     from 180deg at 50% 50%,
-    oklch(0.65 0.2 260 / 0.2),
+    oklch(0.62 0.12 141 / 0.2),
     oklch(0.55 0.2 320 / 0.1),
     oklch(0.6 0.18 180 / 0.15),
     oklch(0.55 0.2 100 / 0.1),
-    oklch(0.65 0.2 260 / 0.2)
+    oklch(0.62 0.12 141 / 0.2)
   );
   z-index: -1;
   opacity: 0;
@@ -1374,7 +1373,7 @@ a:hover {
   left: 0;
   right: 0;
   height: 2px;
-  background: oklch(0.65 0.2 260 / 0.4);
+  background: oklch(0.62 0.12 141 / 0.4);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
@@ -1515,7 +1514,7 @@ a:hover {
     background: linear-gradient(
       90deg,
       transparent 0%,
-      oklch(0.65 0.2 260 / 0.04) 50%,
+      oklch(0.62 0.12 141 / 0.04) 50%,
       transparent 100%
     );
     background-position: -100% 0;

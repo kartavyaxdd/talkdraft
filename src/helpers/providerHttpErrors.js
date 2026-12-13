@@ -387,5 +387,5 @@ export function asCloudNetworkError(err) {
   ) {
     return err;
   }
-  return asProviderError(err, { provider: "OpenWhispr", surface: "transcription" });
+  return asProviderError(err, { provider: "TalkDraft", surface: "transcription" });
 }

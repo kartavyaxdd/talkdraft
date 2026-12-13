@@ -3,19 +3,19 @@
    change the Figma variable, update the JSON, and regenerate. */
 
 @theme {
-  --color-accent-solid: #6c50e9;
-  --color-accent-text: #5236c9;
+  --color-accent-solid: #2f7668;
+  --color-accent-text: #24594e;
   --color-amber-border: #fde68a;
   --color-amber-solid: #d97706;
   --color-amber-surface: #fffbeb;
   --color-amber-text: #92400e;
   --color-border-default: #e3e3e3;
-  --color-border-focus: #4577e9;
+  --color-border-focus: #437f3c;
   --color-border-hover: #d4d4d4;
-  --color-brand-border: #dae5fd;
-  --color-brand-solid: #4577e9;
-  --color-brand-surface: #f2f6ff;
-  --color-brand-text: #2e58b1;
+  --color-brand-border: #d6edb5;
+  --color-brand-solid: #437f3c;
+  --color-brand-surface: #f3f9ea;
+  --color-brand-text: #2f5f2d;
   --color-green-border: #d5ecd9;
   --color-green-solid: #049041;
   --color-green-surface: #f0f9f2;
@@ -59,25 +59,25 @@
 }
 
 .dark {
-  --color-accent-solid: #6c50e9;
-  --color-accent-text: #b4a8ff;
+  --color-accent-solid: #8fd0bf;
+  --color-accent-text: #9fd8c8;
   --color-amber-border: #60390b;
   --color-amber-solid: #d97706;
   --color-amber-surface: #271c0e;
   --color-amber-text: #fbbf24;
   --color-border-default: #303030;
-  --color-border-focus: #4577e9;
+  --color-border-focus: #d6edb5;
   --color-border-hover: #3d3d3d;
-  --color-brand-border: #233968;
-  --color-brand-solid: #4577e9;
-  --color-brand-surface: #151c2a;
-  --color-brand-text: #9cbeff;
+  --color-brand-border: #2f4a38;
+  --color-brand-solid: #d6edb5;
+  --color-brand-surface: #17211b;
+  --color-brand-text: #d6edb5;
   --color-green-border: #0e4721;
-  --color-green-solid: #049041;
+  --color-green-solid: #3fae62;
   --color-green-surface: #122015;
   --color-green-text: #89d298;
   --color-red-border: #612623;
-  --color-red-solid: #de3b3d;
+  --color-red-solid: #ee6a66;
   --color-red-surface: #281715;
   --color-red-text: #fda19a;
   --color-state-hover: #ffffff0f;
@@ -85,7 +85,7 @@
   --color-surface-primary: #0f0f0f;
   --color-surface-secondary: #1a1a1a;
   --color-surface-tertiary: #262626;
-  --color-text-on-solid: #ffffff;
+  --color-text-on-solid: #14231d;
   --color-text-primary: #ffffff;
   --color-text-secondary: #a3a3a3;
   --color-text-tertiary: #868686;

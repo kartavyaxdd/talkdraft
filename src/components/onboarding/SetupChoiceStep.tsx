@@ -36,7 +36,7 @@ type SetupMode = Exclude<OnboardingSetupMode, null>;
 // What the Local card quotes until OnboardingFlow has worked out the local setup.
 const DEFAULT_LOCAL_SPACE_GB = 1;
 const BRAND_BADGE_CLASS =
-  "flex size-9 items-center justify-center rounded-full bg-gradient-to-b from-[#4079ed] to-[#244587] text-white";
+  "flex size-9 items-center justify-center rounded-full bg-gradient-to-b from-[#437f3c] to-[#233c39] text-white";
 const FOCUS_RING_CLASS =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--onboarding-accent)_35%,transparent)]";
 

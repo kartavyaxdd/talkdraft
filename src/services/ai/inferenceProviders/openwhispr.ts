@@ -50,7 +50,7 @@ export const openwhisprProvider: InferenceProvider = {
 
       if (!res?.success) {
         const err: Error & { code?: string } = new Error(
-          res?.error || "OpenWhispr cloud reasoning failed"
+          res?.error || "TalkDraft cloud reasoning failed"
         );
         err.code = res?.code;
         throw err;

@@ -327,7 +327,7 @@
         "titleLineOne": "最初の",
         "titleLineTwo": "ディクテーションを試す",
         "description": "{{hotkey}} を押して話し始めてください。TalkDraft が音声をテキストに変換します。",
-        "founder": "こんにちは、創業者のゲイブです。OpenWhispr を試してくれてありがとう！",
+        "founder": "こんにちは！TalkDraft を試してくれてありがとう。",
         "prompt": "下のボックスをクリックしてショートカットを押し、教えてください。TalkDraft に何をしてほしいですか？",
         "placeholder": "ここをクリックしてからショートカットを押してください。TalkDraft はどんなテキスト欄にも入力します。"
       },
@@ -410,7 +410,7 @@
           "description": "ワークスペースのポリシーでは、文字起こしと AI の完全なセットアップが許可されていません。管理者にお問い合わせください。"
         },
         "cloud": {
-          "title": "OpenWhispr Cloud",
+          "title": "TalkDraft Cloud",
           "description": "最速かつ最も正確な音声文字起こし。",
           "continue": "無料で続ける",
           "signIn": "無料でサインイン",
@@ -447,7 +447,7 @@
             "device": "音声は100%このPC内で処理され外部に出ません",
             "offline": "セットアップ後はどこでもオフラインで動作",
             "free": "業界最高水準のローカルモデルが完全無料",
-            "flagshipModels": "OpenWhispr Ribbon 1、Cohere Transcribe 2 など多数"
+            "flagshipModels": "TalkDraft Ribbon 1、Cohere Transcribe 2 など多数"
           },
           "tradeoffs": {
             "space": "最低{{minimumSpace}} GBの空き容量が必要",
@@ -578,7 +578,7 @@
           "downloading": "ダウンロード中",
           "proceed": "次へ進む",
           "noSpace": "空き容量が不足しています",
-          "useCloud": "代わりに OpenWhispr Cloud を使う"
+          "useCloud": "代わりに TalkDraft Cloud を使う"
         },
         "retry": "再試行",
         "retryRow": "{{row}}を再試行",
@@ -650,7 +650,7 @@
       "textareaPlaceholder": "ここをクリックしてホットキーでディクテーション..."
     },
     "connectivity": {
-      "title": "このネットワークから OpenWhispr Cloud に接続できません",
+      "title": "このネットワークから TalkDraft Cloud に接続できません",
       "body": "{{cause}} ローカルエンジンに切り替えるか、続行して後でもう一度お試しください。",
       "useLocal": "ローカルエンジンを使う",
       "continue": "そのまま続行"
@@ -700,7 +700,7 @@
     },
     "finish": {
       "title": "準備完了",
-      "cloudDescription": "OpenWhispr Cloud をご利用中です — 高速・高精度、データ保持なし、毎週 2,000 ワード無料。すべてを端末内で処理したい場合は、設定からローカル処理に切り替えられます。",
+      "cloudDescription": "TalkDraft Cloud をご利用中です — 高速・高精度、データ保持なし、毎週 2,000 ワード無料。すべてを端末内で処理したい場合は、設定からローカル処理に切り替えられます。",
       "localDescription": "ローカル処理またはご自身の API キーで設定済みです。音声の処理方法はいつでも設定から変更できます。",
       "cleanupNote": "AI によるテキスト整形は適切な初期設定で動作します。設定からいつでも調整できます。",
       "openSettings": "設定を開く",
@@ -750,7 +750,7 @@
   "streaming": {
     "errors": {
       "cloudUnreachable": {
-        "title": "OpenWhispr Cloud に接続できません",
+        "title": "TalkDraft Cloud に接続できません",
         "generic": "ネットワーク要求に失敗しました。接続を確認してください。",
         "dnsBlocked": "DNS が the server を解決できません — 広告ブロッカーやフィルターに遮断されている可能性があります。",
         "refused": "接続が拒否されました — ファイアウォールまたは VPN の可能性があります。",
@@ -881,7 +881,7 @@
     },
     "cloudNudge": {
       "title": "サインインしました",
-      "description": "音声入力は引き続きご自身の設定で動作します。いつでも OpenWhispr Cloud に切り替えられます。",
+      "description": "音声入力は引き続きご自身の設定で動作します。いつでも TalkDraft Cloud に切り替えられます。",
       "action": "設定を開く"
     }
   },
@@ -1102,7 +1102,7 @@
   },
   "hooks": {
     "audioRecording": {
-      "cleanupSignedOut": "AIクリーンアップはOpenWhispr Cloudを使用しますが、サインインしていません。",
+      "cleanupSignedOut": "AIクリーンアップはTalkDraft Cloudを使用しますが、サインインしていません。",
       "cleanupUnconfigured": "AIクリーンアップはオンですが、クリーンアップモデルが設定されていません。",
       "errorTitles": {
         "sessionExpired": "セッション期限切れ",
@@ -1159,7 +1159,7 @@
         "description": "録音の一部を文字起こしできませんでした。"
       },
       "errorDescriptions": {
-        "sessionExpired": "OpenWhispr Cloud のセッションが利用できません。「設定」から再度サインインしてください。",
+        "sessionExpired": "TalkDraft Cloud のセッションが利用できません。「設定」から再度サインインしてください。",
         "offline": "オフラインです。クラウド文字起こしにはインターネット接続が必要です。",
         "dailyLimitReached": "本日の文字起こし上限に達しました。明日もう一度お試しいただくか、プランをアップグレードしてください。",
         "cloudLimitReachedSaved": "録音は履歴に保存されています。文字起こしするにはアップグレードしてください。",
@@ -1721,7 +1721,7 @@
       "none": "なし",
       "outputLabel": "出力",
       "processing": "処理中...",
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "TalkDraft Cloud",
       "providerLabel": "プロバイダー",
       "run": "テスト実行",
       "customEndpoint": "カスタムエンドポイント",
@@ -1903,7 +1903,7 @@
       "title": "アカウント",
       "toasts": {
         "approachingLimit": {
-          "description": "今週、OpenWhispr Cloud で {{limit}} ワード中 {{used}} ワードを使用しました。Pro にアップグレードして無制限にご利用ください。",
+          "description": "今週、TalkDraft Cloud で {{limit}} ワード中 {{used}} ワードを使用しました。Pro にアップグレードして無制限にご利用ください。",
           "title": "クラウドのワード上限に近づいています"
         }
       },
@@ -1985,7 +1985,7 @@
       "enableTextCleanup": "テキスト補正を有効にする",
       "enableTextCleanupDescription": "AI がフィラーワードを除去し、文法と句読点を整える",
       "modes": {
-        "openwhispr": "OpenWhispr Cloud",
+        "openwhispr": "TalkDraft Cloud",
         "providers": "自前のキー",
         "local": "ローカル",
         "selfHosted": "セルフホスト",
@@ -1996,13 +1996,13 @@
         "enterprise": "エンタープライズ",
         "enterpriseDesc": "組織のクラウドアカウントを使用 (AWS, Azure, GCP)。"
       },
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "TalkDraft Cloud",
       "openwhisprCloudDescription": "信頼できる精度。設定不要。",
       "title": "AI テキスト補正",
       "toasts": {
         "switchedCloud": {
-          "description": "テキスト補正に OpenWhispr のクラウドサービスを使用します。",
-          "title": "OpenWhispr Cloud に切り替えました"
+          "description": "テキスト補正に TalkDraft のクラウドサービスを使用します。",
+          "title": "TalkDraft Cloud に切り替えました"
         },
         "switchedCustom": {
           "description": "独自のプロバイダーと API キーを設定してください。",
@@ -2372,7 +2372,7 @@
       "usageAnalytics": "使用状況の分析",
       "usageAnalyticsDescription": "匿名のパフォーマンスデータを共有して TalkDraft の改善にご協力ください。文字起こしの内容は送信されません。タイミングとエラーデータのみです。",
       "modelListUpdates": "モデル一覧の更新",
-      "modelListUpdatesDescription": "15分ごとにGitHub上のOpenWhispr公開モデル一覧を確認し、新しいモデルと提供終了したモデルを反映します。変更は再起動後に完全に反映されます。",
+      "modelListUpdatesDescription": "15分ごとにGitHub上の公開モデル一覧を確認し、新しいモデルと提供終了したモデルを反映します。変更は再起動後に完全に反映されます。",
       "dataRetention": "データ保持",
       "dataRetentionDescription": "文字起こしと音声を履歴にローカル保存します。無効にすると、文字起こしは貼り付けられますが保存されません。",
       "transcriptRetention": "文字起こしの保持",
@@ -2430,7 +2430,7 @@
       "customSetupDescription": "独自のプロバイダーと API キーを使用。",
       "description": "TalkDraft の音声文字起こし方法を選択",
       "modes": {
-        "openwhispr": "OpenWhispr Cloud",
+        "openwhispr": "TalkDraft Cloud",
         "providers": "クラウドプロバイダー",
         "local": "ローカル",
         "selfHosted": "セルフホスト",
@@ -2441,13 +2441,13 @@
         "enterprise": "エンタープライズクラウド",
         "enterpriseDesc": "音声は組織自身のクラウドに送信されます。"
       },
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "TalkDraft Cloud",
       "openwhisprCloudDescription": "信頼できる精度。設定不要。",
       "title": "音声テキスト変換",
       "toasts": {
         "switchedCloud": {
-          "description": "文字起こしに OpenWhispr のクラウドサービスを使用します。",
-          "title": "OpenWhispr Cloud に切り替えました"
+          "description": "文字起こしに TalkDraft のクラウドサービスを使用します。",
+          "title": "TalkDraft Cloud に切り替えました"
         },
         "switchedCustom": {
           "description": "独自のプロバイダーと API キーを設定してください。",
@@ -2534,7 +2534,7 @@
         }
       },
       "meetingEnterpriseOnly": "組織はエンタープライズクラウドの文字起こしのみを許可しており、会議の録音にはまだ対応していません。",
-      "meetingCloudSignedOut": "サインアウト中は OpenWhispr Cloud でノート録音を開始できません。上で別のエンジンを選択してください。"
+      "meetingCloudSignedOut": "サインアウト中は TalkDraft Cloud でノート録音を開始できません。上で別のエンジンを選択してください。"
     },
     "intelligence": {
       "gpuDevice": {
@@ -3540,7 +3540,7 @@
         "planLine": {
           "seatPrice": "1 席あたり月額 {{price}}",
           "customPricing": "個別料金",
-          "invoicedByOpenWhispr": "OpenWhispr から請求",
+          "invoicedByOpenWhispr": "TalkDraft から請求",
           "paidBy": "{{workspace}} が支払い",
           "personalApplies": "個人プランが適用されます"
         },
@@ -3617,7 +3617,7 @@
           "yourRole": "あなたのロール",
           "yourSeat": "あなたのシート",
           "managedBy": "管理者",
-          "invoicedByOpenWhispr": "OpenWhispr から請求",
+          "invoicedByOpenWhispr": "TalkDraft から請求",
           "paidSeat": "有料シート",
           "noPaidSeat": "有料シートなし"
         }
@@ -3695,7 +3695,7 @@
         "nemotron_3_5_asr_streaming_0_6b": "NVIDIA Nemotron の多言語ストリーミング ASR、自動言語検出対応（15 言語）",
         "orukeet": "多言語音声認識向けに調整したParakeet",
         "parakeet_tdt_110m_en": "低スペックマシン向けの句読点付き軽量英語 ASR",
-        "ribbon_1": "ディクテーションと音声コード入力向けに学習された、OpenWhisprの高速25言語音声モデル"
+        "ribbon_1": "ディクテーションと音声コード入力向けに学習された、高速25言語音声モデル"
       },
       "whisper": {
         "tiny": "最速、品質は低め",
@@ -3887,9 +3887,9 @@
         "mistral_ministral_3_8b_instruct_2512_q4_k_m": "整形とツール向けの思考なし高速モデル",
         "mistral_ministral_3_3b_instruct_2512_q4_k_m": "口述の整形向けの小型で高速なモデル",
         "gemma_gemma_4_12b_it_qat_q4_0": "Google 公式の QAT ビルド、16 GB マシンに最適",
-        "openwhispr_text_edit_0_8b_v1_q8_0": "OpenWhisprの最速のクリーンアップモデル（音声入力向けに学習）",
-        "openwhispr_text_edit_2b_v1_q4_k_m": "OpenWhisprのバランス型クリーンアップモデル（音声入力向けに学習）",
-        "openwhispr_text_edit_4b_v1_q4_k_m": "OpenWhisprの最も正確なクリーンアップモデル（音声入力向けに学習）"
+        "openwhispr_text_edit_0_8b_v1_q8_0": "最速のクリーンアップモデル（音声入力向けに学習）",
+        "openwhispr_text_edit_2b_v1_q4_k_m": "バランス型クリーンアップモデル（音声入力向けに学習）",
+        "openwhispr_text_edit_4b_v1_q4_k_m": "最も正確なクリーンアップモデル（音声入力向けに学習）"
       },
       "diarization": {
         "segmentation": "話者分離のための発話区間検出",
@@ -4487,7 +4487,7 @@
       "newFolder": "新しいフォルダ",
       "folderName": "フォルダ名",
       "create": "作成",
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "TalkDraft Cloud",
       "custom": "カスタム",
       "selectFolder": "フォルダを選択",
       "transcriptionFailed": "文字起こしに失敗しました",
@@ -4499,15 +4499,15 @@
       "fileTooLarge": "このファイルは 500 MB の制限を超えています。",
       "largeFileNote": "大容量ファイルは分割され、並列で文字起こしされます。",
       "chunkProgress": "パート {{completed}} / {{total}} を文字起こし中...",
-      "paidPlanRequired": "25 MB を超えるファイルのクラウド文字起こしには有料プランが必要です。大容量ファイルは OpenWhispr Cloud で信頼性の高い高品質な結果を得られます。",
+      "paidPlanRequired": "25 MB を超えるファイルのクラウド文字起こしには有料プランが必要です。大容量ファイルは TalkDraft Cloud で信頼性の高い高品質な結果を得られます。",
       "byokTooLarge": "サードパーティの API キーは {{size}} MB までのファイルのみ対応しています。",
-      "byokTooLargeDetail": "{{size}} MB を超えるファイルは、OpenWhispr Cloud が分割・並列処理・結合を行います。サードパーティの制限に依存せず、信頼性の高い結果が得られます。",
-      "byokTooLargeNeedsAccount": "アカウントを作成し、有料プランにアップグレードすると、OpenWhispr Cloud でより大きなファイルを文字起こしできます。",
-      "byokTooLargeNeedsUpgrade": "有料プランにアップグレードすると、OpenWhispr Cloud でより大きなファイルを文字起こしできます。",
-      "switchToCloudForLargeFiles": "このファイルを文字起こしするには OpenWhispr Cloud に切り替えてください。",
+      "byokTooLargeDetail": "{{size}} MB を超えるファイルは、TalkDraft Cloud が分割・並列処理・結合を行います。サードパーティの制限に依存せず、信頼性の高い結果が得られます。",
+      "byokTooLargeNeedsAccount": "アカウントを作成し、有料プランにアップグレードすると、TalkDraft Cloud でより大きなファイルを文字起こしできます。",
+      "byokTooLargeNeedsUpgrade": "有料プランにアップグレードすると、TalkDraft Cloud でより大きなファイルを文字起こしできます。",
+      "switchToCloudForLargeFiles": "このファイルを文字起こしするには TalkDraft Cloud に切り替えてください。",
       "createAccount": "アカウント作成",
       "upgrade": "アップグレード",
-      "switchToCloud": "OpenWhispr Cloud",
+      "switchToCloud": "TalkDraft Cloud",
       "orDivider": "または",
       "urlPlaceholder": "YouTubeまたは音声URLを貼り付け",
       "urlDownloading": "音声をダウンロード中...",
@@ -4559,7 +4559,7 @@
         "dictation": "インストール済みで、ディクテーションに使用中です。今後はノート録音にもこのモデルを使用します。",
         "local": "インストール済みです。今後はノート録音にこのモデルを使用します。",
         "cloud": "今回の録音にクラウドを使用",
-        "cloudDisclosure": "今回の録音の音声は、文字起こしのために OpenWhispr に送信されます。",
+        "cloudDisclosure": "今回の録音の音声は、文字起こしのために TalkDraft に送信されます。",
         "download": "ローカルモデルをダウンロード",
         "choose": "文字起こし方法を選択"
       },
@@ -7048,7 +7048,7 @@
         "invitationActions": "招待の操作",
         "resendSent": "招待を送信しました",
         "resendThrottled": "招待を送信したばかりです。1分ほど待ってからお試しください。",
-        "syncPrompt": "共有すると、このノートのコピーが OpenWhispr クラウドに保存されます。共有相手を選ぶまでは、あなた以外は閲覧できません。",
+        "syncPrompt": "共有すると、このノートのコピーが TalkDraft クラウドに保存されます。共有相手を選ぶまでは、あなた以外は閲覧できません。",
         "syncAndShare": "ノートを同期",
         "visibility": {
           "label": "公開範囲",

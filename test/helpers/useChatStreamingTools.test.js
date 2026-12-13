@@ -1295,7 +1295,7 @@ test("official help is offered to the model on Cloud Free without automatic look
     subscribed: false,
     electronAPI: { productHelp: async (...args) => calls.push(args) },
   });
-  await captured.sendToAI("How do I change an OpenWhispr shortcut?", []);
+  await captured.sendToAI("How do I change a TalkDraft shortcut?", []);
   for (const name of ["search_openwhispr_help", "read_openwhispr_help", "get_openwhispr_context"])
     assert.ok(offeredTools[0].includes(name), name);
   assert.equal(calls.length, 0, "only an explicit model tool call fetches documentation");
@@ -1348,14 +1348,14 @@ for (const [surface, hookOptions] of [
       ],
     };
     for (const prompt of [
-      "Hey OpenWhispr, what is the weather today?",
-      "What did I say about OpenWhispr in my notes?",
+      "Hey TalkDraft, what is the weather today?",
+      "What did I say about TalkDraft in my notes?",
       "What is activation energy in chemistry?",
       "How do I record a meeting in Zoom?",
       "Would you like to connect over coffee?",
-      "Wie ändere ich die Tastenkombination in OpenWhispr?",
+      "Wie ändere ich die Tastenkombination in TalkDraft?",
       "Und wie ändere ich das?",
-      "How do I use OpenWhispr Hold mode and then write an email to my boss?",
+      "How do I use TalkDraft Hold mode and then write an email to my boss?",
       "What about it now?",
     ]) {
       await captured.sendToAI(
@@ -1384,7 +1384,7 @@ test("product questions retain note, scoped search, selected text and screenshot
   const { captured, sentMessages } = await renderChatStreaming(
     t,
     {
-      noteContext: "The note says OpenWhispr should be discussed next Tuesday.",
+      noteContext: "The note says TalkDraft should be discussed next Tuesday.",
       searchScope: { spaceId: 12, folderId: 34 },
     },
     {
@@ -1405,16 +1405,16 @@ test("product questions retain note, scoped search, selected text and screenshot
       },
     }
   );
-  const prompt = "What does this say about OpenWhispr?";
+  const prompt = "What does this say about TalkDraft?";
   await captured.sendToAI(prompt, [{ id: "question", role: "user", content: prompt }], {
-    selectedContext: { text: "Selected OpenWhispr passage", sourceMessageId: "earlier" },
+    selectedContext: { text: "Selected TalkDraft passage", sourceMessageId: "earlier" },
     attachment: { image: "data:image/png;base64,c3ludGhldGlj", mediaType: "image/png" },
   });
   assert.deepEqual(searchCalls, [[prompt, 5, 12, 34, [12]]]);
   assert.doesNotMatch(systemPromptOf(sentMessages[0]), /next Tuesday|Follow up with Alex/);
   const content = sentMessages[0].at(-1).content;
   assert.ok(Array.isArray(content), "image-capable provider receives multimodal request");
-  assert.match(content[0].text, /Selected OpenWhispr passage/);
+  assert.match(content[0].text, /Selected TalkDraft passage/);
   assert.match(content[0].text, /next Tuesday[^]*Follow up with Alex/);
   assert.match(content[0].text, /Current local date and time: /);
   assert.equal(content[1].type, "image");
@@ -1497,7 +1497,7 @@ for (const provider of ["Cloud", "BYOK"]) {
           })
       );
     }
-    await captured.sendToAI("What is my OpenWhispr shortcut?", []);
+    await captured.sendToAI("What is my TalkDraft shortcut?", []);
     assert.match(JSON.stringify(modelOutputs), /ARTICLE_BODY_SENTINEL/);
     assert.match(JSON.stringify(modelOutputs), /Control\+Alt\+Q/);
     const saved = getMessages().find((message) => message.role === "assistant").toolCalls;

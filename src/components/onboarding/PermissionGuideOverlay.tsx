@@ -112,7 +112,7 @@ export function PermissionGuideCard({ state, onAction, onDrag }: CardProps): Rea
           )}
           <button
             type="button"
-            className={`${button} bg-[var(--onboarding-accent)] text-white`}
+            className={`${button} bg-[var(--onboarding-accent)] text-[var(--onboarding-accent-foreground)]`}
             disabled={state.busy}
             onClick={() => onAction(state.needsRelaunch ? "restart" : "check")}
           >

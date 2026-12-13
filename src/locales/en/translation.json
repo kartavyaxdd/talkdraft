@@ -327,7 +327,7 @@
         "titleLineOne": "Try your",
         "titleLineTwo": "first dictation",
         "description": "Press {{hotkey}} and start speaking. TalkDraft will turn your voice into text.",
-        "founder": "Hey, I’m Gabe, the founder. Thanks for trying OpenWhispr!",
+        "founder": "Hey! Thanks for trying TalkDraft.",
         "prompt": "Click the box below, press your shortcut, and tell me: what would you love TalkDraft to do for you?",
         "placeholder": "Click here, then press your shortcut. TalkDraft types into any text box."
       },
@@ -410,7 +410,7 @@
           "description": "Your workspace policy does not allow a complete transcription and AI setup. Contact your administrator."
         },
         "cloud": {
-          "title": "OpenWhispr Cloud",
+          "title": "TalkDraft Cloud",
           "description": "Our fastest and most accurate transcription.",
           "continue": "Continue for free",
           "signIn": "Sign in for free",
@@ -447,7 +447,7 @@
             "device": "Audio stays 100% private on your computer",
             "offline": "Works offline anywhere after setup",
             "free": "Industry-leading on-device models, 100% free",
-            "flagshipModels": "OpenWhispr Ribbon 1, Cohere Transcribe 2 & more"
+            "flagshipModels": "TalkDraft Ribbon 1, Cohere Transcribe 2 & more"
           },
           "tradeoffs": {
             "space": "Needs at least {{minimumSpace}} GB of disk space",
@@ -578,7 +578,7 @@
           "downloading": "Downloading",
           "proceed": "Proceed",
           "noSpace": "Not enough free space",
-          "useCloud": "Use OpenWhispr Cloud instead"
+          "useCloud": "Use TalkDraft Cloud instead"
         },
         "retry": "Retry",
         "retryRow": "Retry {{row}}",
@@ -650,7 +650,7 @@
       "textareaPlaceholder": "Click here and use your hotkey to dictate..."
     },
     "connectivity": {
-      "title": "We can't reach OpenWhispr Cloud from this network",
+      "title": "We can't reach TalkDraft Cloud from this network",
       "body": "{{cause}} You can switch to the local engine, or continue and try again later.",
       "useLocal": "Use local engine",
       "continue": "Continue anyway"
@@ -700,7 +700,7 @@
     },
     "finish": {
       "title": "You're all set",
-      "cloudDescription": "You're on OpenWhispr Cloud — fast, accurate, zero data retention, 2,000 words free every week. Prefer everything on-device? Switch to local processing in Settings.",
+      "cloudDescription": "You're on TalkDraft Cloud — fast, accurate, zero data retention, 2,000 words free every week. Prefer everything on-device? Switch to local processing in Settings.",
       "localDescription": "You're set up with local processing or your own key. Adjust how your audio is processed anytime in Settings.",
       "cleanupNote": "AI text cleanup runs with sensible defaults. You can adjust it anytime in Settings.",
       "openSettings": "Open Settings",
@@ -750,7 +750,7 @@
   "streaming": {
     "errors": {
       "cloudUnreachable": {
-        "title": "Can't reach OpenWhispr Cloud",
+        "title": "Can't reach TalkDraft Cloud",
         "generic": "Network request failed. Check your connection.",
         "dnsBlocked": "DNS isn't resolving openwhispr.com — an ad blocker or filter may be blocking it.",
         "refused": "Connection was refused — likely a firewall or VPN.",
@@ -881,7 +881,7 @@
     },
     "cloudNudge": {
       "title": "You're signed in",
-      "description": "Dictation still runs on your own setup. You can switch to OpenWhispr Cloud anytime.",
+      "description": "Dictation still runs on your own setup. You can switch to TalkDraft Cloud anytime.",
       "action": "Open Settings"
     }
   },
@@ -993,7 +993,7 @@
           "modelNotFound": "AWS Bedrock could not find the selected model in region {{region}}. Check the model ID and whether it is available in that region.",
           "configurationRejected": "AWS Bedrock rejected the model configuration for region {{region}}. Check the model ID, inference profile, and region.",
           "notConfigured": "AWS Bedrock is not configured correctly. Check the region and AWS credentials.",
-          "serviceUnavailable": "AWS Bedrock is temporarily unavailable due to high demand. This is an AWS service issue, not an TalkDraft outage. Please try again in a few minutes.",
+          "serviceUnavailable": "AWS Bedrock is temporarily unavailable due to high demand. This is an AWS service issue, not a TalkDraft outage. Please try again in a few minutes.",
           "throttled": "AWS Bedrock is temporarily limiting requests because it is receiving too many. Please wait a moment and try again. If this continues, ask your AWS administrator to check your Bedrock usage and quotas.",
           "timeout": "AWS Bedrock did not respond in time. Please try again. If this continues, check your internet connection and AWS Bedrock service status.",
           "network": "AWS Bedrock could not be reached. Check your internet connection and try again.",
@@ -1102,7 +1102,7 @@
   },
   "hooks": {
     "audioRecording": {
-      "cleanupSignedOut": "AI cleanup uses OpenWhispr Cloud, but you're signed out.",
+      "cleanupSignedOut": "AI cleanup uses TalkDraft Cloud, but you're signed out.",
       "cleanupUnconfigured": "AI cleanup is on, but no cleanup model is set up.",
       "errorTitles": {
         "sessionExpired": "Session Expired",
@@ -1159,7 +1159,7 @@
         "description": "Part of the recording couldn't be transcribed."
       },
       "errorDescriptions": {
-        "sessionExpired": "Your OpenWhispr Cloud session is unavailable. Please sign in again from Settings.",
+        "sessionExpired": "Your TalkDraft Cloud session is unavailable. Please sign in again from Settings.",
         "offline": "You're offline. Cloud transcription requires an internet connection.",
         "dailyLimitReached": "You've reached today's transcription limit. Try again tomorrow or upgrade your plan.",
         "cloudLimitReachedSaved": "Your recording is saved in History. Upgrade to transcribe it.",
@@ -1815,7 +1815,7 @@
       "none": "None",
       "outputLabel": "Output",
       "processing": "Processing...",
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "TalkDraft Cloud",
       "providerLabel": "Provider",
       "run": "Run Test",
       "customEndpoint": "Custom endpoint",
@@ -2675,7 +2675,7 @@
       "title": "Account",
       "toasts": {
         "approachingLimit": {
-          "description": "You've used {{used}} of {{limit}} OpenWhispr Cloud words this week. Upgrade to Pro for unlimited use.",
+          "description": "You've used {{used}} of {{limit}} TalkDraft Cloud words this week. Upgrade to Pro for unlimited use.",
           "title": "Approaching Cloud word limit"
         }
       },
@@ -2757,7 +2757,7 @@
       "enableTextCleanup": "Enable text cleanup",
       "enableTextCleanupDescription": "Use AI to remove filler words, fix grammar, and polish punctuation",
       "modes": {
-        "openwhispr": "OpenWhispr Cloud",
+        "openwhispr": "TalkDraft Cloud",
         "providers": "Bring your own key",
         "local": "Local",
         "selfHosted": "Self-Hosted",
@@ -2768,13 +2768,13 @@
         "selfHostedDesc": "Your own server on your network.",
         "enterpriseDesc": "Use your organization's cloud account (AWS, Azure, GCP)."
       },
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "TalkDraft Cloud",
       "openwhisprCloudDescription": "Reliable accuracy. No setup needed.",
       "title": "AI Text Enhancement",
       "toasts": {
         "switchedCloud": {
-          "description": "Text enhancement will use OpenWhispr's cloud service.",
-          "title": "Switched to OpenWhispr Cloud"
+          "description": "Text enhancement will use TalkDraft's cloud service.",
+          "title": "Switched to TalkDraft Cloud"
         },
         "switchedCustom": {
           "description": "Configure your own provider and API key.",
@@ -3137,7 +3137,7 @@
       "usageAnalytics": "Usage analytics",
       "usageAnalyticsDescription": "Help us improve TalkDraft by sharing anonymous performance metrics. We never send transcription content — only timing and error data.",
       "modelListUpdates": "Model list updates",
-      "modelListUpdatesDescription": "Check OpenWhispr's public model list on GitHub every 15 minutes for new and retired models. Changes take full effect after restart.",
+      "modelListUpdatesDescription": "Check the public model list on GitHub every 15 minutes for new and retired models. Changes take full effect after restart.",
       "insightsSync": "Sync personal Insights",
       "insightsSyncDescription": "Sync word counts, the date and exact time of each dictation, durations, and model types across your devices. Transcript content is never included. When you're signed in, clearing history also removes these counters from this device and your account.",
       "insightsSyncRequiresAccount": "Sign in to sync content-free Insights data across your devices.",
@@ -3202,7 +3202,7 @@
       "customSetupDescription": "Use your own provider and API key.",
       "description": "Choose how TalkDraft transcribes your voice",
       "modes": {
-        "openwhispr": "OpenWhispr Cloud",
+        "openwhispr": "TalkDraft Cloud",
         "providers": "Cloud Providers",
         "local": "Local",
         "selfHosted": "Self-Hosted",
@@ -3213,13 +3213,13 @@
         "enterprise": "Enterprise cloud",
         "enterpriseDesc": "Audio goes to your organization's own cloud."
       },
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "TalkDraft Cloud",
       "openwhisprCloudDescription": "Reliable accuracy. No setup needed.",
       "title": "Speech to Text",
       "toasts": {
         "switchedCloud": {
-          "description": "Transcription will use OpenWhispr's cloud service.",
-          "title": "Switched to OpenWhispr Cloud"
+          "description": "Transcription will use TalkDraft's cloud service.",
+          "title": "Switched to TalkDraft Cloud"
         },
         "switchedCustom": {
           "description": "Configure your own provider and API key.",
@@ -3306,7 +3306,7 @@
         }
       },
       "meetingEnterpriseOnly": "Your organization only allows enterprise cloud transcription, which does not cover meeting recording yet.",
-      "meetingCloudSignedOut": "Note recordings can't start on OpenWhispr Cloud while you're signed out. Choose another engine above."
+      "meetingCloudSignedOut": "Note recordings can't start on TalkDraft Cloud while you're signed out. Choose another engine above."
     },
     "intelligence": {
       "gpuDevice": {
@@ -3634,7 +3634,7 @@
         "planLine": {
           "seatPrice": "{{price}} per seat per month",
           "customPricing": "Custom pricing",
-          "invoicedByOpenWhispr": "Invoiced by OpenWhispr",
+          "invoicedByOpenWhispr": "Invoiced by TalkDraft",
           "paidBy": "Paid by {{workspace}}",
           "personalApplies": "Your personal plan applies"
         },
@@ -3711,7 +3711,7 @@
           "yourRole": "Your role",
           "yourSeat": "Your seat",
           "managedBy": "Managed by",
-          "invoicedByOpenWhispr": "Invoiced by OpenWhispr",
+          "invoicedByOpenWhispr": "Invoiced by TalkDraft",
           "paidSeat": "Paid seat",
           "noPaidSeat": "No paid seat"
         }
@@ -3789,7 +3789,7 @@
         "nemotron_3_5_asr_streaming_0_6b": "Multilingual streaming ASR from NVIDIA Nemotron with auto language detection (15 languages)",
         "orukeet": "Parakeet fine-tune for multilingual speech recognition",
         "parakeet_tdt_110m_en": "Lightweight English ASR with punctuation for low-end machines",
-        "ribbon_1": "OpenWhispr's fast 25-language speech model, trained for dictation and spoken code"
+        "ribbon_1": "Fast 25-language speech model, trained for dictation and spoken code"
       },
       "diarization": {
         "segmentation": "Speech boundary detection for speaker diarization",
@@ -3985,9 +3985,9 @@
         "mistral_ministral_3_8b_instruct_2512_q4_k_m": "Fast non-thinking model for cleanup and tools",
         "mistral_ministral_3_3b_instruct_2512_q4_k_m": "Small and fast for dictation cleanup",
         "gemma_gemma_4_12b_it_qat_q4_0": "Google's official QAT build, best fit for 16 GB machines",
-        "openwhispr_text_edit_0_8b_v1_q8_0": "OpenWhispr's fastest cleanup model, trained for dictation",
-        "openwhispr_text_edit_2b_v1_q4_k_m": "OpenWhispr's balanced cleanup model, trained for dictation",
-        "openwhispr_text_edit_4b_v1_q4_k_m": "OpenWhispr's most accurate cleanup model, trained for dictation"
+        "openwhispr_text_edit_0_8b_v1_q8_0": "Fastest cleanup model, trained for dictation",
+        "openwhispr_text_edit_2b_v1_q4_k_m": "Balanced cleanup model, trained for dictation",
+        "openwhispr_text_edit_4b_v1_q4_k_m": "Most accurate cleanup model, trained for dictation"
       }
     },
     "errors": {
@@ -4987,7 +4987,7 @@
       "newFolder": "New Folder",
       "folderName": "Folder name",
       "create": "Create",
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "TalkDraft Cloud",
       "custom": "Custom",
       "selectFolder": "Select folder",
       "transcriptionFailed": "Transcription failed",
@@ -4997,17 +4997,17 @@
       "noProviderDescription": "Add an API key or download a local model to start transcribing.",
       "noProviderAction": "Open Transcription Settings",
       "fileTooLarge": "This file exceeds the 500 MB limit.",
-      "paidPlanRequired": "Cloud transcription for files over 25 MB requires a paid plan. Large files are processed with OpenWhispr Cloud for reliable, high-quality results.",
+      "paidPlanRequired": "Cloud transcription for files over 25 MB requires a paid plan. Large files are processed with TalkDraft Cloud for reliable, high-quality results.",
       "largeFileNote": "Large files are split and transcribed in parallel.",
       "chunkProgress": "Transcribing part {{completed}} of {{total}}...",
       "byokTooLarge": "Third-party API keys only support files up to {{size}} MB.",
-      "byokTooLargeDetail": "For files over {{size}} MB, OpenWhispr Cloud handles splitting, parallel processing, and reassembly — so you get reliable results without depending on third-party provider limits.",
-      "byokTooLargeNeedsAccount": "Create an account and upgrade to a paid plan to transcribe larger files with OpenWhispr Cloud.",
-      "byokTooLargeNeedsUpgrade": "Upgrade to a paid plan to transcribe larger files with OpenWhispr Cloud.",
-      "switchToCloudForLargeFiles": "Switch to OpenWhispr Cloud to transcribe this file.",
+      "byokTooLargeDetail": "For files over {{size}} MB, TalkDraft Cloud handles splitting, parallel processing, and reassembly — so you get reliable results without depending on third-party provider limits.",
+      "byokTooLargeNeedsAccount": "Create an account and upgrade to a paid plan to transcribe larger files with TalkDraft Cloud.",
+      "byokTooLargeNeedsUpgrade": "Upgrade to a paid plan to transcribe larger files with TalkDraft Cloud.",
+      "switchToCloudForLargeFiles": "Switch to TalkDraft Cloud to transcribe this file.",
       "createAccount": "Create Account",
       "upgrade": "Upgrade",
-      "switchToCloud": "OpenWhispr Cloud",
+      "switchToCloud": "TalkDraft Cloud",
       "orDivider": "or",
       "urlPlaceholder": "Paste a YouTube or audio URL",
       "urlDownloading": "Downloading audio...",
@@ -5059,7 +5059,7 @@
         "dictation": "Already installed and used for Dictation. This will be your Note Recording model.",
         "local": "Already installed. This will be your Note Recording model.",
         "cloud": "Use Cloud for this recording",
-        "cloudDisclosure": "Audio from this recording will be sent to OpenWhispr for transcription.",
+        "cloudDisclosure": "Audio from this recording will be sent to TalkDraft for transcription.",
         "download": "Download a local model",
         "choose": "Choose transcription"
       },
@@ -7374,7 +7374,7 @@
         "invitationActions": "Invitation actions",
         "resendSent": "Invitation sent",
         "resendThrottled": "Invitation sent recently. Try again in a minute.",
-        "syncPrompt": "Sharing keeps a copy of this note in your OpenWhispr cloud. Only you can see it until you choose who to share it with.",
+        "syncPrompt": "Sharing keeps a copy of this note in your TalkDraft cloud. Only you can see it until you choose who to share it with.",
         "syncAndShare": "Sync note",
         "visibility": {
           "label": "Visibility",

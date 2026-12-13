@@ -12,12 +12,12 @@
 </g>
 <rect x="45.7308" y="48.7308" width="41.5385" height="41.5385" rx="13.0769" stroke="#262626" stroke-width="1.53846"/>
 </g>
-<rect x="93.25" y="23.25" width="40.5" height="40.5" rx="12.5577" stroke="#233968" stroke-width="0.5"/>
-<rect x="46.25" y="0.25" width="40.5" height="40.5" rx="12.5577" stroke="#233968" stroke-width="0.5"/>
-<rect x="0.25" y="23.25" width="40.5" height="40.5" rx="12.5577" stroke="#233968" stroke-width="0.5"/>
-<rect x="0.25" y="74.25" width="40.5" height="40.5" rx="12.5577" stroke="#233968" stroke-width="0.5"/>
-<rect x="46.25" y="98.25" width="40.5" height="40.5" rx="12.5577" stroke="#233968" stroke-width="0.5"/>
-<rect x="93.25" y="74.25" width="40.5" height="40.5" rx="12.5577" stroke="#233968" stroke-width="0.5"/>
+<rect x="93.25" y="23.25" width="40.5" height="40.5" rx="12.5577" stroke="#2F4A38" stroke-width="0.5"/>
+<rect x="46.25" y="0.25" width="40.5" height="40.5" rx="12.5577" stroke="#2F4A38" stroke-width="0.5"/>
+<rect x="0.25" y="23.25" width="40.5" height="40.5" rx="12.5577" stroke="#2F4A38" stroke-width="0.5"/>
+<rect x="0.25" y="74.25" width="40.5" height="40.5" rx="12.5577" stroke="#2F4A38" stroke-width="0.5"/>
+<rect x="46.25" y="98.25" width="40.5" height="40.5" rx="12.5577" stroke="#2F4A38" stroke-width="0.5"/>
+<rect x="93.25" y="74.25" width="40.5" height="40.5" rx="12.5577" stroke="#2F4A38" stroke-width="0.5"/>
 <defs>
 <filter id="filter0_d_4059_4242" x="41.8846" y="45.6539" width="49.2308" height="49.2308" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>

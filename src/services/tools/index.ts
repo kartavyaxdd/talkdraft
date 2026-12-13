@@ -1,3 +1,4 @@
+import { CLOUD_UNAVAILABLE } from "../../config/constants";
 import { productHelpTools } from "./productHelpTools";
 import { ToolRegistry } from "./ToolRegistry";
 import { createSearchNotesTool } from "./searchNotesTool";
@@ -83,7 +84,8 @@ interface ToolRegistrySettings {
 
 export function createToolRegistry(settings: ToolRegistrySettings): ToolRegistry {
   const registry = new ToolRegistry();
-  if (settings.productHelpEnabled !== false)
+  // The help tools read OpenWhispr's documentation, which doesn't describe a build without its Cloud.
+  if (settings.productHelpEnabled !== false && !CLOUD_UNAVAILABLE)
     for (const tool of productHelpTools) registry.register(tool);
 
   const useCloudSearch = settings.isSignedIn && settings.cloudBackupEnabled;

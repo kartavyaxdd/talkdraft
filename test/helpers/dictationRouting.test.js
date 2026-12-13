@@ -304,7 +304,7 @@ test("translation needs a model on model-required providers", async () => {
   );
 });
 
-test("available managed mode resolves the OpenWhispr provider", async () => {
+test("available managed mode resolves the TalkDraft provider", async () => {
   const { resolveDictationAgentProvider } = await load();
 
   assert.equal(
@@ -673,7 +673,7 @@ test("an unconfigured cleanup warns once per broken setup, and again once it was
   }
 });
 
-test("signed out of OpenWhispr Cloud, the cleanup notice says so", async () => {
+test("signed out of TalkDraft Cloud, the cleanup notice says so", async () => {
   const { cleanupUnconfiguredNotice } = await load();
   const cloud = {
     useCleanupModel: true,

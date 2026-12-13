@@ -425,7 +425,7 @@ test("the Local card quotes the space its setup needs and offers no warning", as
   );
   assert.ok(
     markup.indexOf("setupChoice.cloud.title") < markup.indexOf("setupChoice.local.title"),
-    "OpenWhispr Cloud renders first so users read the recommended option before Local"
+    "TalkDraft Cloud renders first so users read the recommended option before Local"
   );
   assert.match(markup, /setupChoice\.cloud\.features\.assistant/);
   assert.match(markup, /setupChoice\.local\.tradeoffs\.assistant/);

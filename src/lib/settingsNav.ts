@@ -1,3 +1,4 @@
+import { CLOUD_UNAVAILABLE } from "../config/constants";
 import {
   PLANS_BILLING_TARGET,
   PLANS_BILLING_WORKSPACE_PREFIX,
@@ -106,11 +107,12 @@ export function buildSettingsNav({
       ];
 
   return [
-    { id: "account", group: "account" },
+    // Profile is only sign-in and account data.
+    ...(CLOUD_UNAVAILABLE ? [] : [{ id: "account", group: "account" } as const]),
     { id: "general", group: "account" },
     { id: "toneStyle", group: "account" },
     { id: "hotkeys", group: "account" },
-    ...(isSignedIn ? [] : [{ id: "plansBilling", group: "account" } as const]),
+    ...(isSignedIn || CLOUD_UNAVAILABLE ? [] : [{ id: "plansBilling", group: "account" } as const]),
     ...workspace,
     { id: "speechToText", group: "aiModels" },
     { id: "llms", group: "aiModels" },
@@ -132,9 +134,10 @@ export function resolveSettingsSection(
   requested: string | undefined,
   available: SettingsNavEntry[]
 ): SettingsSectionType {
-  if (!requested) return "account";
+  const first = available[0]?.id ?? "account";
+  if (!requested) return first;
   if (isPlansBillingTarget(requested)) {
-    return available.some((entry) => entry.id === "plansBilling") ? "plansBilling" : "account";
+    return available.some((entry) => entry.id === "plansBilling") ? "plansBilling" : first;
   }
   const section = SECTION_ALIASES[requested] ?? requested;
   if (available.some((entry) => entry.id === section)) return section as SettingsSectionType;
@@ -146,7 +149,7 @@ export function resolveSettingsSection(
   ) {
     return "workspaceGeneral";
   }
-  return "account";
+  return first;
 }
 
 export type WorkspacePlanSection = `plansBilling:workspace:${string}`;

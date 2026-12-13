@@ -102,7 +102,7 @@ function stubStreamingManager(createManager, overrides = {}) {
   });
 }
 
-test("warmed OpenWhispr Cloud Gemini opens Live Transcript immediately on recording start before WebSocket connect resolves, and buffers opening PCM frames", async (t) => {
+test("warmed TalkDraft Cloud Gemini opens Live Transcript immediately on recording start before WebSocket connect resolves, and buffers opening PCM frames", async (t) => {
   const frameSender = { current: null };
   const { window, createManager } = await loadAudioManager(t, {
     cachePrefix: "openwhispr-streaming-preview-startup-warm-",

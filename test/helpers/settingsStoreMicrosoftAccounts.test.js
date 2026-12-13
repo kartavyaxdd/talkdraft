@@ -14,7 +14,7 @@ async function startSettings(
       gcalAccounts: JSON.stringify(SAVED_ACCOUNTS),
       // Already holds the agent name, so startup writes no dictionary and
       // starts no cloud sync that would outlive the test's module server.
-      customDictionary: '["OpenWhispr"]',
+      customDictionary: '["TalkDraft"]',
     },
     window: {
       addEventListener(type, listener) {

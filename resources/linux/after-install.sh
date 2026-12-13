@@ -1,5 +1,5 @@
 #!/bin/bash
-# Post-install script for OpenWhispr (deb/rpm)
+# Post-install script for TalkDraft (deb/rpm)
 # Sets up chrome-sandbox permissions and ydotool daemon prerequisites.
 # Best-effort: nothing here may fail the package install.
 

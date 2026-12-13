@@ -1,4 +1,5 @@
 import { ASSEMBLYAI_DICTATION_MODEL, resolveByokModel } from "../helpers/transcriptionRoute";
+import { CLOUD_UNAVAILABLE } from "../config/constants";
 import { useRegistryVersion } from "./useRegistryVersion";
 import { useCallback, useMemo, useRef } from "react";
 import { getAuthRequestContextSnapshot, hasUsableCredential } from "../lib/authRequestContext";
@@ -188,7 +189,9 @@ export function usePolicyModeOptions<T extends { id: InferenceMode; disabled?: b
   }
 ): PolicyModeOptions<T> {
   const snapshot = usePolicySnapshot();
-  const modes = filterModeOptionsByPolicy(options, scope, snapshot, providerCatalog);
+  const modes = filterModeOptionsByPolicy(options, scope, snapshot, providerCatalog).filter(
+    (option) => !CLOUD_UNAVAILABLE || option.id !== "openwhispr"
+  );
   const selectionIsVisible = modes.some((option) => option.id === selectedMode && !option.disabled);
   const preservesRawSelection = snapshot.status === "idle" || snapshot.status === "unmanaged";
   return {

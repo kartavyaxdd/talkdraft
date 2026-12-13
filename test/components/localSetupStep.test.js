@@ -351,7 +351,7 @@ test("idle M5 English shows three rows, both switches on, Download models", asyn
     assert.ok(text.includes(piece), `card shows ${piece}`);
   }
   assert.ok(!text.includes("English"), "card does not repeat the full language list");
-  assert.ok(s.useCloudButton(), "Use OpenWhispr Cloud instead escape hatch renders");
+  assert.ok(s.useCloudButton(), "Use TalkDraft Cloud instead escape hatch renders");
   await s.click(s.useCloudButton());
   assert.equal(s.usedCloud.length, 1);
   await s.rerender({ ...s.plan, cloudAllowed: false });

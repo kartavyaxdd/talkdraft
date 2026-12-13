@@ -327,7 +327,7 @@
         "titleLineOne": "試試你的",
         "titleLineTwo": "第一次語音輸入",
         "description": "按 {{hotkey}} 開始說話，TalkDraft 會把你的語音轉成文字。",
-        "founder": "你好，我是創辦人 Gabe。感謝你試用 OpenWhispr！",
+        "founder": "你好！感謝你試用 TalkDraft。",
         "prompt": "點一下下面的輸入框，按下快速鍵，然後告訴我：你希望 TalkDraft 為你做些什麼？",
         "placeholder": "點一下這裡，然後按下快速鍵。TalkDraft 可以在任何文字框中輸入。"
       },
@@ -410,7 +410,7 @@
           "description": "你的工作區政策不允許完整設定轉錄與 AI。請聯絡管理員。"
         },
         "cloud": {
-          "title": "OpenWhispr Cloud",
+          "title": "TalkDraft Cloud",
           "description": "我們最快、最準確的語音轉寫體驗。",
           "continue": "免費繼續",
           "signIn": "免費登入",
@@ -447,7 +447,7 @@
             "device": "音訊 100% 留在本機電腦，完全私密",
             "offline": "設定完成後隨時隨地離線可用",
             "free": "業界領先的本機模型，100% 免費",
-            "flagshipModels": "包含 OpenWhispr Ribbon 1、Cohere Transcribe 2 等"
+            "flagshipModels": "包含 TalkDraft Ribbon 1、Cohere Transcribe 2 等"
           },
           "tradeoffs": {
             "space": "至少需要 {{minimumSpace}} GB 磁碟空間",
@@ -578,7 +578,7 @@
           "downloading": "正在下載",
           "proceed": "繼續",
           "noSpace": "可用空間不足",
-          "useCloud": "改用 OpenWhispr Cloud"
+          "useCloud": "改用 TalkDraft Cloud"
         },
         "retry": "重試",
         "retryRow": "重試{{row}}",
@@ -650,7 +650,7 @@
       "textareaPlaceholder": "點擊這裡，然後使用快捷鍵開始語音輸入..."
     },
     "connectivity": {
-      "title": "無法從此網路連線到 OpenWhispr Cloud",
+      "title": "無法從此網路連線到 TalkDraft Cloud",
       "body": "{{cause}} 你可以切換到本機引擎，或繼續並稍後再試。",
       "useLocal": "使用本機引擎",
       "continue": "仍然繼續"
@@ -700,7 +700,7 @@
     },
     "finish": {
       "title": "一切就緒",
-      "cloudDescription": "你正在使用 OpenWhispr Cloud — 快速、準確、零資料保留，每週免費 2,000 字。希望一切都在裝置上？可在「設定」中切換到本機處理。",
+      "cloudDescription": "你正在使用 TalkDraft Cloud — 快速、準確、零資料保留，每週免費 2,000 字。希望一切都在裝置上？可在「設定」中切換到本機處理。",
       "localDescription": "你已設定本機處理或自備金鑰。可隨時在「設定」中調整音訊處理方式。",
       "cleanupNote": "AI 文字清理使用合理的預設值，可隨時在「設定」中調整。",
       "openSettings": "開啟設定",
@@ -750,7 +750,7 @@
   "streaming": {
     "errors": {
       "cloudUnreachable": {
-        "title": "無法連線到 OpenWhispr Cloud",
+        "title": "無法連線到 TalkDraft Cloud",
         "generic": "網路請求失敗，請檢查你的連線。",
         "dnsBlocked": "DNS 無法解析 openwhispr.com — 廣告封鎖器或過濾器可能阻擋了它。",
         "refused": "連線被拒絕 — 可能是防火牆或 VPN。",
@@ -881,7 +881,7 @@
     },
     "cloudNudge": {
       "title": "你已登入",
-      "description": "聽寫仍在使用你自己的設定。你可以隨時切換至 OpenWhispr Cloud。",
+      "description": "聽寫仍在使用你自己的設定。你可以隨時切換至 TalkDraft Cloud。",
       "action": "開啟設定"
     }
   },
@@ -1102,7 +1102,7 @@
   },
   "hooks": {
     "audioRecording": {
-      "cleanupSignedOut": "AI 清理使用 OpenWhispr Cloud，但你尚未登入。",
+      "cleanupSignedOut": "AI 清理使用 TalkDraft Cloud，但你尚未登入。",
       "cleanupUnconfigured": "已開啟 AI 清理，但尚未設定清理模型。",
       "errorTitles": {
         "sessionExpired": "工作階段已過期",
@@ -1159,7 +1159,7 @@
         "description": "部分錄音內容無法轉錄。"
       },
       "errorDescriptions": {
-        "sessionExpired": "OpenWhispr Cloud 工作階段無法使用。請至「設定」重新登入。",
+        "sessionExpired": "TalkDraft Cloud 工作階段無法使用。請至「設定」重新登入。",
         "offline": "你目前離線。雲端轉錄需要網際網路連線。",
         "dailyLimitReached": "已達今日的轉錄上限。請明天再試或升級你的方案。",
         "cloudLimitReachedSaved": "你的錄音已儲存在歷史記錄中。升級即可轉錄。",
@@ -1721,7 +1721,7 @@
       "none": "無",
       "outputLabel": "輸出",
       "processing": "處理中...",
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "TalkDraft Cloud",
       "providerLabel": "供應商",
       "run": "執行測試",
       "customEndpoint": "自訂端點",
@@ -1855,7 +1855,7 @@
       "title": "帳號",
       "toasts": {
         "approachingLimit": {
-          "description": "本週已使用 {{used}} / {{limit}} 個 OpenWhispr Cloud 字。升級至 Pro 即可無限使用。",
+          "description": "本週已使用 {{used}} / {{limit}} 個 TalkDraft Cloud 字。升級至 Pro 即可無限使用。",
           "title": "即將達到雲端字數上限"
         }
       },
@@ -1985,7 +1985,7 @@
       "enableTextCleanup": "啟用文字整理",
       "enableTextCleanupDescription": "AI 移除語助詞，修正文法和標點",
       "modes": {
-        "openwhispr": "OpenWhispr Cloud",
+        "openwhispr": "TalkDraft Cloud",
         "providers": "自備金鑰",
         "local": "本機",
         "selfHosted": "自架主機",
@@ -1996,13 +1996,13 @@
         "enterprise": "企業級",
         "enterpriseDesc": "使用你組織的雲端帳號（AWS、Azure、GCP）。"
       },
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "TalkDraft Cloud",
       "openwhisprCloudDescription": "準確可靠，無需設定。",
       "title": "AI 文字增強",
       "toasts": {
         "switchedCloud": {
-          "description": "文字增強將使用 OpenWhispr 雲端服務。",
-          "title": "已切換至 OpenWhispr Cloud"
+          "description": "文字增強將使用 TalkDraft 雲端服務。",
+          "title": "已切換至 TalkDraft Cloud"
         },
         "switchedCustom": {
           "description": "設定你自己的供應商和 API Key。",
@@ -2372,7 +2372,7 @@
       "usageAnalytics": "使用分析",
       "usageAnalyticsDescription": "分享匿名的效能指標，協助我們改善 TalkDraft。我們絕不會傳送轉錄內容——只有計時和錯誤資料。",
       "modelListUpdates": "模型清單更新",
-      "modelListUpdatesDescription": "每 15 分鐘檢查 GitHub 上 OpenWhispr 的公開模型清單，取得新增和已停用的模型。變更會在重新啟動後完全生效。",
+      "modelListUpdatesDescription": "每 15 分鐘檢查 GitHub 上的公開模型清單，取得新增和已停用的模型。變更會在重新啟動後完全生效。",
       "dataRetention": "資料保留",
       "dataRetentionDescription": "將轉錄和音訊本地儲存至歷史記錄。停用後，轉錄內容會被貼上但不會被儲存。",
       "transcriptRetention": "轉錄保留",
@@ -2430,7 +2430,7 @@
       "customSetupDescription": "使用你自己的供應商和 API Key。",
       "description": "選擇 TalkDraft 轉錄語音的方式",
       "modes": {
-        "openwhispr": "OpenWhispr Cloud",
+        "openwhispr": "TalkDraft Cloud",
         "providers": "雲端供應商",
         "local": "本機",
         "selfHosted": "自架主機",
@@ -2441,13 +2441,13 @@
         "enterprise": "企業雲端",
         "enterpriseDesc": "音訊會傳送到貴組織自己的雲端。"
       },
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "TalkDraft Cloud",
       "openwhisprCloudDescription": "準確可靠，無需設定。",
       "title": "語音轉文字",
       "toasts": {
         "switchedCloud": {
-          "description": "轉錄將使用 OpenWhispr 雲端服務。",
-          "title": "已切換至 OpenWhispr Cloud"
+          "description": "轉錄將使用 TalkDraft 雲端服務。",
+          "title": "已切換至 TalkDraft Cloud"
         },
         "switchedCustom": {
           "description": "設定你自己的供應商和 API Key。",
@@ -2534,7 +2534,7 @@
         }
       },
       "meetingEnterpriseOnly": "貴組織僅允許企業雲端轉錄，尚不支援會議錄音。",
-      "meetingCloudSignedOut": "未登入時，無法使用 OpenWhispr Cloud 開始筆記錄音。請在上方選擇其他引擎。"
+      "meetingCloudSignedOut": "未登入時，無法使用 TalkDraft Cloud 開始筆記錄音。請在上方選擇其他引擎。"
     },
     "intelligence": {
       "gpuDevice": {
@@ -3540,7 +3540,7 @@
         "planLine": {
           "seatPrice": "每席每月 {{price}}",
           "customPricing": "客製化定價",
-          "invoicedByOpenWhispr": "由 OpenWhispr 開立發票",
+          "invoicedByOpenWhispr": "由 TalkDraft 開立發票",
           "paidBy": "由 {{workspace}} 付費",
           "personalApplies": "適用您的個人方案"
         },
@@ -3617,7 +3617,7 @@
           "yourRole": "您的角色",
           "yourSeat": "您的席位",
           "managedBy": "管理者",
-          "invoicedByOpenWhispr": "由 OpenWhispr 開立發票",
+          "invoicedByOpenWhispr": "由 TalkDraft 開立發票",
           "paidSeat": "付費席位",
           "noPaidSeat": "無付費席位"
         }
@@ -3695,7 +3695,7 @@
         "nemotron_3_5_asr_streaming_0_6b": "NVIDIA Nemotron 多語言串流語音辨識，自動語言偵測（15 種語言）",
         "orukeet": "針對多語言語音辨識微調的 Parakeet",
         "parakeet_tdt_110m_en": "適用於低階裝置的輕量英語 ASR，含標點",
-        "ribbon_1": "OpenWhispr 快速 25 種語言語音模型，專為聽寫與口述程式碼訓練"
+        "ribbon_1": "快速 25 種語言語音模型，專為聽寫與口述程式碼訓練"
       },
       "whisper": {
         "tiny": "最快速，品質較低",
@@ -3887,9 +3887,9 @@
         "mistral_ministral_3_8b_instruct_2512_q4_k_m": "無思考過程的快速模型，適用於清理與工具呼叫",
         "mistral_ministral_3_3b_instruct_2512_q4_k_m": "小巧快速，適合聽寫文字清理",
         "gemma_gemma_4_12b_it_qat_q4_0": "Google 官方 QAT 建置，最適合 16 GB 裝置",
-        "openwhispr_text_edit_0_8b_v1_q8_0": "OpenWhispr 最快的清理模型，專為聽寫訓練",
-        "openwhispr_text_edit_2b_v1_q4_k_m": "OpenWhispr 均衡的清理模型，專為聽寫訓練",
-        "openwhispr_text_edit_4b_v1_q4_k_m": "OpenWhispr 最準確的清理模型，專為聽寫訓練"
+        "openwhispr_text_edit_0_8b_v1_q8_0": "最快的清理模型，專為聽寫訓練",
+        "openwhispr_text_edit_2b_v1_q4_k_m": "均衡的清理模型，專為聽寫訓練",
+        "openwhispr_text_edit_4b_v1_q4_k_m": "最準確的清理模型，專為聽寫訓練"
       },
       "diarization": {
         "segmentation": "用於說話者分離的語音邊界偵測",
@@ -4403,7 +4403,7 @@
       "newFolder": "新增資料夾",
       "folderName": "資料夾名稱",
       "create": "建立",
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "TalkDraft Cloud",
       "custom": "自訂",
       "selectFolder": "選擇資料夾",
       "transcriptionFailed": "轉錄失敗",
@@ -4415,15 +4415,15 @@
       "fileTooLarge": "此檔案超過 500 MB 的大小限制。",
       "largeFileNote": "大型檔案將被分割並平行轉錄。",
       "chunkProgress": "正在轉錄第 {{completed}} 部分，共 {{total}} 部分...",
-      "paidPlanRequired": "超過 25 MB 的檔案需要付費方案才能使用雲端轉錄。大型檔案透過 OpenWhispr Cloud 處理，確保可靠、高品質的結果。",
+      "paidPlanRequired": "超過 25 MB 的檔案需要付費方案才能使用雲端轉錄。大型檔案透過 TalkDraft Cloud 處理，確保可靠、高品質的結果。",
       "byokTooLarge": "第三方 API 金鑰僅支援 {{size}} MB 以內的檔案。",
-      "byokTooLargeDetail": "超過 {{size}} MB 的檔案由 OpenWhispr Cloud 負責分割、平行處理和重組——無需依賴第三方服務限制，即可獲得可靠的結果。",
-      "byokTooLargeNeedsAccount": "建立帳戶並升級至付費方案，即可使用 OpenWhispr Cloud 轉錄更大的檔案。",
-      "byokTooLargeNeedsUpgrade": "升級至付費方案，即可使用 OpenWhispr Cloud 轉錄更大的檔案。",
-      "switchToCloudForLargeFiles": "切換到 OpenWhispr Cloud 來轉錄此檔案。",
+      "byokTooLargeDetail": "超過 {{size}} MB 的檔案由 TalkDraft Cloud 負責分割、平行處理和重組——無需依賴第三方服務限制，即可獲得可靠的結果。",
+      "byokTooLargeNeedsAccount": "建立帳戶並升級至付費方案，即可使用 TalkDraft Cloud 轉錄更大的檔案。",
+      "byokTooLargeNeedsUpgrade": "升級至付費方案，即可使用 TalkDraft Cloud 轉錄更大的檔案。",
+      "switchToCloudForLargeFiles": "切換到 TalkDraft Cloud 來轉錄此檔案。",
       "createAccount": "建立帳戶",
       "upgrade": "升級",
-      "switchToCloud": "OpenWhispr Cloud",
+      "switchToCloud": "TalkDraft Cloud",
       "orDivider": "或",
       "urlPlaceholder": "貼上 YouTube 或音訊 URL",
       "urlDownloading": "正在下載音訊...",
@@ -4475,7 +4475,7 @@
         "dictation": "已安裝並用於聽寫。往後的筆記錄音將使用這個模型。",
         "local": "已安裝。往後的筆記錄音將使用這個模型。",
         "cloud": "這次錄音使用雲端轉錄",
-        "cloudDisclosure": "這次錄音的音訊將傳送至 OpenWhispr 進行轉錄。",
+        "cloudDisclosure": "這次錄音的音訊將傳送至 TalkDraft 進行轉錄。",
         "download": "下載本機模型",
         "choose": "選擇轉錄方式"
       },
@@ -7048,7 +7048,7 @@
         "invitationActions": "邀請操作",
         "resendSent": "邀請已傳送",
         "resendThrottled": "邀請剛剛已傳送，請一分鐘後再試。",
-        "syncPrompt": "分享後，這則筆記會在你的 OpenWhispr 雲端保留一份副本。在你選擇分享對象之前，只有你能看到它。",
+        "syncPrompt": "分享後，這則筆記會在你的 TalkDraft 雲端保留一份副本。在你選擇分享對象之前，只有你能看到它。",
         "syncAndShare": "同步筆記",
         "visibility": {
           "label": "可見性",

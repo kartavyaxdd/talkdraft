@@ -78,10 +78,10 @@ export function DownloadProgressBar({
         style={{ height: 4 }}
       >
         {indeterminate ? (
-          <div className="h-full w-1/3 rounded-full bg-brand-solid shadow-[0_0_8px_oklch(0.62_0.22_260/0.4)] animate-[indeterminate_1.5s_ease-in-out_infinite]" />
+          <div className="h-full w-1/3 rounded-full bg-brand-solid shadow-[0_0_8px_oklch(0.62_0.12_141/0.4)] animate-[indeterminate_1.5s_ease-in-out_infinite]" />
         ) : (
           <div
-            className={`${isInstalling ? "animate-pulse" : ""} bg-brand-solid shadow-[0_0_8px_oklch(0.62_0.22_260/0.4)]`}
+            className={`${isInstalling ? "animate-pulse" : ""} bg-brand-solid shadow-[0_0_8px_oklch(0.62_0.12_141/0.4)]`}
             style={{
               height: "100%",
               width: `${isInstalling ? 100 : Math.min(percentage, 100)}%`,

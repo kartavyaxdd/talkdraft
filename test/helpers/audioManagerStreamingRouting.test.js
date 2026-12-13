@@ -144,7 +144,7 @@ test("deepgram/assemblyai byok stream on the key alone, never on the batch path"
   }
 });
 
-test("managed OpenWhispr Cloud still respects its batch configuration", async (t) => {
+test("managed TalkDraft Cloud still respects its batch configuration", async (t) => {
   const manager = await loadManager(t);
   manager.sttConfig = { dictation: { mode: "batch" } };
   setSettings({
@@ -183,7 +183,7 @@ test("after Cloud onboarding, dictation follows the server's streaming configura
   assert.equal(
     manager.shouldUseStreaming(),
     true,
-    "leftover BYOK ElevenLabs selection must not disable OpenWhispr Cloud streaming"
+    "leftover BYOK ElevenLabs selection must not disable TalkDraft Cloud streaming"
   );
   assert.equal(manager.getStreamingProviderName(), "openai-realtime");
 });

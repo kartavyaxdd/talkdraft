@@ -121,7 +121,7 @@ test("Whisper shows one tab banner with no provider buttons when no local model 
   assert.equal(base.card.textContent.includes("Doesn't support"), false);
 });
 
-test("banner ranks compatible providers as OpenWhispr -> Oruk -> NVIDIA -> OpenAI -> Cohere and caps at 2 buttons", async (t) => {
+test("banner ranks compatible providers as TalkDraft -> Oruk -> NVIDIA -> OpenAI -> Cohere and caps at 2 buttons", async (t) => {
   const { container } = await mountPicker(t, {
     settings: { preferredLanguage: "ru", spokenLanguages: [] },
     pickerProps: {
@@ -140,7 +140,7 @@ test("banner ranks compatible providers as OpenWhispr -> Oruk -> NVIDIA -> OpenA
   assert.ok(banner);
   assert.deepEqual(
     [...banner.querySelectorAll("button")].map((b) => b.textContent),
-    ["Try OpenWhispr", "Try Oruk"]
+    ["Try TalkDraft", "Try Oruk"]
   );
 });
 

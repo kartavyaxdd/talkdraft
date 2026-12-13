@@ -115,8 +115,8 @@ export default function LeaderboardShareDialog({
           <DialogDescription>{t("insights.leaderboard.shareDescription")}</DialogDescription>
         </DialogHeader>
 
-        <div className="rounded-xl bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-900 p-5 text-white">
-          <p className="text-[10px] font-semibold tracking-[0.18em] text-indigo-200">
+        <div className="rounded-xl bg-gradient-to-br from-[#14231d] via-[#233c39] to-[#2f7668] p-5 text-white">
+          <p className="text-[10px] font-semibold tracking-[0.18em] text-[#d6edb5]">
             {`TalkDraft ${t("insights.leaderboard.title")}`.toLocaleUpperCase(i18n.language)}
           </p>
           <p className="mt-1 text-xs text-slate-300">

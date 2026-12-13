@@ -154,7 +154,7 @@ test("the Dictionary says when OpenRouter won't pass its words on", async (t) =>
   assert.deepEqual(
     await notices({ ...OPENROUTER_TAB, cloudTranscriptionMode: "openwhispr" }),
     [],
-    "OpenWhispr Cloud"
+    "TalkDraft Cloud"
   );
   assert.deepEqual(await notices({ ...OPENROUTER_TAB, useLocalWhisper: true }), [], "local model");
 

@@ -538,7 +538,7 @@ test("a cloud upload that never reaches the server comes back worded, not as net
   assert.equal(unreachable.success, false);
   assert.equal(unreachable.code, "PROVIDER_UNREACHABLE");
   assert.equal(unreachable.messageKey, "providerErrors.unreachable");
-  assert.deepEqual(unreachable.messageParams, { provider: "OpenWhispr" });
+  assert.deepEqual(unreachable.messageParams, { provider: "TalkDraft" });
 
   // An answer from the server keeps its own message and status.
   backendResponse = async () =>

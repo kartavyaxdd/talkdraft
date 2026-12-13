@@ -146,18 +146,38 @@
   box-shadow: none;
 }
 
-/* The SVG geometry itself moves between identities: the listening ring opens
-   into the leaf contour, while its bars bend into the leaf spine and spark. */
+/* One box, two marks: the TalkDraft wave and the Agent leaf cross-fade in place. */
 .voice-identity-svg {
   color: inherit;
 }
 
-.voice-identity-icon[data-agent-mode="true"] .voice-identity-svg {
-  color: var(--color-accent-solid);
+.voice-identity-brand,
+.voice-identity-final-agent {
+  transition: opacity 240ms ease-in-out;
+}
+
+.voice-identity-brand {
+  color: var(--color-brand-text);
 }
 
 .voice-identity-final-agent {
-  color: var(--color-accent-solid);
+  color: var(--color-accent-text);
+  opacity: 0;
+}
+
+.voice-identity-icon[data-agent-mode="true"] .voice-identity-brand {
+  opacity: 0;
+}
+
+.voice-identity-icon[data-agent-mode="true"] .voice-identity-final-agent {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-identity-brand,
+  .voice-identity-final-agent {
+    transition: none;
+  }
 }
 
 .voice-pill-control[data-agent-beam-active="true"] {
@@ -233,10 +253,10 @@
 }
 
 .processing-signal-glow {
-  --signal-bright: #38bdf8;
-  --signal-core: #2563eb;
-  --signal-deep: #6366f1;
-  --signal-head: #eaf6ff;
+  --signal-bright: #b9e48a;
+  --signal-core: #4c8b43;
+  --signal-deep: #2f7668;
+  --signal-head: #f3fbe6;
   --signal-halo-opacity: 0.8;
   --signal-comet-opacity: 0.95;
   position: absolute;
@@ -247,12 +267,12 @@
   transition: opacity 220ms ease-out;
 }
 
-/* Agent Mode keeps the identical glow in its purple identity. */
+/* Agent Mode keeps the identical glow in its teal identity. */
 .processing-signal-glow[data-agent="true"] {
-  --signal-bright: #a78bfa;
+  --signal-bright: #7fd3c0;
   --signal-core: var(--color-accent-solid);
-  --signal-deep: #7c3aed;
-  --signal-head: #f2edff;
+  --signal-deep: #1f5a50;
+  --signal-head: #e6f8f3;
 }
 
 :root:not(.dark) .processing-signal-glow {

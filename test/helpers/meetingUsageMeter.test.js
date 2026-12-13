@@ -96,7 +96,7 @@ test("a stop under the limit or on an unlimited plan says nothing", async (t) =>
   }
 });
 
-test("only Note Recording on OpenWhispr Cloud is metered", () => {
+test("only Note Recording on TalkDraft Cloud is metered", () => {
   assert.equal(isCloudMeteredMeeting({ mode: "openwhispr", provider: "openai-realtime" }), true);
   for (const options of [
     { mode: "byok", provider: "deepgram-realtime" },

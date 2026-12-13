@@ -40,7 +40,7 @@ test("analytics counts raw whitespace-delimited spoken words", () => {
 test("analytics segments Chinese and Japanese speech without requiring spaces", () => {
   assert.equal(countSpokenWords("今天我们测试语音输入"), 5);
   assert.equal(countSpokenWords("今日は良い天気です"), 5);
-  assert.equal(countSpokenWords("OpenWhisprで音声入力を試します"), 7);
+  assert.equal(countSpokenWords("TalkDraftで音声入力を試します"), 7);
 });
 
 // The same fixture is asserted against the API's countAnalyticsWords and the
@@ -52,7 +52,7 @@ test("analytics counts the word fixture the API and the mobile app share", () =>
     ["我今天很高兴", 4],
     ["東京タワーに行きました。", 5],
     ["안녕하세요 반갑습니다", 2],
-    ["OpenWhispr 很好用", 3],
+    ["TalkDraft 很好用", 3],
     ["   ", 0],
   ]) {
     assert.equal(countSpokenWords(text), words, text);

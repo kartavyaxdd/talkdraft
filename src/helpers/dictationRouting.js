@@ -206,7 +206,7 @@ export function cleanupUnconfiguredNotice(shownKey, { skipped, cleanupReachable,
   if (setupKey === shownKey) return { forget: false, notice: null };
   const [message, messageKey] = signedOut
     ? [
-        "AI cleanup uses OpenWhispr Cloud, but you're signed out.",
+        "AI cleanup uses TalkDraft Cloud, but you're signed out.",
         "hooks.audioRecording.cleanupSignedOut",
       ]
     : policyBlocked

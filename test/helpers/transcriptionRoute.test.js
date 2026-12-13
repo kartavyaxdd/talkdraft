@@ -607,7 +607,7 @@ test("every other provider leaves out a language only Sarvam transcribes", async
   assert.equal(corti.language, "en");
 });
 
-test("gpt-transcribe and OpenWhispr Cloud leave out languages only Sarvam transcribes", async () => {
+test("gpt-transcribe and TalkDraft Cloud leave out languages only Sarvam transcribes", async () => {
   const { getCloudTranscriptionLanguageHint } = await import("../../src/utils/languageSupport.ts");
   for (const [preferredLanguage, expected] of [
     ["brx", undefined],

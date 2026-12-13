@@ -18,7 +18,7 @@ const savedLogin = {
   getMicrosoftTokensByEmail: () => ({}),
 };
 
-test("a calendar connect that finishes under another OpenWhispr account saves nothing", async () => {
+test("a calendar connect that finishes under another TalkDraft account saves nothing", async () => {
   for (const provider of ["google", "microsoft"]) {
     const file = require.resolve(`../../src/helpers/${provider}CalendarOAuth`);
     let flow;

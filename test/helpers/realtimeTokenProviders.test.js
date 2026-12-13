@@ -196,7 +196,7 @@ test("gemini byok duplicates the raw key; cloud mints one token per stream", asy
     purpose: "dictation",
     gatewayVersion: 1,
     language: "nl",
-    cleanupOptions: { language: "nl", customDictionary: ["OpenWhispr"] },
+    cleanupOptions: { language: "nl", customDictionary: ["TalkDraft"] },
   });
   assert.deepEqual(gwSession, {
     token: "gw-jwt",
@@ -211,7 +211,7 @@ test("gemini byok duplicates the raw key; cloud mints one token per stream", asy
     gatewayVersion: 1,
     language: "nl",
     cleanup: true,
-    cleanupOptions: { language: "nl", customDictionary: ["OpenWhispr"] },
+    cleanupOptions: { language: "nl", customDictionary: ["TalkDraft"] },
   });
 });
 
@@ -545,7 +545,7 @@ test("elevenlabs uses the saved key for both streams and fails without one", asy
     ),
     ["xi-key", "xi-key"]
   );
-  assert.equal(minted, 0, "OpenWhispr Cloud never mints for ElevenLabs");
+  assert.equal(minted, 0, "TalkDraft Cloud never mints for ElevenLabs");
 
   await assert.rejects(
     fetchRealtimeTokenForProvider(

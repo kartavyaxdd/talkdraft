@@ -82,4 +82,5 @@ Found a bug or have an idea? [Open an issue](https://github.com/kartavyaxdd/talk
 ## License
 
 [MIT](LICENSE). TalkDraft is based on [OpenWhispr](https://github.com/OpenWhispr/openwhispr)
-(© 2024 OpenWhispr Team) and is not affiliated with it.
+(© 2024 OpenWhispr Team) and is not affiliated with it. The Ribbon 1 speech model and the Text Edit
+cleanup models are also OpenWhispr's.

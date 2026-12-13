@@ -1940,7 +1940,7 @@ registerSecretGetter("selfHostedSttHeaders", "selfHostedSttHeaders");
 export const MAX_TRANSLATION_TARGETS = 5;
 
 export const useSettingsStore = create<SettingsState>()((set, get) => ({
-  agentName: readString("agentName", "OpenWhispr").trim() || "OpenWhispr",
+  agentName: readString("agentName", "TalkDraft").trim() || "TalkDraft",
   uiLanguage: "en",
   useLocalWhisper: readBoolean("useLocalWhisper", false),
   whisperModel: readString("whisperModel", "base"),

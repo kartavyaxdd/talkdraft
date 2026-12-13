@@ -44,7 +44,11 @@ export const Toggle = ({
     >
       <span
         className={`inline-block transform rounded-full transition-transform duration-150 ${thumbSize} ${
-          disabled ? "bg-text-secondary/50" : "bg-text-on-solid shadow-sm"
+          disabled
+            ? "bg-text-secondary/50"
+            : checked
+              ? "bg-text-on-solid shadow-sm"
+              : "bg-white shadow-sm"
         }`}
       />
     </button>

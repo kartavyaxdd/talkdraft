@@ -840,7 +840,7 @@ test("retry: a queued completion does not broadcast to the next account", async 
   );
 });
 
-test("retry: no speech from OpenWhispr Cloud is translated like a local engine's", async (t) => {
+test("retry: no speech from TalkDraft Cloud is translated like a local engine's", async (t) => {
   const result = await withCloudResponse(
     t,
     () => ({
@@ -855,7 +855,7 @@ test("retry: no speech from OpenWhispr Cloud is translated like a local engine's
   assert.equal(textUpdates.length, 0);
 });
 
-test("retry: OpenWhispr Cloud out of reach is worded, not shown as net::ERR_*", async (t) => {
+test("retry: TalkDraft Cloud out of reach is worded, not shown as net::ERR_*", async (t) => {
   const result = await withCloudResponse(
     t,
     () => {
@@ -866,7 +866,7 @@ test("retry: OpenWhispr Cloud out of reach is worded, not shown as net::ERR_*", 
   assert.equal(result.success, false);
   assert.equal(result.code, "PROVIDER_UNREACHABLE");
   assert.equal(result.messageKey, "providerErrors.unreachable");
-  assert.deepEqual(result.messageParams, { provider: "OpenWhispr" });
+  assert.deepEqual(result.messageParams, { provider: "TalkDraft" });
   assert.equal(textUpdates.length, 0);
 });
 
@@ -958,7 +958,7 @@ test("ElevenLabs dictation cancellation stops only the sender's request before a
   const sender = { id: 17 };
   const pending = handlers.get("proxy-elevenlabs-transcription")(
     { sender },
-    { audioBuffer: new ArrayBuffer(4), keyterms: ["OpenWhispr"] }
+    { audioBuffer: new ArrayBuffer(4), keyterms: ["TalkDraft"] }
   );
   await until(() => fetches.length === 1);
   const { signal } = fetches[0].init;
@@ -1027,7 +1027,7 @@ test("retry: a chunked cloud retry that lost a chunk saves the rest and returns 
   assert.match(textUpdates[0].text, /part/);
 });
 
-test("retry: a long recording whose pieces never reach OpenWhispr Cloud is worded", async (t) => {
+test("retry: a long recording whose pieces never reach TalkDraft Cloud is worded", async (t) => {
   const result = await withCloudResponse(
     t,
     () => {
@@ -1038,7 +1038,7 @@ test("retry: a long recording whose pieces never reach OpenWhispr Cloud is worde
   assert.equal(result.success, false);
   assert.equal(result.code, "PROVIDER_UNREACHABLE");
   assert.equal(result.messageKey, "providerErrors.unreachable");
-  assert.deepEqual(result.messageParams, { provider: "OpenWhispr" });
+  assert.deepEqual(result.messageParams, { provider: "TalkDraft" });
   assert.equal(textUpdates.length, 0);
 });
 
@@ -1337,7 +1337,7 @@ test("Sarvam uploads and history retries use the selected output mode for each o
     provider: "sarvam",
     model: "saaras:v4",
     sarvamMode: "codemix",
-    keyterms: ["OpenWhispr"],
+    keyterms: ["TalkDraft"],
     language: "hi",
     transcriptionMode: "providers",
   };
@@ -1355,7 +1355,7 @@ test("Sarvam uploads and history retries use the selected output mode for each o
     transcriptionMode: "providers",
     sarvamMode: "verbatim",
     preferredLanguage: "ta",
-    keyterms: ["OpenWhispr"],
+    keyterms: ["TalkDraft"],
   });
   assert.equal(upload.text, "कल meeting है");
   assert.equal(draft.success, true);
@@ -1368,8 +1368,8 @@ test("Sarvam uploads and history retries use the selected output mode for each o
   const fields = ({ init: { body } }) =>
     ["model", "mode", "language_code", "keyterms"].map((field) => body.get(field));
   assert.deepEqual(fetches.map(fields), [
-    ["saaras:v4", "codemix", null, '["OpenWhispr"]'],
-    ["saaras:v4", "codemix", "hi-IN", '["OpenWhispr"]'],
+    ["saaras:v4", "codemix", null, '["TalkDraft"]'],
+    ["saaras:v4", "codemix", "hi-IN", '["TalkDraft"]'],
     ["saaras:v3", "verbatim", "ta-IN", null],
   ]);
 });

@@ -274,7 +274,7 @@ test("Agent Mode uses the supplied mark, a purple perimeter glow, and a neutral 
     agentMode: true,
   });
   const normalRecording = await renderPill("recording", true);
-  const { AGENT_MODE_PATH } = await import("../../src/components/dictation/voiceIdentityMorph.ts");
+  const { AGENT_MODE_PATH } = await import("../../src/components/dictation/VoiceIdentityIcon.tsx");
   const styles = readDictationStyles();
 
   assert.match(AGENT_MODE_PATH, /^M6\.14226 /);
@@ -313,34 +313,15 @@ test("Agent thinking keeps the purple glow on the same persistent pill root", as
   assert.match(agentThinking, /data-agent-beam-active="true"/);
 });
 
-test("the stable identity box stages the sound-bars into the Agent mark", async () => {
+test("the stable identity box holds the TalkDraft mark and the Agent mark", async () => {
+  const { BRAND_MARK_PATH } = await import("../../src/components/dictation/BrandMarkIcon.tsx");
   const idle = await renderPill("idle", false);
   const agentThinking = await renderPill("thinking", false, "right", {
     agentMode: true,
   });
 
   assert.match(idle, /data-agent-mode="false"/);
-  assert.match(idle, /voice-identity-morph-shell/);
-  assert.match(idle, /voice-identity-morph-bar-left/);
-  assert.match(idle, /voice-identity-morph-bar-center/);
-  assert.match(idle, /voice-identity-morph-bar-right/);
+  assert.ok(idle.includes(`d="${BRAND_MARK_PATH}"`));
   assert.match(agentThinking, /data-agent-mode="true"/);
   assert.match(agentThinking, /voice-identity-final-agent/);
-});
-
-test("the voice identity performs an actual SVG geometry morph", async () => {
-  const { resolveVoiceIdentityMorphPaths } =
-    await import("../../src/components/dictation/voiceIdentityMorph.ts");
-  const listening = resolveVoiceIdentityMorphPaths(0);
-  const midpoint = resolveVoiceIdentityMorphPaths(0.5);
-  const agent = resolveVoiceIdentityMorphPaths(1);
-
-  assert.notEqual(listening.shell, midpoint.shell);
-  assert.notEqual(midpoint.shell, agent.shell);
-  assert.notEqual(listening.centerBar, midpoint.centerBar);
-  assert.notEqual(midpoint.centerBar, agent.centerBar);
-  assert.equal(listening.agentOpacity, 0);
-  assert.ok(midpoint.sparkOpacity > 0);
-  assert.equal(agent.agentOpacity, 1);
-  assert.equal(agent.constructionOpacity, 0);
 });

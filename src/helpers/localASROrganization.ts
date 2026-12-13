@@ -3,7 +3,7 @@ import { registryData as modelData } from "../models/registryData.js";
 const catalog = (): typeof modelData.parakeetModels => modelData.parakeetModels;
 // OpenWhispr leads: it is the recommended local route, so it is the first tab everywhere.
 export const LOCAL_ASR_ORGANIZATIONS = [
-  { id: "openwhispr", name: "OpenWhispr" },
+  { id: "openwhispr", name: "TalkDraft" },
   { id: "oruk", name: "Oruk" },
   { id: "whisper", name: "OpenAI" },
   { id: "nvidia", name: "NVIDIA" },
