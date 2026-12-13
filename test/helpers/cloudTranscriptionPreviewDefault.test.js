@@ -17,38 +17,23 @@ async function loadSettingsWithStorage(t, initialStorage = {}) {
   const vite = await createRendererServer(t, {
     cachePrefix: "openwhispr-preview-default-test-",
   });
-  const { initializeTranscriptionPreviewDefault, useSettingsStore } = await vite.ssrLoadModule(
-    "/stores/settingsStore.ts"
-  );
-  return { storage, initializeTranscriptionPreviewDefault, useSettingsStore };
+  const { useSettingsStore } = await vite.ssrLoadModule("/stores/settingsStore.ts");
+  return { storage, useSettingsStore };
 }
 
-test("showTranscriptionPreview defaults on for fresh installs and can be toggled off", async (t) => {
+test("showTranscriptionPreview defaults off, so the pill shows only the waveform, and can be turned on", async (t) => {
   const { storage, useSettingsStore } = await loadSettingsWithStorage(t, {});
+  assert.equal(useSettingsStore.getState().showTranscriptionPreview, false);
+
+  useSettingsStore.getState().setShowTranscriptionPreview(true);
   assert.equal(storage.getItem("showTranscriptionPreview"), "true");
   assert.equal(useSettingsStore.getState().showTranscriptionPreview, true);
-
-  useSettingsStore.getState().setShowTranscriptionPreview(false);
-  assert.equal(storage.getItem("showTranscriptionPreview"), "false");
-  assert.equal(useSettingsStore.getState().showTranscriptionPreview, false);
 });
 
-test("showTranscriptionPreview defaults off for existing installs that completed onboarding", async (t) => {
-  const { storage, useSettingsStore } = await loadSettingsWithStorage(t, {
-    onboardingCompleted: "true",
+test("showTranscriptionPreview preserves a saved preference", async (t) => {
+  const { useSettingsStore } = await loadSettingsWithStorage(t, {
+    showTranscriptionPreview: "true",
   });
-  assert.equal(storage.getItem("showTranscriptionPreview"), "false");
-  assert.equal(useSettingsStore.getState().showTranscriptionPreview, false);
-});
-
-test("showTranscriptionPreview preserves an existing user's explicit preference", async (t) => {
-  const { storage, initializeTranscriptionPreviewDefault, useSettingsStore } =
-    await loadSettingsWithStorage(t, {
-      onboardingCompleted: "true",
-      showTranscriptionPreview: "true",
-    });
-  initializeTranscriptionPreviewDefault();
-  assert.equal(storage.getItem("showTranscriptionPreview"), "true");
   assert.equal(useSettingsStore.getState().showTranscriptionPreview, true);
 });
 

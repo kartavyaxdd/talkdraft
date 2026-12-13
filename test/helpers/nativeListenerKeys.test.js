@@ -78,6 +78,21 @@ test("membership and lookup helpers work across multi-hotkey slots", () => {
   assert.equal(mgr.getSlotHotkey("dictation"), "GLOBE");
 });
 
+test("side mouse buttons are watched on Windows only, in either mode", (t) => {
+  const platform = process.platform;
+  t.after(() => Object.defineProperty(process, "platform", { value: platform }));
+  const mgr = makeManager({ dictation: ["Control+Super", "MouseButton5"], meeting: "F9" });
+  const keysOn = (value) => {
+    Object.defineProperty(process, "platform", { value });
+    return ["tap", "push"].map((mode) => mgr.getNativeListenerKeys(mode));
+  };
+  const withMouse = ["Control+Super", "MouseButton5"];
+  assert.deepEqual(keysOn("win32"), [withMouse, withMouse]);
+  // macOS has its own listener for them, and Linux has none.
+  assert.deepEqual(keysOn("darwin"), [["Control+Super"], ["Control+Super"]]);
+  assert.deepEqual(keysOn("linux"), [["Control+Super"], ["Control+Super"]]);
+});
+
 // The macOS Globe listener config drives both mouse-button suppression and
 // whether macOS's own standalone Globe action has to stand down.
 const MAC_SLOTS = ["dictation", "voiceAgent", "translation"];

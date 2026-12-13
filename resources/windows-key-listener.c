@@ -1,7 +1,8 @@
 /**
  * Windows Key Listener for Push-to-Talk
  *
- * Uses Windows Low-Level Keyboard Hook to detect key up/down events.
+ * Uses Windows Low-Level Keyboard Hook to detect key up/down events, or the
+ * mouse hook when the hotkey is a side mouse button.
  * Accepts a virtual key code as command line argument.
  * Outputs "KEY_DOWN" and "KEY_UP" to stdout.
  *
@@ -201,8 +202,16 @@ static BOOL AreRequiredModifiersPressed(void) {
     return TRUE;
 }
 
+static BOOL IsMouseVk(DWORD vkCode) {
+    return vkCode == VK_XBUTTON1 || vkCode == VK_XBUTTON2;
+}
+
 // Map key name to virtual key code
 DWORD ParseKeyCode(const char* keyName) {
+    // Side mouse buttons
+    if (_stricmp(keyName, "MouseButton4") == 0) return VK_XBUTTON1;
+    if (_stricmp(keyName, "MouseButton5") == 0) return VK_XBUTTON2;
+
     // Function keys (F1-F12)
     if (_stricmp(keyName, "F1") == 0) return VK_F1;
     if (_stricmp(keyName, "F2") == 0) return VK_F2;
@@ -369,6 +378,30 @@ LRESULT CALLBACK LowLevelKeyboardProc(int nCode, WPARAM wParam, LPARAM lParam) {
     return CallNextHookEx(g_hook, nCode, wParam, lParam);
 }
 
+// Runs for every mouse movement, so anything but the watched button leaves at once.
+// The button is swallowed, or it would also go Back or Forward in the app in front.
+LRESULT CALLBACK LowLevelMouseProc(int nCode, WPARAM wParam, LPARAM lParam) {
+    if (nCode == HC_ACTION && (wParam == WM_XBUTTONDOWN || wParam == WM_XBUTTONUP)) {
+        WORD button = HIWORD(((MSLLHOOKSTRUCT*)lParam)->mouseData);
+        if (button == (g_targetVk == VK_XBUTTON1 ? XBUTTON1 : XBUTTON2)) {
+            if (wParam == WM_XBUTTONDOWN) {
+                if (!g_isKeyDown) {
+                    g_isKeyDown = TRUE;
+                    EnqueueOutputEvent(EVENT_KEY_DOWN);
+                }
+                return 1;
+            }
+            // A release whose press came before this hook belongs to the app in front.
+            if (g_isKeyDown) {
+                g_isKeyDown = FALSE;
+                EnqueueOutputEvent(EVENT_KEY_UP);
+                return 1;
+            }
+        }
+    }
+    return CallNextHookEx(g_hook, nCode, wParam, lParam);
+}
+
 BOOL WINAPI ConsoleHandler(DWORD signal) {
     if (signal == CTRL_C_EVENT || signal == CTRL_BREAK_EVENT || signal == CTRL_CLOSE_EVENT) {
         if (g_hook) {
@@ -441,12 +474,18 @@ int main(int argc, char* argv[]) {
         fprintf(stderr, "  %s F13                      (extended function key F13-F24)\n", argv[0]);
         fprintf(stderr, "  %s CommandOrControl+F11     (with modifier)\n", argv[0]);
         fprintf(stderr, "  %s Ctrl+Shift+Space         (multiple modifiers)\n", argv[0]);
+        fprintf(stderr, "  %s MouseButton4             (side mouse button, 4 or 5)\n", argv[0]);
         return 1;
     }
 
     g_targetVk = ParseCompoundHotkey(argv[1]);
     if (g_targetVk == 0 && (g_requireCtrl || g_requireAlt || g_requireShift || g_requireWin)) {
         g_useModifiersOnly = TRUE;
+    }
+
+    // A side button works on its own only, as on macOS.
+    if (IsMouseVk(g_targetVk) && (g_requireCtrl || g_requireAlt || g_requireShift || g_requireWin)) {
+        g_targetVk = 0;
     }
 
     // Its own exit code, so the app doesn't read an unsupported key as Windows
@@ -480,10 +519,11 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    // Install the low-level keyboard hook
-    g_hook = SetWindowsHookEx(WH_KEYBOARD_LL, LowLevelKeyboardProc, NULL, 0);
+    // Install the one low-level hook this hotkey needs
+    g_hook = IsMouseVk(g_targetVk) ? SetWindowsHookEx(WH_MOUSE_LL, LowLevelMouseProc, NULL, 0)
+                                   : SetWindowsHookEx(WH_KEYBOARD_LL, LowLevelKeyboardProc, NULL, 0);
     if (!g_hook) {
-        fprintf(stderr, "Error: Failed to install keyboard hook (error %lu)\n", GetLastError());
+        fprintf(stderr, "Error: Failed to install input hook (error %lu)\n", GetLastError());
         StopOutputThread();
         return 1;
     }

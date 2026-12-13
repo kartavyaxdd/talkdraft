@@ -596,7 +596,8 @@ class HotkeyManager extends EventEmitter {
    * instead of globalShortcut. Modifier-only and right-side-modifier combos never
    * register through globalShortcut, and in push-to-talk mode dictation also needs
    * raw key-down/key-up events. Only the dictation slot supports push-to-talk;
-   * every other slot is tap-to-toggle. Globe/mouse hotkeys are macOS-only.
+   * every other slot is tap-to-toggle. Globe is macOS-only; side mouse buttons
+   * have their own listener there and use this one on Windows.
    * Each slot may bind several hotkeys, so we evaluate every one.
    */
   getNativeListenerKeys(activationMode) {
@@ -606,12 +607,15 @@ class HotkeyManager extends EventEmitter {
       const accelerators = slot.accelerators ?? [];
       for (let i = 0; i < hotkeys.length; i++) {
         const hotkey = hotkeys[i];
-        if (!hotkey || isGlobeLikeHotkey(hotkey) || isMouseButtonHotkey(hotkey)) continue;
+        if (!hotkey || isGlobeLikeHotkey(hotkey)) continue;
+        const isMouseButton = isMouseButtonHotkey(hotkey);
+        if (isMouseButton && process.platform !== "win32") continue;
         const pushToTalk = slotName === "dictation" && activationMode === "push";
         const usesLinuxListenerOnly =
           process.platform === "linux" && accelerators.length > i && accelerators[i] === null;
         if (
           pushToTalk ||
+          isMouseButton ||
           isModifierOnlyHotkey(hotkey) ||
           isRightSideModifier(hotkey) ||
           usesLinuxListenerOnly
@@ -901,12 +905,12 @@ class HotkeyManager extends EventEmitter {
   _registerSingleHotkey(hotkey, callback, slotName = "dictation") {
     try {
       if (isMouseButtonHotkey(hotkey)) {
-        if (process.platform !== "darwin") {
+        if (process.platform === "linux") {
           return { success: false, hotkey, error: i18nMain.t("hotkey.errors.mouseButtonOnlyMac") };
         }
-        debugLogger.log(
-          `[HotkeyManager] Mouse button "${hotkey}" set - using macOS native listener`
-        );
+        const unavailable = this._nativeListenerUnavailable(hotkey);
+        if (unavailable) return unavailable;
+        debugLogger.log(`[HotkeyManager] Mouse button "${hotkey}" set - using native listener`);
         return { success: true, hotkey, accelerator: null };
       }
 
