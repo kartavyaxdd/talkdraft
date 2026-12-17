@@ -1,0 +1,8 @@
+<resources>
+    <color name="brand">#233C39</color>
+    <color name="mint">#D6EDB5</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="on_surface">#1A1A1A</color>
+    <color name="key">#ECEFEA</color>
+    <color name="brand_fixed">#233C39</color>
+</resources>
