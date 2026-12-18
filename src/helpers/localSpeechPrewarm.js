@@ -1,7 +1,7 @@
 const debugLogger = require("./debugLogger");
 const { DICTATION_LIFECYCLE } = require("./dictationLifecycle");
 
-// Starts a cold local speech server when dictation recording begins so model loading
+// Starts a cold local speech server when a dictation is pressed so model loading
 // overlaps with speech capture (e.g. after Cohere ONNX idle unload or an engine switch),
 // without interrupting a server already serving or starting another model.
 function createLocalSpeechPrewarm({ parakeetManager, whisperManager, startWhisper }) {
@@ -57,8 +57,17 @@ function createLocalSpeechPrewarm({ parakeetManager, whisperManager, startWhispe
       maybeWarm();
     },
     setLifecycleState(state) {
-      if (state !== DICTATION_LIFECYCLE.RECORDING && state !== DICTATION_LIFECYCLE.IDLE) return;
-      const isRecording = state === DICTATION_LIFECYCLE.RECORDING;
+      // Start on the press itself, not once the mic has opened: a reload after
+      // the idle unload then overlaps the mic opening too. A press cancelled
+      // before recording leaves a loaded server that unloads again when idle.
+      if (
+        state !== DICTATION_LIFECYCLE.PREPARING &&
+        state !== DICTATION_LIFECYCLE.RECORDING &&
+        state !== DICTATION_LIFECYCLE.IDLE
+      ) {
+        return;
+      }
+      const isRecording = state !== DICTATION_LIFECYCLE.IDLE;
       if (active === isRecording) return;
       active = isRecording;
       maybeWarm();

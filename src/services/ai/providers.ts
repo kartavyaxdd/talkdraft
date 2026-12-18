@@ -37,6 +37,25 @@ const withReasoning =
     return fetch(input, init);
   };
 
+// Chat Completions servers built on vLLM, NIM or llama.cpp turn a reasoning
+// model's thinking off through the chat template. A server that refuses the
+// field gets the request again exactly as the SDK built it.
+export const withThinkingOff =
+  (baseFetch: typeof fetch = fetch): typeof fetch =>
+  async (input, init) => {
+    if (typeof init?.body !== "string") return baseFetch(input, init);
+    let body: Record<string, unknown>;
+    try {
+      body = JSON.parse(init.body);
+    } catch {
+      return baseFetch(input, init);
+    }
+    const kwargs = (body.chat_template_kwargs as Record<string, unknown> | undefined) ?? {};
+    body.chat_template_kwargs = { ...kwargs, enable_thinking: false };
+    const res = await baseFetch(input, { ...init, body: JSON.stringify(body) });
+    return res.status === 400 ? baseFetch(input, init) : res;
+  };
+
 async function createAIModel(
   provider: string,
   model: string,
@@ -78,6 +97,7 @@ async function createAIModel(
         apiKey,
         baseURL,
         headers: openCodeSessionHeaders(baseURL),
+        ...(opts?.disableThinking ? { fetch: withThinkingOff() } : {}),
       }).chat(model);
     case "openrouter": {
       const reasoning = opts?.disableThinking

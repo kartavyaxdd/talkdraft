@@ -31,12 +31,12 @@ test("localSpeechPrewarm starts a cold downloaded server when recording begins w
 
   prewarm.setRoute({ engine: "parakeet", model: "cohere-transcribe-2.0", language: "auto" });
   prewarm.setLifecycleState("preparing");
-  assert.deepEqual(starts, []);
-
-  prewarm.setLifecycleState("recording");
   assert.deepEqual(starts, [
     { engine: "parakeet", model: "cohere-transcribe-2.0", language: "auto" },
   ]);
+
+  prewarm.setLifecycleState("recording");
+  assert.equal(starts.length, 1);
 
   // Repeated recording state or busy server (e.g. active meeting) never restarts.
   parakeetStatus = { running: true, starting: false };

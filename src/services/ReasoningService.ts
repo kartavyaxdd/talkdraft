@@ -22,7 +22,7 @@ import {
 } from "../helpers/llmRequestTimeout.js";
 import { streamText, stepCountIs, type LanguageModel } from "ai";
 import { compactTranscriptHistory } from "./ai/transcriptHistory";
-import { getAIModel } from "./ai/providers";
+import { getAIModel, withThinkingOff } from "./ai/providers";
 import { localServerFetch, startLocalServer } from "./ai/localServerFetch";
 import { createEnterpriseChatModel } from "./ai/enterpriseChatModel";
 import {
@@ -1241,10 +1241,10 @@ class ReasoningService extends BaseReasoningService {
       if (!isEnterprise && aiProvider !== "local") {
         model = resolveRetiredCloudModel(aiProvider, model);
       }
-      // OpenRouter ids are never in the local registry, so the supportsThinking
-      // exemption below can't apply — honor the toggle directly.
-      const openrouterDisableThinking =
-        provider === "openrouter" && config.disableThinking === true;
+      // OpenRouter and custom-server ids are never in the local registry, so the
+      // supportsThinking exemption below can't apply — honor the toggle directly.
+      const directDisableThinking =
+        (provider === "openrouter" || provider === "custom") && config.disableThinking === true;
       // No Tinfoil model offers a level, so this needn't wait for the registry refresh below.
       const reasoningEffort = chosenReasoningEffort(aiProvider, model, config, baseURL);
       // Resolving a Tinfoil model refreshes the registry, so read model config after it.
@@ -1261,9 +1261,13 @@ class ReasoningService extends BaseReasoningService {
                 mode,
                 signal: abortController.signal,
                 requiresAgent: true,
-                disableThinking: openrouterDisableThinking,
+                disableThinking: directDisableThinking,
                 reasoningEffort: provider === "openrouter" ? reasoningEffort : undefined,
                 ...(isLocalProvider ? { fetch: localServerFetch(model) } : {}),
+                // A self-hosted server's chat template takes the thinking switch.
+                ...(isLanChat && config.disableThinking === true
+                  ? { fetch: withThinkingOff() }
+                  : {}),
               }),
               assertStreamAllowed
             );

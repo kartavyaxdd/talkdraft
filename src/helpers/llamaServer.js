@@ -30,7 +30,7 @@ const STARTUP_TIMEOUT_MS = 120000;
 const VULKAN_STARTUP_TIMEOUT_MS = 120000;
 const HEALTH_CHECK_INTERVAL_MS = 5000;
 const HEALTH_CHECK_TIMEOUT_MS = 2000;
-const STARTUP_POLL_INTERVAL_MS = 500;
+const STARTUP_POLL_INTERVAL_MS = 100;
 const HEALTH_CHECK_FAILURE_THRESHOLD = 3;
 const IDLE_TIMEOUT_MS = 10 * 60 * 1000;
 // Enough to come back to a conversation; unset, llama-server lets this grow to 8 GB.
